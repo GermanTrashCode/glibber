@@ -3,6 +3,7 @@ class MainMenu extends Part {
   constructor(game) {
     super(game);
     this.el = this.$('main');
+    this.moved = false; // Umzug bei diesem Besuch schon angeboten
     const at = (id, act) => {
       this.$(id).onclick = () => {
         this.sound.wake();
@@ -85,15 +86,10 @@ class MainMenu extends Part {
   }
   lesson() {
     if (!this.lessons.enabled || !this.on || !this.$('modal').hidden || !this.$('shop').hidden || this.coach.on) return;
-    if (Backup.isForgetful && this.save.level > 2 && !this.save.learn.save)
-      this.home.teach(
-        'save',
-        'mainSet',
-        tr('Spielstand sichern'),
-        tr(
-          'Hier vergisst dein iPhone den Spielstand beim Schließen. In den Einstellungen kannst du ihn dir als Link sichern.'
-        )
-      );
+    if (Move.isForgetful && !this.moved) {
+      this.moved = true; // einmal pro Besuch, merken kann es sich hier ja nichts
+      this.backup.card(() => this.screen.closeModal());
+    } else if (Move.canInstall && !this.save.learn.install) this.move.installCard();
     else if (this.daily.open && !this.save.learn.day)
       this.home.teach(
         'day',

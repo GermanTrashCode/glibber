@@ -19,6 +19,7 @@ for (const name of [
   'screen',
   'match',
   'backup',
+  'move',
   'boosters',
   'companions',
   'lessons',

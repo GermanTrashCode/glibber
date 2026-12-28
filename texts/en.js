@@ -400,8 +400,6 @@ Language.add('en', {
   'Vorige Insel': 'Previous island',
   'Nächste Insel': 'Next island',
   'Spielstand sichern': 'Back up progress',
-  'Hier vergisst dein iPhone den Spielstand, sobald du das Spiel schließt. Kopier dir den Link und heb ihn auf, zum Beispiel in deinen Notizen.':
-    'Here your iPhone forgets your progress as soon as you close the game. Copy the link and keep it, for example in your notes.',
   'Mit dem Link nimmst du deinen Spielstand auf ein anderes Gerät mit.':
     'The link takes your progress to another device.',
   'Spielstand laden': 'Load progress',
@@ -413,8 +411,6 @@ Language.add('en', {
   'Aus dem Link:': 'From the link:',
   'Jetzt hier, wird ersetzt:': 'Here now, will be replaced:',
   Laden: 'Load',
-  'Hier vergisst dein iPhone den Spielstand beim Schließen. In den Einstellungen kannst du ihn dir als Link sichern.':
-    'Here your iPhone forgets your progress on closing. In the settings you can back it up as a link.',
   'Verbundene fahren immer zusammen. Erst wenn beide leer sind, verschwinden sie. Bis dahin wartet der Leere mit einem Haken auf seinen Partner.':
     'Linked ones always ride together. They only vanish once both are empty. Until then the empty one waits for its partner with a tick.',
   'Diese Glibbis fahren nur zusammen und verschwinden erst, wenn beide leer sind. Tippe einen davon an.':
@@ -422,6 +418,13 @@ Language.add('en', {
   'Einer ist schon fertig': 'One is already done',
   'Der mit dem Haken ist leer, sein Partner hat noch {n} Schüsse. Sie warten zusammen und verschwinden erst, wenn beide leer sind. Schick sie nochmal los, sobald die Farbe des Partners vorne liegt.':
     "The one with the tick is empty, its partner still has {n} shots. They wait together and only vanish once both are empty. Send them again when the partner's colour is at the front.",
+  'Das Spiel ist umgezogen': 'The game has moved',
+  'An der neuen Adresse bleibt dein Fortschritt auch nach dem Schließen erhalten. Nimm deinen Spielstand mit und leg das Spiel dort neu auf den Home-Bildschirm.':
+    'At the new address your progress stays even after closing. Take your progress with you and add the game to your home screen again from there.',
+  Mitnehmen: 'Take it with me',
+  'Zum Home-Bildschirm': 'Add to home screen',
+  'Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Starte das Spiel ab dann über das neue Symbol, dort bleibt dein Fortschritt gespeichert.':
+    "In Safari tap “Share” and then “Add to Home Screen”. From then on start the game with the new icon, that's where your progress stays saved.",
   'Wer kommt mit?': "Who's coming along?",
   'Einmal pro Level!': 'Once per level!',
   'Kommt jetzt mit': 'Now joins you',

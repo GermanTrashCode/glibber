@@ -401,8 +401,6 @@ Language.add('es', {
   'Vorige Insel': 'Isla anterior',
   'Nächste Insel': 'Isla siguiente',
   'Spielstand sichern': 'Guardar progreso',
-  'Hier vergisst dein iPhone den Spielstand, sobald du das Spiel schließt. Kopier dir den Link und heb ihn auf, zum Beispiel in deinen Notizen.':
-    'Aquí tu iPhone olvida el progreso en cuanto cierras el juego. Copia el enlace y guárdalo, por ejemplo en tus notas.',
   'Mit dem Link nimmst du deinen Spielstand auf ein anderes Gerät mit.':
     'Con el enlace te llevas tu progreso a otro dispositivo.',
   'Spielstand laden': 'Cargar progreso',
@@ -414,8 +412,6 @@ Language.add('es', {
   'Aus dem Link:': 'Del enlace:',
   'Jetzt hier, wird ersetzt:': 'Aquí ahora, se reemplaza:',
   Laden: 'Cargar',
-  'Hier vergisst dein iPhone den Spielstand beim Schließen. In den Einstellungen kannst du ihn dir als Link sichern.':
-    'Aquí tu iPhone olvida el progreso al cerrar. En los ajustes puedes guardarlo como enlace.',
   'Verbundene fahren immer zusammen. Erst wenn beide leer sind, verschwinden sie. Bis dahin wartet der Leere mit einem Haken auf seinen Partner.':
     'Los unidos siempre viajan juntos. Solo desaparecen cuando los dos están vacíos. Hasta entonces, el vacío espera con una marca.',
   'Diese Glibbis fahren nur zusammen und verschwinden erst, wenn beide leer sind. Tippe einen davon an.':
@@ -423,6 +419,13 @@ Language.add('es', {
   'Einer ist schon fertig': 'Uno ya ha terminado',
   'Der mit dem Haken ist leer, sein Partner hat noch {n} Schüsse. Sie warten zusammen und verschwinden erst, wenn beide leer sind. Schick sie nochmal los, sobald die Farbe des Partners vorne liegt.':
     'El de la marca está vacío, a su compañero le quedan {n} disparos. Esperan juntos y solo desaparecen cuando los dos están vacíos. Envíalos otra vez cuando el color del compañero esté delante.',
+  'Das Spiel ist umgezogen': 'El juego se ha mudado',
+  'An der neuen Adresse bleibt dein Fortschritt auch nach dem Schließen erhalten. Nimm deinen Spielstand mit und leg das Spiel dort neu auf den Home-Bildschirm.':
+    'En la nueva dirección tu progreso se conserva aunque cierres. Llévate tu progreso y añade allí el juego de nuevo a la pantalla de inicio.',
+  Mitnehmen: 'Llevármelo',
+  'Zum Home-Bildschirm': 'A la pantalla de inicio',
+  'Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Starte das Spiel ab dann über das neue Symbol, dort bleibt dein Fortschritt gespeichert.':
+    'En Safari toca «Compartir» y luego «Añadir a pantalla de inicio». Desde entonces abre el juego con el nuevo icono, ahí se guarda tu progreso.',
   'Wer kommt mit?': '¿Quién te acompaña?',
   'Einmal pro Level!': '¡Una vez por nivel!',
   'Kommt jetzt mit': 'Ahora te acompaña',

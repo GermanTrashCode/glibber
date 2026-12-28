@@ -402,8 +402,6 @@ Language.add('fr', {
   'Vorige Insel': 'Île précédente',
   'Nächste Insel': 'Île suivante',
   'Spielstand sichern': 'Sauvegarder la partie',
-  'Hier vergisst dein iPhone den Spielstand, sobald du das Spiel schließt. Kopier dir den Link und heb ihn auf, zum Beispiel in deinen Notizen.':
-    'Ici, ton iPhone oublie ta progression dès que tu fermes le jeu. Copie le lien et garde-le, par exemple dans tes notes.',
   'Mit dem Link nimmst du deinen Spielstand auf ein anderes Gerät mit.':
     'Avec ce lien, tu emportes ta progression sur un autre appareil.',
   'Spielstand laden': 'Charger la partie',
@@ -415,8 +413,6 @@ Language.add('fr', {
   'Aus dem Link:': 'Dans le lien :',
   'Jetzt hier, wird ersetzt:': 'Ici, sera remplacé :',
   Laden: 'Charger',
-  'Hier vergisst dein iPhone den Spielstand beim Schließen. In den Einstellungen kannst du ihn dir als Link sichern.':
-    'Ici, ton iPhone oublie ta progression à la fermeture. Dans les réglages, tu peux la sauvegarder sous forme de lien.',
   'Verbundene fahren immer zusammen. Erst wenn beide leer sind, verschwinden sie. Bis dahin wartet der Leere mit einem Haken auf seinen Partner.':
     'Les Glibbis liés partent toujours ensemble. Ils ne disparaissent que lorsque les deux sont vides. En attendant, celui qui est vide porte une coche.',
   'Diese Glibbis fahren nur zusammen und verschwinden erst, wenn beide leer sind. Tippe einen davon an.':
@@ -424,6 +420,13 @@ Language.add('fr', {
   'Einer ist schon fertig': "L'un a déjà fini",
   'Der mit dem Haken ist leer, sein Partner hat noch {n} Schüsse. Sie warten zusammen und verschwinden erst, wenn beide leer sind. Schick sie nochmal los, sobald die Farbe des Partners vorne liegt.':
     'Celui avec la coche est vide, son partenaire a encore {n} tirs. Ils attendent ensemble et ne disparaissent que lorsque les deux sont vides. Renvoie-les quand la couleur du partenaire est devant.',
+  'Das Spiel ist umgezogen': 'Le jeu a déménagé',
+  'An der neuen Adresse bleibt dein Fortschritt auch nach dem Schließen erhalten. Nimm deinen Spielstand mit und leg das Spiel dort neu auf den Home-Bildschirm.':
+    "À la nouvelle adresse, ta progression reste même après la fermeture. Emporte ta partie et ajoute de nouveau le jeu à l'écran d'accueil depuis là.",
+  Mitnehmen: 'Emporter',
+  'Zum Home-Bildschirm': "Sur l'écran d'accueil",
+  'Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Starte das Spiel ab dann über das neue Symbol, dort bleibt dein Fortschritt gespeichert.':
+    "Dans Safari, touche « Partager » puis « Sur l'écran d'accueil ». Ensuite, lance le jeu avec la nouvelle icône : ta progression y reste enregistrée.",
   'Wer kommt mit?': 'Qui vient avec toi ?',
   'Einmal pro Level!': 'Une fois par niveau !',
   'Kommt jetzt mit': "T'accompagne",

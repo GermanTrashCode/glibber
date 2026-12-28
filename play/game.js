@@ -20,6 +20,7 @@ class Game {
     this.daily = new Daily(this);
     this.ride = new Ride(this);
     this.photos = new Photos(this);
+    this.move = new Move(this);
     this.backup = new Backup(this);
     this.seasons = new Seasons(this);
     this.shop = new Shop(this);
@@ -54,6 +55,7 @@ class Game {
     this.main.show();
     this.photos.receiveLink();
     this.backup.receiveLink();
+    this.move.arrive();
     this.screen.layout();
     this.world.render(0);
     this.music.prepare();

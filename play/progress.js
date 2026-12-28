@@ -44,6 +44,7 @@ class Progress extends Part {
     // Ohne offenes Level bleibt das zuletzt angefangene gespeichert
     if (level) save[level.savedAs] = level.state === 'play' ? level : null;
     Save.write(save);
+    this.move.keep();
   }
   reset() {
     this.replace(Save.blank());

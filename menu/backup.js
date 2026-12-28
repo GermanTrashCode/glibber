@@ -1,5 +1,5 @@
 // Spielstand mitnehmen: als Link kopieren und auf einem anderen Weg wieder laden.
-// Eingebettet in eine fremde Seite vergisst Safari den Stand beim Schließen, dort ist das der einzige Weg, ihn zu behalten.
+// Eingebettet in eine fremde Seite vergisst Safari den Stand beim Schließen, dort führt der Link an die eigene Adresse.
 class Backup extends Part {
   static MARK = '#stand-';
   static RUNS = ['run', 'dayRun', 'endRun', 'photoRun']; // angefangene Level wären viel zu lang für einen Link
@@ -11,15 +11,7 @@ class Backup extends Part {
   }
   // Adresse, unter der das Spiel für andere erreichbar ist
   static get address() {
-    return Backup.embedded ? Photos.URL : location.origin + location.pathname;
-  }
-  static get embedded() {
-    return self !== top;
-  }
-  // iPhone und iPad, auch wenn sich das iPad als Mac ausgibt
-  static get isForgetful() {
-    const { userAgent = '', maxTouchPoints = 0 } = navigator;
-    return Backup.embedded && (/iPhone|iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1));
+    return Move.embedded ? Move.HOME : location.origin + location.pathname;
   }
 
   // ---------- Verpacken ----------
@@ -52,21 +44,29 @@ class Backup extends Part {
   }
 
   // ---------- Karten ----------
-  card() {
+  card(back = () => this.menu.settingsCard()) {
+    const moving = Move.embedded;
     this.screen.card(
-      `<h2>${tr('Spielstand sichern')}</h2><p>${tr(
-        Backup.isForgetful
-          ? 'Hier vergisst dein iPhone den Spielstand, sobald du das Spiel schließt. Kopier dir den Link und heb ihn auf, zum Beispiel in deinen Notizen.'
+      `<h2>${tr(moving ? 'Das Spiel ist umgezogen' : 'Spielstand sichern')}</h2><p>${tr(
+        moving
+          ? 'An der neuen Adresse bleibt dein Fortschritt auch nach dem Schließen erhalten. Nimm deinen Spielstand mit und leg das Spiel dort neu auf den Home-Bildschirm.'
           : 'Mit dem Link nimmst du deinen Spielstand auf ein anderes Gerät mit.'
-      )}</p><button class="big" id="mCopy">${tr('Link kopieren')}</button><button class="big alt" id="mLoad">${tr('Spielstand laden')}</button><button class="big alt" id="mOk">${tr('Zurück')}</button>`,
-      { mCopy: () => this.copy(), mLoad: () => this.loadCard(), mOk: () => this.menu.settingsCard() }
+      )}</p>${
+        moving ? `<a class="big" id="mMove" target="_blank" rel="noopener">${tr('Mitnehmen')}</a>` : ''
+      }<button class="big${moving ? ' alt' : ''}" id="mCopy">${tr('Link kopieren')}</button><button class="big alt" id="mLoad">${tr('Spielstand laden')}</button><button class="big alt" id="mOk">${tr('Zurück')}</button>`,
+      { mCopy: () => this.copy(), mLoad: () => this.loadCard(), mOk: back }
     );
     // Schon jetzt verpacken: Safari erlaubt das Kopieren nur direkt beim Tippen
     this.link = '';
     Backup.pack(this.save).then(
-      code => (this.link = Backup.address + Backup.MARK + code),
-      () => {} // sehr alter Browser, copy sagt Bescheid
+      code => this.offer(Backup.address + Backup.MARK + code),
+      () => this.offer('') // sehr alter Browser, copy sagt Bescheid
     );
+  }
+  offer(link) {
+    this.link = link;
+    const move = this.$('mMove');
+    if (move) move.href = link || Move.HOME;
   }
   async copy() {
     if (!this.link) {
@@ -97,7 +97,13 @@ class Backup extends Part {
       `<b class="lil left">${tr('Level {n}', { n: o.level + 1 })} <span class="c">${o.coins}</span></b>`;
     this.screen.card(
       `<h2>${tr('Spielstand laden?')}</h2><p>${tr('Aus dem Link:')}${line(save)}${tr('Jetzt hier, wird ersetzt:')}${line(this.save)}</p><button class="big" id="mTake">${tr('Laden')}</button><button class="big alt" id="mKeep">${tr('Behalten')}</button>`,
-      { mTake: () => this.apply(save), mKeep: () => this.screen.closeModal() }
+      {
+        mTake: () => {
+          this.apply(save);
+          this.sfx.win();
+        },
+        mKeep: () => this.screen.closeModal()
+      }
     );
   }
   apply(save) {
@@ -106,7 +112,6 @@ class Backup extends Part {
     this.shop.wear();
     this.screen.closeModal();
     this.main.show();
-    this.sfx.win();
   }
   // Das Spiel wurde über den Link geöffnet
   receiveLink() {

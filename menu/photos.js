@@ -4,7 +4,6 @@ class Photos extends Part {
   static KEEP = 12; // so viele Bilder passen in die Sammlung
   static SEARCH = 9; // so viele Sekunden sucht der Testspieler höchstens
   static PAY = { coins: 30, ep: 15 }; // einmal am Tag
-  static URL = 'https://claude.ai/artifact/GxGBbG8hJtf8YY9kJMDFdb';
   static KIND_NAMES = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' };
 
   constructor(game) {
