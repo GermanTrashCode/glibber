@@ -36,11 +36,20 @@ class Queue {
     );
     return [...ids].map(g => this.group(g)).filter(Boolean);
   }
-  // Nimmt Figuren heraus. Eis direkt daneben, davor oder dahinter zählt je Figur um eins herunter.
+  // Nimmt Figuren heraus. Nur was direkt daneben, davor oder dahinter stand, zählt Eis herunter, je Figur um eins.
+  // hit: getroffenes Eis, broke: gebrochenes Eis, forced: davon das, was nur brach, weil sonst nichts mehr ginge
   take(ids) {
-    const queue = this.columns;
-    const hit = [],
-      broke = [];
+    const front = new Set(this.columns.map(c => c[0])),
+      { hit, broke } = this.#remove(ids);
+    // Eis, das gerade vorne ankommt oder getroffen wurde, verlangt nicht mehr Züge, als daneben noch möglich sind.
+    // Weil das nur in diesen Momenten geschieht, bricht es nie durch einen Zug, der weiter weg war.
+    broke.push(...this.relax(e => !front.has(e) || hit.includes(e)));
+    const forced = this.#unlock();
+    return { hit, broke: [...broke, ...forced], forced };
+  }
+  #remove(ids) {
+    const queue = this.columns,
+      hit = [];
     queue.forEach((col, c) =>
       col.forEach((j, r) => {
         if (!ids.has(j.id)) return;
@@ -51,41 +60,87 @@ class Queue {
           }
       })
     );
-    const sweep = () =>
-      queue.forEach((col, c) => {
-        queue[c] = col.filter(j => {
-          if (ids.has(j.id)) return false;
-          if (j.max && j.ice <= 0) {
-            broke.push(j);
-            return false;
-          }
-          return true;
-        });
+    return { hit, broke: this.#sweep(ids) };
+  }
+  // Räumt Genommene und gebrochenes Eis weg, gibt das Eis zurück
+  #sweep(ids = new Set()) {
+    const broke = [];
+    this.columns.forEach((col, c) => {
+      this.columns[c] = col.filter(j => {
+        const gone = j.max && j.ice <= 0;
+        if (gone) broke.push(j);
+        return !gone && !ids.has(j.id);
       });
-    sweep();
-    // Nie festfrieren: Eis verlangt nicht mehr Züge, als Nachbarn da sind, und bricht, wenn sonst nichts startbar wäre.
-    queue.forEach((col, c) =>
-      col.forEach((j, r) => {
-        if (j.max) {
-          const near = [queue[c - 1], queue[c + 1]].flat().filter(o => o && !o.max).length + (r ? 1 : 0);
-          if (near < j.ice) {
-            j.ice = near;
-            hit.push(j);
-          }
-        }
-      })
-    );
-    sweep();
-    while (queue.some(c => c.length) && !this.readyGroups.length) {
-      const e = queue
+    });
+    return broke;
+  }
+  // Senkt den Zähler von Eis ganz vorne auf das, was seine Nachbarn noch hergeben. Gibt gebrochenes Eis zurück
+  relax(which = () => true) {
+    const broke = [],
+      done = new Set();
+    for (;;) {
+      const c = this.columns.findIndex(([e]) => e?.max && which(e) && !done.has(e));
+      if (c < 0) return broke;
+      const [e] = this.columns[c];
+      done.add(e);
+      e.ice = Math.min(e.ice, this.reach(c));
+      broke.push(...this.#sweep());
+    }
+  }
+  // Wie oft lässt sich neben dem Eis vorne in Bahn c noch ziehen, wenn es selbst nicht nachgibt?
+  // Wer mit einem Glibbi hinter dem Eis verbunden ist, kommt nicht los und zählt deshalb nicht.
+  reach(c) {
+    const queue = this.clone(),
+      [e] = queue.columns[c],
+      need = e.ice;
+    let count = 0;
+    e.ice = Infinity;
+    while (count < need) {
+      const group = queue.readyGroups[0];
+      if (!group) break;
+      const ids = new Set(group.map(j => j.id));
+      count += [c - 1, c + 1].filter(k => ids.has(queue.columns[k]?.[0]?.id)).length;
+      queue.#remove(ids);
+      // Anderes Eis wird hier nur geschätzt, sonst fragte jedes Eis wieder alle anderen
+      queue.columns.forEach(([o], k) => {
+        if (o?.max && o !== e) o.ice = Math.min(o.ice, queue.#near(k));
+      });
+      queue.#sweep();
+    }
+    return count;
+  }
+  #near(c) {
+    return [c - 1, c + 1].flatMap(k => this.columns[k] ?? []).filter(j => !j.max).length;
+  }
+  // Letzte Sicherung, falls gar niemand mehr losfahren kann: das dünnste Eis ganz vorne bricht
+  #unlock() {
+    const broke = [];
+    while (!this.isEmpty && !this.readyGroups.length) {
+      const e = this.columns
         .map(c => c[0])
-        .filter(j => j && j.max)
+        .filter(j => j?.max)
         .sort((a, b) => a.ice - b.ice)[0];
       if (!e) break;
       e.ice = 0;
-      sweep();
+      broke.push(...this.#sweep());
     }
-    return { hit, broke };
+    return broke;
+  }
+  // Spielt die Schlange mehrmals in zufälliger Reihenfolge leer.
+  // most: wie viele Treffer jedes Eis dabei höchstens abbekam, forced: wie oft die letzte Sicherung nötig war
+  explore(R, runs = 40) {
+    const most = {};
+    let forced = 0;
+    for (let k = 0; k < runs; k++) {
+      const queue = this.clone(),
+        hits = {};
+      for (let ready; (ready = queue.readyGroups).length;) {
+        const out = queue.take(new Set(ready[R.below(ready.length)].map(j => j.id)));
+        for (const e of out.hit) most[e.id] = Math.max(most[e.id] || 0, (hits[e.id] = (hits[e.id] || 0) + 1));
+        forced += out.forced.length;
+      }
+    }
+    return { most, forced };
   }
   // Ein Block der Farbe c ist ohne eigenen Schuss verschwunden, also braucht eine Figur dieser Farbe einen weniger.
   // Geparkte zuerst, dann die hintersten der Schlange. Gibt die Kennungen fertiger Gruppen in der Schlange zurück.

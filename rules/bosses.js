@@ -217,7 +217,7 @@ class Frosti extends Boss {
     return [...queue.keys()].filter(c => {
       if (!queue[c].length || queue[c][0].max) return false;
       const rest = new Queue(queue.map((col, k) => (k === c ? [{ max: 1, ice: 1 }, ...col] : col)));
-      return rest.readyGroups.length > 0;
+      return rest.readyGroups.length > 0 && rest.reach(c) > 0;
     });
   }
   plan(R) {
@@ -229,6 +229,7 @@ class Frosti extends Boss {
     if (c === undefined) return null;
     const block = { id: 5000 + this.level.boss.t, ice: Frosti.ICE, max: Frosti.ICE, cold: 1 };
     this.level.queue[c].unshift(block);
+    block.ice = block.max = Math.min(Frosti.ICE, this.level.line.reach(c));
     return { block };
   }
   // Sein Eis schmilzt, das aus dem Level bleibt

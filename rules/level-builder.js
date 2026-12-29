@@ -318,6 +318,13 @@ class LevelBuilder {
       id++;
       k++;
     }
+    this.trimIce();
+  }
+  // Kein Eis zeigt mehr an, als seine Nachbarn je hergeben. Das ändert am Spiel nichts, nur an der Zahl.
+  trimIce() {
+    const queue = new Queue(this.columns),
+      { most } = queue.explore(new Rng(1));
+    for (const e of queue.columns.flat()) if (e.max) e.ice = e.max = Math.max(1, Math.min(e.max, most[e.id] || 1));
   }
 }
 if (typeof module !== 'undefined') module.exports = LevelBuilder;

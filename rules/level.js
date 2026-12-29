@@ -29,7 +29,10 @@ class Level {
   // Angefangenes Level aus dem Spielstand
   static restore(saved) {
     const Kind = saved.endless ? Endless : Level;
-    return new Kind({ hits: 0, ...saved });
+    const level = new Kind({ hits: 0, ...saved });
+    // Stände aus älteren Fassungen: Eis und Verbundene können aufeinander warten
+    if (level.line.relax().length) level.unveil();
+    return level;
   }
 
   // Ausgangslage: rain = geschenkte Volltreffer, extraPad = ein Ablageplatz mehr
