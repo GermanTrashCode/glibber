@@ -43,8 +43,23 @@ class Progress extends Part {
     const { level, save } = this;
     // Ohne offenes Level bleibt das zuletzt angefangene gespeichert
     if (level) save[level.savedAs] = level.state === 'play' ? level : null;
+    if (Save.isStale) return this.refresh();
     Save.write(save);
     this.move.keep();
+  }
+  // Beim Start: Liegt in der zweiten Kopie mehr, ist der gewöhnliche Speicher zurückgefallen
+  async recover() {
+    const copy = await Vault.get();
+    if (!copy || copy.xp < this.save.xp) return Save.keepCopy(this.current);
+    if (copy.xp === this.save.xp || !this.main.on) return;
+    this.replace(Save.clean(copy));
+    this.shop.wear();
+    this.screen.shownCoins = null;
+    this.main.show();
+  }
+  // Das Spiel war noch in einem zweiten Fenster offen und ist dort weiter: neu laden statt überschreiben
+  refresh() {
+    if (Save.isStale && !document.hidden) location.reload();
   }
   reset() {
     this.replace(Save.blank());
@@ -52,7 +67,8 @@ class Progress extends Part {
   replace(save) {
     this.game.level = null;
     Object.assign(this.current, save);
-    this.store();
+    Save.write(this.current, true);
+    this.move.keep();
   }
   locked(kind, id) {
     const { save } = this;

@@ -55,7 +55,7 @@ class Game {
     this.main.show();
     this.photos.receiveLink();
     this.backup.receiveLink();
-    this.move.arrive();
+    this.progress.recover().then(() => this.move.arrive());
     this.screen.layout();
     this.world.render(0);
     this.music.prepare();
@@ -74,7 +74,10 @@ class Game {
       this.progress.store();
       this.menu.pauseCard();
       this.sound.pause();
-    } else if (this.sound.context) this.sound.revive();
+    } else {
+      this.progress.refresh();
+      if (this.sound.context) this.sound.revive();
+    }
   }
   resize() {
     this.screen.layout();

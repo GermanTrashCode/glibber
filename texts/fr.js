@@ -427,6 +427,9 @@ Language.add('fr', {
   'Zum Home-Bildschirm': "Sur l'écran d'accueil",
   'Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Starte das Spiel ab dann über das neue Symbol, dort bleibt dein Fortschritt gespeichert.':
     "Dans Safari, touche « Partager » puis « Sur l'écran d'accueil ». Ensuite, lance le jeu avec la nouvelle icône : ta progression y reste enregistrée.",
+  'Hier: Level {n}': 'Ici : niveau {n}',
+  'Safari hat einen eigenen Spielstand. Hast du das Spiel schon auf dem Home-Bildschirm, dann öffne es dort.':
+    "Safari a sa propre progression. Si le jeu est déjà sur ton écran d'accueil, ouvre-le là.",
   'Wer kommt mit?': 'Qui vient avec toi ?',
   'Einmal pro Level!': 'Une fois par niveau !',
   'Kommt jetzt mit': "T'accompagne",

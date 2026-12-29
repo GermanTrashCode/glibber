@@ -2,6 +2,10 @@
 // Der Stand liegt im Browser und kann beschädigt oder verändert sein. Was nicht passt, fällt auf den Startwert zurück.
 class Save {
   static KEY = 'glibber1';
+  static COPY = 'glibber1kopie'; // Stand mit der meisten Erfahrung, ohne angefangene Level. Erfahrung sinkt im Spiel nie
+  static TURN = 'glibber1zug'; // zählt jedes Speichern, daran erkennt ein Fenster, dass ein anderes neuer ist
+  static RUNS = ['run', 'dayRun', 'endRun', 'photoRun']; // angefangene Level
+  static turn = 0; // Zählerstand, den dieses Fenster kennt
   static RENAMED = { mix: 'karte', merge: 'karte', pick: 'gleis', slot: 'bombe', fly: 'zug' };
 
   static blank() {
@@ -166,18 +170,46 @@ class Save {
       Number.isFinite(r.meter)
     );
   }
-  static load() {
-    let raw = null;
+  static read(key) {
     try {
-      raw = JSON.parse(localStorage.getItem(Save.KEY));
+      return JSON.parse(localStorage.getItem(key));
     } catch {
-      // kein Zugriff auf den Speicher oder kaputter Stand: neu anfangen
+      return null; // kein Zugriff auf den Speicher oder kaputter Stand
     }
-    return Save.clean(raw);
   }
-  static write(save) {
+  // Der Stand oder, wenn er hinter die Sicherungskopie zurückgefallen ist, die Kopie
+  static load() {
+    const main = Save.read(Save.KEY),
+      copy = Save.read(Save.COPY),
+      best = Save.isObject(copy) && copy.xp > (Save.isObject(main) ? Save.clean(main).xp : -1);
+    Save.turn = Save.count(Save.read(Save.TURN));
+    return Save.clean(best ? copy : main);
+  }
+  // Hat inzwischen ein anderes Fenster gespeichert? Dann ist unser Stand der ältere
+  static get isStale() {
+    return Save.count(Save.read(Save.TURN)) > Save.turn;
+  }
+  // Sicherungskopie ohne angefangene Level, an zwei getrennten Stellen
+  static keepCopy(save) {
+    const copy = { ...save };
+    for (const key of Save.RUNS) delete copy[key];
+    const text = JSON.stringify(copy);
+    Vault.put(text);
     try {
+      localStorage.setItem(Save.COPY, text);
+    } catch {
+      // voll oder gesperrt, dann bleibt die Kopie in der Datenbank
+    }
+  }
+  // replace: Der Spieler will diesen Stand ausdrücklich, auch wenn er kleiner ist als der bisherige
+  static write(save, replace = false) {
+    if (Save.isStale && !replace) return false;
+    try {
+      const turn = Math.max(Save.turn, Save.count(Save.read(Save.TURN))) + 1;
+      if (replace || !(Save.read(Save.COPY)?.xp >= save.xp)) Save.keepCopy(save);
       localStorage.setItem(Save.KEY, JSON.stringify(save));
+      localStorage.setItem(Save.TURN, String(turn));
+      Save.turn = turn;
       return true;
     } catch {
       return false; // Speicher voll oder gesperrt, das Spiel läuft trotzdem weiter

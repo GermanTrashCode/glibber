@@ -3,7 +3,7 @@ class MainMenu extends Part {
   constructor(game) {
     super(game);
     this.el = this.$('main');
-    this.moved = false; // Umzug bei diesem Besuch schon angeboten
+    this.moved = false; // Umzug oder Home-Bildschirm bei diesem Besuch schon angeboten
     const at = (id, act) => {
       this.$(id).onclick = () => {
         this.sound.wake();
@@ -87,10 +87,12 @@ class MainMenu extends Part {
   lesson() {
     if (!this.lessons.enabled || !this.on || !this.$('modal').hidden || !this.$('shop').hidden || this.coach.on) return;
     if (Move.isForgetful && !this.moved) {
-      this.moved = true; // einmal pro Besuch, merken kann es sich hier ja nichts
+      this.moved = true; // einmal pro Besuch
       this.backup.card(() => this.screen.closeModal());
-    } else if (Move.canInstall && !this.save.learn.install) this.move.installCard();
-    else if (this.daily.open && !this.save.learn.day)
+    } else if (Move.canInstall && !this.moved) {
+      this.moved = true;
+      this.move.installCard();
+    } else if (this.daily.open && !this.save.learn.day)
       this.home.teach(
         'day',
         'dayB',

@@ -56,11 +56,16 @@ class Move extends Part {
     const save = await Backup.unpack(code);
     if (save && !this.save.level && !this.save.xp && this.main.on) this.backup.apply(save);
   }
+  // Bei jedem Besuch in Safari: Wer das Symbol schon hat, soll nicht versehentlich mit dem alten Stand von hier weiterspielen
   installCard() {
-    this.save.learn.install = 1;
-    this.progress.store();
+    const { level } = this.save;
+    this.keep(); // sonst fehlte der Stand, wenn man gleich hinzufügt, ohne vorher zu spielen
     this.screen.card(
-      `<h2>${tr('Zum Home-Bildschirm')}</h2><p>${tr('Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Starte das Spiel ab dann über das neue Symbol, dort bleibt dein Fortschritt gespeichert.')}</p><button class="big" id="mOk">${tr('Verstanden')}</button>`,
+      `<h2>${tr('Zum Home-Bildschirm')}</h2><p>${
+        level
+          ? `<b class="lil left">${tr('Hier: Level {n}', { n: level + 1 })}</b>${tr('Safari hat einen eigenen Spielstand. Hast du das Spiel schon auf dem Home-Bildschirm, dann öffne es dort.')}<br><br>`
+          : ''
+      }${tr('Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Starte das Spiel ab dann über das neue Symbol, dort bleibt dein Fortschritt gespeichert.')}</p><button class="big" id="mOk">${tr('Verstanden')}</button>`,
       { mOk: () => this.screen.closeModal() }
     );
   }

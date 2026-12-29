@@ -2,7 +2,6 @@
 // Eingebettet in eine fremde Seite vergisst Safari den Stand beim Schließen, dort führt der Link an die eigene Adresse.
 class Backup extends Part {
   static MARK = '#stand-';
-  static RUNS = ['run', 'dayRun', 'endRun', 'photoRun']; // angefangene Level wären viel zu lang für einen Link
 
   constructor(game) {
     super(game);
@@ -19,8 +18,8 @@ class Backup extends Part {
     return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
   }
   static async pack(save) {
-    const small = { ...save };
-    for (const key of Backup.RUNS) delete small[key];
+    const small = { ...save }; // angefangene Level wären viel zu lang für einen Link
+    for (const key of Save.RUNS) delete small[key];
     const bytes = await Backup.pipe(
       new TextEncoder().encode(JSON.stringify(small)),
       new CompressionStream('deflate-raw')
@@ -59,7 +58,7 @@ class Backup extends Part {
     // Schon jetzt verpacken: Safari erlaubt das Kopieren nur direkt beim Tippen
     this.link = '';
     Backup.pack(this.save).then(
-      code => this.offer(Backup.address + Backup.MARK + code),
+      code => this.offer(Backup.address + (this.save.xp ? Backup.MARK + code : '')), // ohne Fortschritt genügt die Adresse
       () => this.offer('') // sehr alter Browser, copy sagt Bescheid
     );
   }

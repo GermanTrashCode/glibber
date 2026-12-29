@@ -425,6 +425,9 @@ Language.add('en', {
   'Zum Home-Bildschirm': 'Add to home screen',
   'Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Starte das Spiel ab dann über das neue Symbol, dort bleibt dein Fortschritt gespeichert.':
     "In Safari tap “Share” and then “Add to Home Screen”. From then on start the game with the new icon, that's where your progress stays saved.",
+  'Hier: Level {n}': 'Here: level {n}',
+  'Safari hat einen eigenen Spielstand. Hast du das Spiel schon auf dem Home-Bildschirm, dann öffne es dort.':
+    'Safari keeps its own progress. If the game is already on your home screen, open it there.',
   'Wer kommt mit?': "Who's coming along?",
   'Einmal pro Level!': 'Once per level!',
   'Kommt jetzt mit': 'Now joins you',
