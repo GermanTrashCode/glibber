@@ -29,7 +29,7 @@ class Unlocks extends Part {
     });
     this.progress.store();
     this.screen.closeModal();
-    this.$('cheer').hidden = true;
+    this.home.quiet();
     this.$('app').classList.add('rv');
     let skip = false;
     this.$('rvSkip').hidden = list.length < 3;

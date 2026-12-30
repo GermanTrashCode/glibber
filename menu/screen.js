@@ -161,12 +161,11 @@ class Screen extends Part {
   }
   hud() {
     // nach einem Sieg zählt der Münzregen den Zähler hoch
-    if (this.$('home').hidden || this.$('cheer').hidden) this.coins();
+    if (this.$('home').hidden || !this.home.praising) this.coins();
     if (this.level) this.levelTag();
     if (!this.$('game').hidden) this.companions.show();
     const need = this.level ? this.level.rainNeed : Level.RAIN.normal,
       m = (this.level && this.level.meter) || 0;
-    this.$('streak').hidden = !this.save.streak;
     this.$('streak').textContent =
       this.save.streak > 1
         ? tr('{n} Siege in Folge: 2 Volltreffer geschenkt', { n: this.save.streak })

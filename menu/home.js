@@ -5,6 +5,7 @@ class Home extends Part {
     this.busy = false;
     this.shown = 0;
     this.partyTimer = 0;
+    this.praiseTimer = 0;
     // ---------- Tagesrätsel und Wünsche ----------
     this.lessonTimer = 0;
     this.listen();
@@ -25,8 +26,7 @@ class Home extends Part {
       if (!this.busy) {
         if (this.progress.pending) return this.unlocks.celebrate(() => this.$('shopB').click());
         this.sfx.go();
-        this.$('cheer').hidden = true;
-        this.screen.coins();
+        this.quiet();
         this.shop.open();
       }
     };
@@ -77,7 +77,7 @@ class Home extends Part {
     this.screen.closeModal();
     this.boosters.mode = null;
     this.rainbow.reset();
-    this.$('cheer').hidden = !won;
+    this.praise(won);
     this.$('game').hidden = true;
     this.$('home').hidden = false;
     this.$('app').classList.remove('hard', 'danger', 'fast');
@@ -88,6 +88,7 @@ class Home extends Part {
     this.island(Math.floor(lv / World.SIZE), won && won.fresh ? won.i : this.save.level);
     if (won) {
       const done = won.fresh && (won.i + 1) % World.SIZE === 0;
+      this.praiseTimer = setTimeout(() => this.quiet(), done ? 6500 : 4500);
       this.$('cheer').innerHTML =
         `<b class="gold lil">${won.day ? (won.gift ? tr('Booster geschenkt!') : won.day > 1 ? tr('{n} Tage in Folge!', { n: won.day }) : tr('Rätsel gelöst!')) : done ? tr('{insel} komplett!', { insel: tr(World.theme(this.shown).name) }) : tr(['Großartig!', 'Glibbertastisch!', 'Ausgezeichnet!', 'Stark!'][won.i % 4])}</b><span class="c lil">+${won.got}</span> <span class="ep lil">+${won.ep} ${tr('EP')}</span>`;
       this.screen.layout();
@@ -126,6 +127,22 @@ class Home extends Part {
     this.$('play').dataset.sub = tr(special ? Match.SPECIAL[special.foe || special.kind][0] : 'Superschwer');
     this.$('play').classList.toggle('super', (this.save.level + 1) % 5 === 0);
     this.screen.layout();
+  }
+  // Lob und Siegesserie nach einem Sieg
+  praise(won) {
+    clearTimeout(this.praiseTimer);
+    for (const id of ['cheer', 'streak']) this.$(id).classList.remove('bye');
+    this.$('cheer').hidden = !won;
+    this.$('streak').hidden = !won || won.day || !this.save.streak;
+  }
+  get praising() {
+    return !this.$('cheer').hidden && !this.$('cheer').classList.contains('bye');
+  }
+  // Blendet beides aus. Der Platz bleibt frei, damit die Insel nicht springt
+  quiet() {
+    clearTimeout(this.praiseTimer);
+    for (const id of ['cheer', 'streak']) this.$(id).classList.add('bye');
+    this.screen.coins();
   }
   // Der Spieler steht auf der Insel und es läuft gerade nichts anderes. pending: auch wenn noch eine Feier wartet
   free(pending = false) {
@@ -233,8 +250,7 @@ class Home extends Part {
   turn(d) {
     // zur Nachbarinsel gleiten
     if (this.busy || this.$(d > 0 ? 'nextL' : 'prevL').disabled) return;
-    this.$('cheer').hidden = true;
-    this.screen.coins();
+    this.quiet();
     this.screen.veil(d);
     this.island(this.shown + d);
     this.world.render(0);
@@ -260,7 +276,7 @@ class Home extends Part {
       ms = this.$('home').hidden || this.main.on ? 0 : this.world.dive(i);
     if (!ms) return begin();
     this.$('home').classList.add('leave');
-    this.$('cheer').hidden = true;
+    this.quiet();
     this.sound.tone(260, 780, 0.5, 0.08);
     setTimeout(begin, ms);
   }
