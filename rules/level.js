@@ -32,6 +32,8 @@ class Level {
     const level = new Kind({ hits: 0, ...saved });
     // Stände aus älteren Fassungen: Eis und Verbundene können aufeinander warten
     if (level.line.relax().length) level.unveil();
+    // und Verbundene getrennt auf der Ablage stehen
+    if (level.tray) level.tray = Level.together(level.tray);
     return level;
   }
 
@@ -60,6 +62,13 @@ class Level {
       if (last[j.g]) this.links[last[j.g]] = j.id;
       last[j.g] = j.id;
     }
+  }
+
+  // Verbundene stehen nebeneinander, auch wenn durch die Weiche jemand zwischen ihnen angekommen ist
+  static together(figures) {
+    const groups = new Map();
+    for (const j of figures) groups.set(j.g, [...(groups.get(j.g) || []), j]);
+    return [...groups.values()].flatMap(group => group.sort((a, b) => a.id - b.id));
   }
 
   // ---------- Fragen an den Zustand ----------
@@ -238,7 +247,7 @@ class Level {
     this.belt = this.belt.filter(o => o !== j);
     if (j.c === '*') return 'gone';
     j.first = false;
-    this.tray.push(j);
+    this.tray = Level.together([...this.tray, j]);
     this.chain = 0;
     this.peak = Math.max(this.peak || 0, this.tray.length);
     return 'parked';
