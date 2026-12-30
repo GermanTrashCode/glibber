@@ -456,25 +456,29 @@ const Gfx = (() => {
       }
       return near;
     }
-    // Steht der Partner so weit hinten, dass man ihn nicht sieht, wartet er klein am unteren Rand.
-    // So bleibt das Band immer zu sehen. pos: wo die sichtbaren Figuren stehen
+    // Verbundene, deren Partner man nicht sieht. Steht einer ganz vorne, wartet der Partner klein am unteren Rand.
+    // Weiter hinten führt nur das Band aus dem Bild. pos: wo die Figuren stehen, dorthin gehen die Bänder
     peek(pos, size) {
       const { queue, links } = this.level,
-        spots = new Map(queue.flatMap((c, i) => c.map((j, r) => [j.id, { j, i, z: this.queueZ + r * Gfx.ROW_GAP }]))),
+        spots = new Map(
+          queue.flatMap((c, i) => c.map((j, r) => [j.id, { j, i, r, z: this.queueZ + r * Gfx.ROW_GAP }]))
+        ),
         limit = this.edgeZ + size * 0.4,
         taken = [];
-      for (const [id, { j, i }] of spots) {
-        const other = spots.get(links[id]);
-        if (!other) continue;
-        const [front, back] = spots.get(id).z <= other.z ? [spots.get(id), other] : [other, spots.get(id)];
-        if (front.z > limit || back.z <= limit) continue;
-        const x = (this.padX(i, this.level.cols) + this.padX(other.i, this.level.cols)) / 2,
-          row = taken.filter(o => Math.abs(o - x) < 1).length,
+      for (const [id, a] of spots) {
+        const b = spots.get(links[id]);
+        if (!b) continue;
+        const [front, back] = a.z <= b.z ? [a, b] : [b, a],
+          key = 'peek' + back.j.id,
+          at = this.padX(back.i, this.level.cols);
+        pos[back.j.id] ??= { x: at, y: 0.1, z: back.z, s: size, sq: 0 };
+        if (front.r || back.z <= limit || taken.some(o => o.key === key)) continue;
+        const x = (this.padX(front.i, this.level.cols) + at) / 2,
+          row = taken.filter(o => Math.abs(o.x - x) < 1).length,
           v = { x, y: 1.5, z: this.edgeZ - row * 1.5, s: size * 0.74, sq: 0 };
-        taken.push(x);
-        this.dolls.pose('peek' + back.j.id, back.j, v, { dim: true, mood: this.dolls.blink(j.id) });
-        this.dolls.tube(pos[front.j.id], v, front.j.hid ? '?' : front.j.c, back.j.hid ? '?' : back.j.c);
-        pos[back.j.id] = null; // das lange Band hinter den Rand entfällt
+        taken.push({ key, x });
+        this.dolls.pose(key, back.j, v, { dim: true, mood: this.dolls.blink(back.j.id) });
+        pos[back.j.id] = v;
       }
     }
     hit(px, py) {
