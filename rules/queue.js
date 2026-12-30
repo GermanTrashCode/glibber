@@ -10,6 +10,12 @@ class Queue {
   get figures() {
     return this.columns.flat().filter(j => !j.max);
   }
+  // Größter Abstand in Reihen, den Verbundene gerade haben
+  get farthest() {
+    const rows = {};
+    for (const col of this.columns) col.forEach((j, r) => !j.max && (rows[j.g] ??= []).push(r));
+    return Math.max(0, ...Object.values(rows).map(list => Math.max(...list) - Math.min(...list)));
+  }
   get isEmpty() {
     return !this.columns.some(c => c.length);
   }

@@ -2,6 +2,7 @@
 // Reihenfolge vergeben, die nachweislich aufgeht. Gleicher Startwert, gleiches Level, deshalb darf sich die
 // Reihenfolge der Zufallszahlen hier nicht ändern, sonst passen die Startwerte in level-plan.js nicht mehr.
 class LevelBuilder {
+  static APART = 3; // so viele Reihen dürfen Verbundene beim Austeilen höchstens auseinander stehen
   constructor(plan, seed = plan.seed, changes = {}) {
     this.plan = plan;
     this.seed = seed;
@@ -264,7 +265,7 @@ class LevelBuilder {
       columns = (this.columns = Array.from({ length: cols }, () => []));
     let last = 0;
     for (const group of this.sequence) {
-      const at = (last = this.pickColumn(group.length, last)),
+      const at = (last = this.alongside(group.length, this.pickColumn(group.length, last))),
         flip = group.length > 1 && R.next() < 0.5;
       group.forEach((j, i) => {
         if (R.next() < hide && columns[0].length) j.hid = 1;
@@ -289,6 +290,17 @@ class LevelBuilder {
     }
     return best;
   }
+  // Verbundene sollen fast nebeneinander stehen, sonst sieht man vorne den einen und den Partner lange nicht.
+  // Ist es ab Bahn at zu ungleich, nimmt er die Bahnen, die am besten zusammenpassen.
+  alongside(width, at) {
+    if (width < 2) return at;
+    const { cols } = this.options,
+      starts = Array.from({ length: cols - width + 1 }, (_, k) => k),
+      lengths = k => this.columns.slice(k, k + width).map(c => c.length),
+      apart = k => Math.max(...lengths(k)) - Math.min(...lengths(k));
+    if (apart(at) <= LevelBuilder.APART) return at;
+    return starts.sort((a, b) => apart(a) - apart(b) || Math.max(...lengths(a)) - Math.max(...lengths(b)))[0];
+  }
   // Eisblöcke belegen einen Platz in der Bahn. Der Zähler wird so gewählt, dass die bekannte Lösung aufgeht.
   freeze() {
     const queue = this.columns,
@@ -300,8 +312,14 @@ class LevelBuilder {
         col = queue[c],
         at = 1 + R.below(col.length - 1);
       if (col.length < 3 || at > col.length - 1 || at > 6 + k * 3 || col[at].ice || col[at - 1].ice) continue;
-      const block = { id };
+      const block = { id },
+        before = new Queue(this.columns).farthest;
       col.splice(at, 0, block);
+      // Eis schiebt alle dahinter nach hinten, Verbundene dürfen dadurch nicht außer Sicht geraten
+      if (new Queue(this.columns).farthest > Math.max(before, LevelBuilder.APART)) {
+        col.splice(at, 1);
+        continue;
+      }
       const works = () => {
         const q = new Queue(queue).clone();
         return this.sequence.every(g => q.group(g[0].g) && q.take(new Set(g.map(j => j.id))));

@@ -53,6 +53,7 @@ const Gfx = (() => {
       this.punch = 0;
       this.prize = null;
       this.queueZ = 12.95;
+      this.edgeZ = 25; // bis hierhin sieht man die Schlange
       this.bankPads = [];
       this.tock = false;
       this.blocks = new Blocks(this);
@@ -443,6 +444,38 @@ const Gfx = (() => {
         ok ? (hi = d) : (lo = d);
       }
       place(hi, this.camera.position.z - Math.cos(Gfx.UP) * hi); // etwas tiefer setzen, wenn unten Luft ist
+      this.edgeZ = this.lastVisible(h - bot);
+    }
+    // Wie weit hinten eine kleine Figur stehen darf, damit sie über dem Bildschirmrand y noch ganz zu sehen ist
+    lastVisible(y) {
+      let near = 12.95,
+        far = 60;
+      for (let i = 0; i < 24; i++) {
+        const z = (near + far) / 2;
+        this.project(0, 0.1, z + 0.75)[1] < y ? (near = z) : (far = z);
+      }
+      return near;
+    }
+    // Steht der Partner so weit hinten, dass man ihn nicht sieht, wartet er klein am unteren Rand.
+    // So bleibt das Band immer zu sehen. pos: wo die sichtbaren Figuren stehen
+    peek(pos, size) {
+      const { queue, links } = this.level,
+        spots = new Map(queue.flatMap((c, i) => c.map((j, r) => [j.id, { j, i, z: this.queueZ + r * Gfx.ROW_GAP }]))),
+        limit = this.edgeZ + size * 0.4,
+        taken = [];
+      for (const [id, { j, i }] of spots) {
+        const other = spots.get(links[id]);
+        if (!other) continue;
+        const [front, back] = spots.get(id).z <= other.z ? [spots.get(id), other] : [other, spots.get(id)];
+        if (front.z > limit || back.z <= limit) continue;
+        const x = (this.padX(i, this.level.cols) + this.padX(other.i, this.level.cols)) / 2,
+          row = taken.filter(o => Math.abs(o - x) < 1).length,
+          v = { x, y: 1.5, z: this.edgeZ - row * 1.5, s: size * 0.74, sq: 0 };
+        taken.push(x);
+        this.dolls.pose('peek' + back.j.id, back.j, v, { dim: true, mood: this.dolls.blink(j.id) });
+        this.dolls.tube(pos[front.j.id], v, front.j.hid ? '?' : front.j.c, back.j.hid ? '?' : back.j.c);
+        pos[back.j.id] = null; // das lange Band hinter den Rand entfällt
+      }
     }
     hit(px, py) {
       const u = this.project(0, 1, Gfx.TRAY_Z)[0],
@@ -547,6 +580,7 @@ const Gfx = (() => {
           turn: Math.atan2(-(z2 - z), x2 - x)
         });
       }
+      this.peek(pos, sz);
       const all = [...this.level.queue.flat(), ...this.level.tray, ...this.level.bank, ...this.level.belt],
         by = new Map(all.map(j => [j.id, j]));
       for (const j of all) {
