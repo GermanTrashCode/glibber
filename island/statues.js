@@ -48,7 +48,27 @@ const Statues = (() => {
       Fledermaus: 'float',
       Burg: 'squash',
       Vulkan: 'beat',
-      Drache: 'nod'
+      Drache: 'nod',
+      Schneeflocke: 'spin',
+      Handschuh: 'rock',
+      Tannenbaum: 'sway',
+      Eisbär: 'waddle',
+      Schlitten: 'drive',
+      Iglu: 'squash',
+      Mütze: 'hop',
+      Rentier: 'nod',
+      Schlittschuh: 'crawl',
+      Robbe: 'leap',
+      Planet: 'spin',
+      Astronaut: 'float',
+      Alien: 'waddle',
+      Satellit: 'float',
+      Komet: 'leap',
+      Sonne: 'beat',
+      Mondauto: 'drive',
+      Erde: 'spin',
+      Teleskop: 'nod',
+      Raumstation: 'squash'
     };
 
     constructor(world) {

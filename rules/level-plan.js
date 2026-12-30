@@ -2,11 +2,11 @@
 class LevelPlan {
   // Besondere Level: gift = zweites Bild im Geschenk, dark = Nachtschicht, boss = Gegner foe
   // prettier-ignore
-  static SPECIAL = { 4: { kind: 'gift', seed: 46 }, 9: { kind: 'dark', seed: 29 }, 14: { kind: 'boss', foe: 'brummer', seed: 13 }, 19: { kind: 'dark', seed: 258 }, 24: { kind: 'gift', seed: 78 }, 29: { kind: 'boss', foe: 'tinto', seed: 19 }, 34: { kind: 'gift', seed: 57 }, 39: { kind: 'boss', foe: 'buhu', seed: 33 }, 49: { kind: 'boss', foe: 'frosti', seed: 114 }, 59: { kind: 'boss', foe: 'magnetron', seed: 5 } };
+  static SPECIAL = { 4: { kind: 'gift', seed: 46 }, 9: { kind: 'dark', seed: 29 }, 14: { kind: 'boss', foe: 'brummer', seed: 13 }, 19: { kind: 'dark', seed: 258 }, 24: { kind: 'gift', seed: 78 }, 29: { kind: 'boss', foe: 'tinto', seed: 19 }, 34: { kind: 'gift', seed: 57 }, 39: { kind: 'boss', foe: 'buhu', seed: 33 }, 49: { kind: 'boss', foe: 'frosti', seed: 10 }, 59: { kind: 'boss', foe: 'magnetron', seed: 16 } };
   // Jedes fünfte Level ist superschwer. Die Startwerte stammen aus tune.js: Ein planender Testspieler (simulator.js)
   // hat jedes Level vielfach gespielt, ausgewählt wurden Startwerte mit der gewünschten Siegquote.
   // prettier-ignore
-  static SEEDS = [1, 1, 199, 322, 3, 54, 3, 172, 45, 75, 77, 17, 39, 2, 7, 33, 100, 36, 9, 6, 31, 88, 4, 35, 52, 41, 30, 4, 20, 316, 18, 93, 15, 73, 52, 24, 50, 4, 5, 35, 139, 22, 16, 6, 13, 56, 10, 11, 22, 10, 148, 59, 16, 13, 443, 108, 18, 4, 8, 16];
+  static SEEDS = [1, 1, 199, 322, 3, 54, 3, 172, 45, 75, 77, 17, 39, 2, 7, 33, 100, 36, 9, 6, 31, 88, 4, 35, 52, 41, 30, 4, 20, 316, 18, 93, 15, 73, 52, 24, 50, 4, 5, 35, 10, 15, 7, 4, 205, 5, 6, 411, 19, 10, 30, 36, 14, 3, 163, 45, 5, 7, 4, 16];
   // Neue Hindernisse ab Level 21, je Insel kommt eins dazu:
   // shell = Flecken mit Muschelblöcken, points = Weiche (jede zweite Fahrt endet nach der halben Runde), bang = Knallbonbons
   // prettier-ignore
@@ -36,13 +36,13 @@ class LevelPlan {
   constructor({ index, name, key, round, special, options, seed, daily = null }) {
     Object.assign(this, { index, name, key, round, special, options, seed, daily });
   }
-  // 60 Rätsel: 40 Bilder, ab Level 41 die ersten 20 schwerer und umgefärbt. Danach wiederholen sich Rätsel 21 bis 60.
+  // 60 Rätsel mit je einem eigenen Bild. Danach wiederholen sich Rätsel 21 bis 60 umgefärbt.
   static spotOf(index) {
     return index < 60 ? index : 20 + ((index - 60) % 40);
   }
   static nameOf(index) {
     const at = LevelPlan.spotOf(index);
-    return Picture.ORDER[at < 40 ? at : at - 40];
+    return Picture.ORDER[at];
   }
   static forLevel(index) {
     const at = LevelPlan.spotOf(index),
@@ -54,7 +54,7 @@ class LevelPlan {
       index,
       name: LevelPlan.nameOf(index),
       key: at < 40 ? at : at - 20,
-      round: index < 40 ? 0 : index < 60 ? 1 : 2 + Math.floor((index - 60) / 40),
+      round: index < 60 ? 0 : 2 + Math.floor((index - 60) / 40),
       special,
       options: { ...LevelPlan.difficulty(at), ...extra, ...size },
       seed: (special ? special.seed : LevelPlan.SEEDS[at]) ?? 1
