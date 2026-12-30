@@ -3,7 +3,9 @@
 // Alle Felder sind einfache Werte, deshalb lässt sich ein Level mit JSON speichern und wieder laden.
 class Level {
   static BELT = 5; // so viele Figuren passen aufs Band
-  static RAIN = { normal: 6, hard: 9, gift: 2 }; // Volltreffer bis zum Regenbogen-Glibbi
+  // Regenbogen-Glibbi: Volltreffer bis er bereit ist, Schüsse je Insel und ab welchem Level man ihm eine Farbe aussucht.
+  // away gilt für alles außerhalb der Inseln: Tagesrätsel, Endlosfahrt und eigene Bilder
+  static RAIN = { normal: 6, hard: 9, gift: 2, shots: [12, 20, 25, 30, 35, 40], every: 10, away: 2, pick: 5 };
   static AREA_ROWS = 3; // so viele Reihen räumt der Bummelzug
 
   #track;
@@ -99,6 +101,24 @@ class Level {
   get rainReady() {
     return this.meter >= this.rainNeed;
   }
+  // Mit jeder Insel wächst der Regenbogen-Glibbi um eine Stufe
+  get rainStage() {
+    const { every, away, shots } = Level.RAIN;
+    return this.index < 0 ? away : Math.min(shots.length - 1, Math.floor(this.index / every));
+  }
+  get rainPower() {
+    return Level.RAIN.shots[this.rainStage];
+  }
+  get picksColor() {
+    return this.index < 0 || this.index >= Level.RAIN.pick;
+  }
+  // Kann man die Farbe dieser Zelle für ihn aussuchen?
+  isPickable(i) {
+    return !!this.board[i] && !this.isDark(i) && !this.grid.isGuarded(i);
+  }
+  cellsOf(color) {
+    return [...this.board.keys()].filter(i => this.board[i][0] === color && this.isPickable(i));
+  }
   get parked() {
     return [...this.tray, ...this.bank];
   }
@@ -156,9 +176,11 @@ class Level {
     this.moves++;
     return { ...left, attack };
   }
-  sendRainbow() {
+  // color: nur diese Farbe, dafür auch hinter anderen Blöcken. Ohne trifft er alles, was vorne liegt.
+  sendRainbow(color) {
     const id = -1000 - this.moves,
-      j = { id, g: id, c: '*', a: 12, p: this.nextStart };
+      j = { id, g: id, c: '*', a: this.rainPower, p: this.nextStart };
+    if (color) j.only = color;
     this.belt.push(j);
     this.meter = 0;
     this.moves++;
@@ -182,7 +204,7 @@ class Level {
   // ---------- Fahrt ----------
   // j kommt an einer Stelle vorbei. null, wenn nichts passiert, sonst { at, c: Farbe, shell, bang, paid }
   shoot(j, lane) {
-    const at = this.grid.target(lane);
+    const at = j.only ? this.grid.targetOf(lane, j.only) : this.grid.target(lane);
     if (!j.a || at < 0 || (this.board[at][0] !== j.c && j.c !== '*')) return null;
     const v = this.board[at],
       out = { at, c: v[0], shell: v[1] === '+', bang: null, paid: [] };
@@ -344,7 +366,8 @@ class Level {
       j.first = false;
     }
     this.shunt(back);
-    Object.assign(this, { belt: [], next: [], chain: 0, state: 'play' });
+    // zählt mit, denn jedes Weiterspielen wird teurer
+    Object.assign(this, { belt: [], next: [], chain: 0, state: 'play', rescued: (this.rescued || 0) + 1 });
     return back;
   }
 }

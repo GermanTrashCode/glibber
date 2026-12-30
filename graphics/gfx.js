@@ -112,6 +112,7 @@ const Gfx = (() => {
         ice: Shapes.rbox(2, 1.9, 1.7, 0.22, 2),
         num: new T.PlaneGeometry(1.35, 0.9),
         plane: new T.PlaneGeometry(1.7, 1.6),
+        pearl: new T.SphereGeometry(0.27, 14, 10),
         tube: new T.CylinderGeometry(0.2, 0.2, 1, 14).translate(0, 0.5, 0)
       };
       this.geo.rain = this.geo.body.clone();
@@ -534,6 +535,9 @@ const Gfx = (() => {
         const [x2, z2] = this.beltPoint(j.p + 0.3);
         this.dolls.pose(j.id, j, v, {
           dim: j.c === '*',
+          scale: j.c === '*' ? 1 + this.level.rainStage * 0.05 : 1,
+          crown: j.c === '*' && this.level.rainStage > 1,
+          pearls: j.only ? this.level.rainStage + 1 : 0,
           mood: !j.a ? 'shut' : this.now - (v.shot ?? -9) < 0.16 ? 'spit' : 'ok',
           roll: (v.roll =
             (v.roll || 0) +
@@ -762,6 +766,23 @@ const Gfx = (() => {
     aimCells(cells) {
       this.aim();
       if (cells.length) this.blocks.mark = this.tiles(cells, this.aimMaterial);
+    }
+    // Dunkelt alles andere ab, damit man die gewählte Farbe auf jedem Untergrund erkennt
+    dimOthers(cells) {
+      this.aim();
+      if (!cells.length) return;
+      const keep = new Set(cells),
+        m = (this.materials.all.dimmer ??= new T.MeshBasicMaterial({
+          color: '#0a1030',
+          transparent: true,
+          opacity: 0.68,
+          depthWrite: false,
+          depthTest: false
+        }));
+      this.blocks.mark = this.tiles(
+        [...this.level.board.keys()].filter(i => !keep.has(i)),
+        m
+      );
     }
     bossAct(a, j) {
       if (!this.boss.bug) return;

@@ -42,7 +42,7 @@ class Menu extends Part {
       away = this.level.savedAs !== 'run',
       key = this.level.daily ? 'd' : this.level.photo ? 'p' : this.level.index,
       old = this.save.best[key] || 0,
-      can = this.save.coins >= Match.CONTINUE,
+      can = this.save.coins >= this.match.price,
       who = Menu.WHO[this.level.by?.c] || 'Der Glibbi';
     this.save.best[key] = Math.max(old, pct);
     const quit = () => {
@@ -56,7 +56,7 @@ class Menu extends Part {
       this.save.xp += ep;
     }
     this.screen.card(
-      `<h2>${near ? tr('So knapp!') : tr('Kein Platz mehr!')}</h2><canvas id="lostWho" width="300" height="300"></canvas><p><b class="lil left">${tr(left === 1 ? 'Nur noch ein Block' : pct >= 60 ? 'Nur noch {n} Blöcke' : 'Noch {n} Blöcke', { n: left })}</b><span class="bar"><i style="width:${pct}%"></i>${old ? `<u style="left:${Math.min(98, old)}%"></u>` : ''}</span>${old && pct > old ? tr('Neuer Rekord, vorher {n} %.', { n: old }) + ' ' : ''}${tr('{wer} mit {n} Schuss fand keinen Platz mehr.', { wer: tr(who), n: this.level.by?.a })}${this.level.rainReady ? ' ' + tr('Dein Regenbogen-Glibbi war noch bereit!') : ''}${ep ? ` <b>+${ep} ${tr('EP')}</b>` : ''}</p><button class="big" id="mAgain">${tr('Nochmal')}</button><button class="big alt" id="mCont" ${can ? '' : 'disabled'}>${tr('Weiterspielen')} <span class="c">${Match.CONTINUE}</span></button><button class="big alt" id="mHome">${tr(away ? 'Hauptmenü' : 'Zur Insel')}</button>`,
+      `<h2>${near ? tr('So knapp!') : tr('Kein Platz mehr!')}</h2><canvas id="lostWho" width="300" height="300"></canvas><p><b class="lil left">${tr(left === 1 ? 'Nur noch ein Block' : pct >= 60 ? 'Nur noch {n} Blöcke' : 'Noch {n} Blöcke', { n: left })}</b><span class="bar"><i style="width:${pct}%"></i>${old ? `<u style="left:${Math.min(98, old)}%"></u>` : ''}</span>${old && pct > old ? tr('Neuer Rekord, vorher {n} %.', { n: old }) + ' ' : ''}${tr('{wer} mit {n} Schuss fand keinen Platz mehr.', { wer: tr(who), n: this.level.by?.a })}${this.level.rainReady ? ' ' + tr('Dein Regenbogen-Glibbi war noch bereit!') : ''}${ep ? ` <b>+${ep} ${tr('EP')}</b>` : ''}</p><button class="big" id="mAgain">${tr('Nochmal')}</button><button class="big alt" id="mCont" ${can ? '' : 'disabled'}>${tr('Weiterspielen')} <span class="c">${this.match.price}</span></button><p class="tiny">${tr('Jedes weitere Mal in diesem Level kostet doppelt so viel.')}</p><button class="big alt" id="mHome">${tr(away ? 'Hauptmenü' : 'Zur Insel')}</button>`,
       {
         mCont: () => this.match.rescue(),
         mAgain: () => {
@@ -181,7 +181,7 @@ class Menu extends Part {
   }
   rules(done) {
     this.screen.card(
-      `<h2>${tr('So geht’s')}</h2><p>${tr('Tippe vorne einen Glibbi an. Er fährt einmal ums Bild und trifft den vordersten Block jeder Reihe, wenn die Farbe passt. Bleibt Munition übrig, braucht er einen Ablageplatz.')}</p><p>${tr('Verbundene fahren immer zusammen. Erst wenn beide leer sind, verschwinden sie. Bis dahin wartet der Leere mit einem Haken auf seinen Partner.')}</p><p>${tr('Nimmst du Glibbis direkt neben einem Eisblock, zählt er herunter und bricht bei 0. Unter Geistern steckt ein Glibbi, den du erst vorn erkennst.')}</p><p>${tr('Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi, der jede Farbe trifft. Halte den Finger gedrückt, dann läuft das Band schneller.')}</p>${this.save.learn.shell || this.save.learn.points || this.save.learn.bang ? `<p>${[this.save.learn.shell && tr('Muscheln brauchen zwei Treffer.'), this.save.learn.points && tr('Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.'), this.save.learn.bang && tr('Knallbonbons reißen alle Nachbarn mit.')].filter(Boolean).join(' ')}</p>` : ''}<dl>${Object.keys(
+      `<h2>${tr('So geht’s')}</h2><p>${tr('Tippe vorne einen Glibbi an. Er fährt einmal ums Bild und trifft den vordersten Block jeder Reihe, wenn die Farbe passt. Bleibt Munition übrig, braucht er einen Ablageplatz.')}</p><p>${tr('Verbundene fahren immer zusammen. Erst wenn beide leer sind, verschwinden sie. Bis dahin wartet der Leere mit einem Haken auf seinen Partner.')}</p><p>${tr('Nimmst du Glibbis direkt neben einem Eisblock, zählt er herunter und bricht bei 0. Unter Geistern steckt ein Glibbi, den du erst vorn erkennst.')}</p><p>${tr('Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi. Ab Level 6 suchst du ihm eine Farbe aus, und mit jeder Insel wird er stärker. Halte den Finger gedrückt, dann läuft das Band schneller.')}</p>${this.save.learn.shell || this.save.learn.points || this.save.learn.bang ? `<p>${[this.save.learn.shell && tr('Muscheln brauchen zwei Treffer.'), this.save.learn.points && tr('Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.'), this.save.learn.bang && tr('Knallbonbons reißen alle Nachbarn mit.')].filter(Boolean).join(' ')}</p>` : ''}<dl>${Object.keys(
         Boosters.LIST
       )
         .map(k => `<dt>${Boosters.ICON[k]}</dt><dd>${tr(Boosters.LIST[k].name)}: ${tr(Boosters.LIST[k].text)}</dd>`)

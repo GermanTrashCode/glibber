@@ -93,13 +93,11 @@ class Simulator {
   // false, wenn gar kein Zug mehr möglich ist
   decide() {
     const { level, random } = this;
-    if (level.rainReady && level.freeBelt > 0) {
-      level.sendRainbow();
-      this.wait = 6;
-      return true;
-    }
+    if (level.rainReady && level.freeBelt > 0 && !level.picksColor) return this.sendRainbow();
     const best = this.options()[0],
-      stuck = !(best?.value > 0.15) && !level.belt.length;
+      stuck = !(best?.value > 0.15) && !level.belt.length,
+      color = level.rainReady && level.freeBelt > 0 && this.rainColor(stuck);
+    if (color) return this.sendRainbow(color);
     if (level.helper && (stuck || level.freePads < 2) && this.askMate(stuck)) {
       this.wait = 8;
       return true;
@@ -112,6 +110,28 @@ class Simulator {
       this.send(group, 10);
     }
     return true;
+  }
+  sendRainbow(color) {
+    this.level.sendRainbow(color);
+    this.wait = 6;
+    return true;
+  }
+  // Farbe für den Regenbogen-Glibbi oder null, wenn er besser noch wartet.
+  // Am besten eine, die Geparkte leert, sonst die häufigste. Ohne Not wartet er, bis er sich lohnt.
+  rainColor(stuck) {
+    const { level } = this,
+      power = level.rainPower,
+      colors = [...new Set(level.board.filter((v, i) => level.isPickable(i)).map(v => v[0]))].map(c => {
+        const hits = Math.min(power, level.cellsOf(c).length);
+        let left = hits,
+          freed = 0;
+        for (const j of level.tray) if (j.c === c && j.a && (left -= j.a) >= 0) freed++;
+        return { c, hits, freed };
+      }),
+      best = colors.sort((a, b) => b.freed - a.freed || b.hits - a.hits)[0];
+    if (!best) return null;
+    const tight = level.freePads <= 2;
+    return stuck || level.freePads <= 1 || (tight && best.freed) || best.hits >= power * 0.9 ? best.c : null;
   }
   // ---------- Begleiter ----------
   // true, wenn er geholfen hat. stuck: es gibt gerade keinen guten Zug

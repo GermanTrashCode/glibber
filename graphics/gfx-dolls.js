@@ -121,14 +121,16 @@ const Dolls = (() => {
       d.body.geometry = j.c === '*' ? this.gfx.geo.rain : this.gfx.geo.body;
       d.face.geometry = this.gfx.geo[(L ? 'l' : 'f') + (o.mood || 'ok')];
       d.face.material = this.gfx.materials.all.face;
-      if (this.hat && !d.hat) {
-        d.hat = new T.Mesh(this.hat, this.gfx.materials.all.face);
+      const hat = o.crown ? Items.geo('hat', 'krone').body : this.hat;
+      if (hat && !d.hat) {
+        d.hat = new T.Mesh(hat, this.gfx.materials.all.face);
         d.lean.add(d.hat);
       }
       if (d.hat) {
-        d.hat.visible = !!this.hat;
-        if (this.hat) d.hat.geometry = this.hat;
+        d.hat.visible = !!hat;
+        if (hat) d.hat.geometry = hat;
       }
+      this.pearls(d, o.pearls || 0, j.only);
       if (j.laps && !d.lap) {
         d.lap = new T.Mesh(this.gfx.geo.num, this.gfx.materials.label('+1'));
         d.lap.position.set(0.95, 0.75, 1.35);
@@ -144,6 +146,27 @@ const Dolls = (() => {
       d.num.position.set(0, -0.3, 0.97);
       d.num.scale.setScalar(1.45);
       return d;
+    }
+    // Perlen in der gewählten Farbe kreisen um den Regenbogen-Glibbi, je stärker er ist, desto mehr
+    pearls(d, count, color) {
+      if (!d.pearls && !count) return;
+      if (!d.pearls) {
+        d.pearls = new T.Group();
+        for (let i = 0; i < 6; i++) {
+          const pearl = new T.Mesh(this.gfx.geo.pearl, this.gfx.materials.all.face),
+            ink = new T.Mesh(this.gfx.geo.pearl, this.gfx.materials.all.ink);
+          ink.scale.setScalar(1.22);
+          pearl.add(ink);
+          d.pearls.add(pearl);
+        }
+        d.root.add(d.pearls);
+      }
+      d.pearls.children.forEach((pearl, i) => {
+        const t = (i / Math.max(1, count)) * Math.PI * 2 + (calm ? 0 : this.gfx.now * 3);
+        pearl.visible = i < count;
+        pearl.material = this.gfx.materials.gummy(color || '*');
+        pearl.position.set(Math.cos(t) * 1.45, 1.05, Math.sin(t) * 1.3);
+      });
     }
     tube(a, b, ca, cb) {
       const A = new T.Vector3(a.x, a.y + 0.85, a.z + 0.1),

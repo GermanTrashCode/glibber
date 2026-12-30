@@ -15,6 +15,7 @@ class Game {
     this.wishes = new Wishes(this);
     this.match = new Match(this);
     this.boosters = new Boosters(this);
+    this.rainbow = new Rainbow(this);
     this.companions = new Companions(this);
     this.lessons = new Lessons(this);
     this.daily = new Daily(this);

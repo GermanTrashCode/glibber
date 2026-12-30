@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1a7df0">
-<link rel="stylesheet" href="fonts.css?v=0be73b3257">
+<link rel="stylesheet" href="fonts.css?v=69b3fb44f1">
 <style>
 :root{color-scheme:light;--teal:#9b9097;--deep:#1c2f9e;--ink:#1b1c3a;--cream:#fff3dd;--coral:#2f62ff;
  --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
@@ -64,7 +64,7 @@ canvas#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 #streak{width:max-content;max-width:100%;margin:0 auto 12px;background:#ff5a1f;border-radius:14px;padding:4px 14px;font-size:15px;font-weight:900;box-shadow:0 0 0 2px #7a2200}
 .go{position:absolute;left:0;right:0;bottom:0;padding:12px 24px calc(var(--b) + 22px)}
 .big.super{background:linear-gradient(#b86bff,#7a22ea);box-shadow:inset 0 3px 0 #dcb8ff,0 6px 0 #4d0fa8,0 0 0 3px #2b0766;text-shadow:0 2px 0 #2b0766}.big.super::after{content:attr(data-sub);display:block;font-size:15px}
-.boost.rain{background:radial-gradient(circle,#1c2f9e 0 46%,#0000 48%),conic-gradient(#ff3b4e,#ffb300,#5ee432,#22c7ff,#a24bff var(--f),#0d1650 var(--f));border-radius:50%;width:60px;justify-self:center;box-shadow:0 0 0 2px #081b57}.boost.rain b{color:#fff;font-weight:400;font-size:18px}
+.boost.rain.full.on::before{display:none}.boost.rain{background:radial-gradient(circle,#1c2f9e 0 46%,#0000 48%),conic-gradient(#ff3b4e,#ffb300,#5ee432,#22c7ff,#a24bff var(--f),#0d1650 var(--f));border-radius:50%;width:60px;justify-self:center;box-shadow:0 0 0 2px #081b57}.boost.rain b{color:#fff;font-weight:400;font-size:18px}
 .boost.rain.full{background:conic-gradient(#ff3b4e,#ffb300,#5ee432,#22c7ff,#a24bff,#ff3b4e);animation:throb .6s ease-in-out infinite alternate}.boost.rain.full b{-webkit-text-stroke:5px #14206e;paint-order:stroke fill;font-size:21px}@keyframes throb{to{scale:1.13;box-shadow:0 0 0 2px #081b57,0 0 18px 4px #fff}}
 .pop{position:absolute;z-index:4;pointer-events:none;white-space:nowrap;color:#ffe14a;-webkit-text-stroke:7px #4a1c86;paint-order:stroke fill;translate:-50% -50%;animation:pop 1s ease-out both}@keyframes pop{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.2);opacity:1}30%{transform:scale(1)}70%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
 .alarm{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 70px 26px #ff1030}.danger .alarm{opacity:.85;animation:alarm .85s ease-in-out infinite}@keyframes alarm{50%{opacity:.4}}
@@ -85,7 +85,7 @@ a.big{display:grid;place-items:center;text-decoration:none}.big.alt{background:l
 .fly{position:absolute;z-index:4;width:28px;height:28px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff3a0 0 30%,#f59a00 33% 42%,#ffd021 45%);box-shadow:inset 0 -3px 0 #e08a00,0 0 0 2px #8a4b00}
 @keyframes in{from{transform:scale(.8);opacity:0}}
 .card h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;background:linear-gradient(#9a55ff,#6a1fe0);color:#fff;font-size:30px;margin:0 -4px 16px;padding:14px 10px;border-radius:20px;box-shadow:inset 0 2px 0 #cfa9ff,0 5px 0 #3f0d92}
-.card p{margin:0 0 16px}.card canvas{width:150px;display:block;margin:0 auto 12px;border-radius:14px}
+.card p{margin:0 0 16px}.card .tiny{background:none;color:inherit;font-size:14px;line-height:1.25;padding:0;margin:7px 0 10px}.card canvas{width:150px;display:block;margin:0 auto 12px;border-radius:14px}
 .card .win{font-size:26px;margin-bottom:18px}
 .card p,.card dl{background:#fff1da;color:#4a2a1c;border-radius:16px;padding:12px 14px}.card .win{background:none;color:#fff;padding:0}.card dl{display:grid;grid-template-columns:44px 1fr;gap:10px 12px;text-align:left;margin:0 0 18px;align-items:center}.card dt svg{width:42px;height:42px;display:block}.card dd{margin:0;font-size:15px;line-height:1.3}
 @media(prefers-reduced-motion:reduce){.card,.hud,#homeTop,.boosts,#homeBot{animation:none}}
@@ -166,70 +166,72 @@ a.big{display:grid;place-items:center;text-decoration:none}.big.alt{background:l
   <label id="tick" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
   <div id="modal" class="modal" hidden></div>
 </div>
-<script src="three.min.js?v=0be73b3257"></script>
-<script src="texts/language.js?v=0be73b3257"></script>
-<script src="texts/en.js?v=0be73b3257"></script>
-<script src="texts/fr.js?v=0be73b3257"></script>
-<script src="texts/es.js?v=0be73b3257"></script>
-<script src="rules/rng.js?v=0be73b3257"></script>
-<script src="rules/picture.js?v=0be73b3257"></script>
-<script src="rules/photo.js?v=0be73b3257"></script>
-<script src="rules/track.js?v=0be73b3257"></script>
-<script src="rules/board.js?v=0be73b3257"></script>
-<script src="rules/queue.js?v=0be73b3257"></script>
-<script src="rules/bosses.js?v=0be73b3257"></script>
-<script src="rules/level-plan.js?v=0be73b3257"></script>
-<script src="rules/level-builder.js?v=0be73b3257"></script>
-<script src="rules/level.js?v=0be73b3257"></script>
-<script src="rules/endless.js?v=0be73b3257"></script>
-<script src="rules/simulator.js?v=0be73b3257"></script>
-<script src="rules/photo-tuner.js?v=0be73b3257"></script>
-<script src="play/season.js?v=0be73b3257"></script>
-<script src="graphics/shapes.js?v=0be73b3257"></script>
-<script src="graphics/materials.js?v=0be73b3257"></script>
-<script src="graphics/gfx-blocks.js?v=0be73b3257"></script>
-<script src="graphics/boss-models.js?v=0be73b3257"></script>
-<script src="graphics/gfx-boss.js?v=0be73b3257"></script>
-<script src="graphics/gfx-dolls.js?v=0be73b3257"></script>
-<script src="graphics/gfx-effects.js?v=0be73b3257"></script>
-<script src="graphics/gfx-studio.js?v=0be73b3257"></script>
-<script src="graphics/gfx.js?v=0be73b3257"></script>
-<script src="graphics/items.js?v=0be73b3257"></script>
-<script src="island/statues.js?v=0be73b3257"></script>
-<script src="island/residents.js?v=0be73b3257"></script>
-<script src="island/scenery.js?v=0be73b3257"></script>
-<script src="island/world.js?v=0be73b3257"></script>
-<script src="play/part.js?v=0be73b3257"></script>
-<script src="sound/music.js?v=0be73b3257"></script>
-<script src="sound/sound.js?v=0be73b3257"></script>
-<script src="sound/sfx.js?v=0be73b3257"></script>
-<script src="graphics/chest.js?v=0be73b3257"></script>
-<script src="play/save.js?v=0be73b3257"></script>
-<script src="play/vault.js?v=0be73b3257"></script>
-<script src="play/boosters.js?v=0be73b3257"></script>
-<script src="play/companions.js?v=0be73b3257"></script>
-<script src="play/progress.js?v=0be73b3257"></script>
-<script src="play/match.js?v=0be73b3257"></script>
-<script src="play/lessons.js?v=0be73b3257"></script>
-<script src="play/coach.js?v=0be73b3257"></script>
-<script src="play/input.js?v=0be73b3257"></script>
-<script src="play/quality.js?v=0be73b3257"></script>
-<script src="menu/painter.js?v=0be73b3257"></script>
-<script src="menu/screen.js?v=0be73b3257"></script>
-<script src="menu/home.js?v=0be73b3257"></script>
-<script src="menu/daily.js?v=0be73b3257"></script>
-<script src="menu/ride.js?v=0be73b3257"></script>
-<script src="menu/photos.js?v=0be73b3257"></script>
-<script src="menu/move.js?v=0be73b3257"></script>
-<script src="menu/backup.js?v=0be73b3257"></script>
-<script src="menu/main-menu.js?v=0be73b3257"></script>
-<script src="menu/wishes.js?v=0be73b3257"></script>
-<script src="menu/menu.js?v=0be73b3257"></script>
-<script src="menu/seasons.js?v=0be73b3257"></script>
-<script src="menu/shop.js?v=0be73b3257"></script>
-<script src="menu/unlocks.js?v=0be73b3257"></script>
-<script src="play/game.js?v=0be73b3257"></script>
-<script src="play/main.js?v=0be73b3257"></script>
+<script src="three.min.js?v=69b3fb44f1"></script>
+<script src="texts/language.js?v=69b3fb44f1"></script>
+<script src="texts/en.js?v=69b3fb44f1"></script>
+<script src="texts/fr.js?v=69b3fb44f1"></script>
+<script src="texts/es.js?v=69b3fb44f1"></script>
+<script src="rules/rng.js?v=69b3fb44f1"></script>
+<script src="rules/picture.js?v=69b3fb44f1"></script>
+<script src="rules/photo.js?v=69b3fb44f1"></script>
+<script src="rules/track.js?v=69b3fb44f1"></script>
+<script src="rules/board.js?v=69b3fb44f1"></script>
+<script src="rules/queue.js?v=69b3fb44f1"></script>
+<script src="rules/bosses.js?v=69b3fb44f1"></script>
+<script src="rules/level-plan.js?v=69b3fb44f1"></script>
+<script src="rules/level-builder.js?v=69b3fb44f1"></script>
+<script src="rules/level.js?v=69b3fb44f1"></script>
+<script src="rules/endless.js?v=69b3fb44f1"></script>
+<script src="rules/simulator.js?v=69b3fb44f1"></script>
+<script src="rules/photo-tuner.js?v=69b3fb44f1"></script>
+<script src="play/season.js?v=69b3fb44f1"></script>
+<script src="graphics/shapes.js?v=69b3fb44f1"></script>
+<script src="graphics/materials.js?v=69b3fb44f1"></script>
+<script src="graphics/gfx-blocks.js?v=69b3fb44f1"></script>
+<script src="graphics/boss-models.js?v=69b3fb44f1"></script>
+<script src="graphics/pet-models.js?v=69b3fb44f1"></script>
+<script src="graphics/gfx-boss.js?v=69b3fb44f1"></script>
+<script src="graphics/gfx-dolls.js?v=69b3fb44f1"></script>
+<script src="graphics/gfx-effects.js?v=69b3fb44f1"></script>
+<script src="graphics/gfx-studio.js?v=69b3fb44f1"></script>
+<script src="graphics/gfx.js?v=69b3fb44f1"></script>
+<script src="graphics/items.js?v=69b3fb44f1"></script>
+<script src="island/statues.js?v=69b3fb44f1"></script>
+<script src="island/residents.js?v=69b3fb44f1"></script>
+<script src="island/scenery.js?v=69b3fb44f1"></script>
+<script src="island/world.js?v=69b3fb44f1"></script>
+<script src="play/part.js?v=69b3fb44f1"></script>
+<script src="sound/music.js?v=69b3fb44f1"></script>
+<script src="sound/sound.js?v=69b3fb44f1"></script>
+<script src="sound/sfx.js?v=69b3fb44f1"></script>
+<script src="graphics/chest.js?v=69b3fb44f1"></script>
+<script src="play/save.js?v=69b3fb44f1"></script>
+<script src="play/vault.js?v=69b3fb44f1"></script>
+<script src="play/boosters.js?v=69b3fb44f1"></script>
+<script src="play/rainbow.js?v=69b3fb44f1"></script>
+<script src="play/companions.js?v=69b3fb44f1"></script>
+<script src="play/progress.js?v=69b3fb44f1"></script>
+<script src="play/match.js?v=69b3fb44f1"></script>
+<script src="play/lessons.js?v=69b3fb44f1"></script>
+<script src="play/coach.js?v=69b3fb44f1"></script>
+<script src="play/input.js?v=69b3fb44f1"></script>
+<script src="play/quality.js?v=69b3fb44f1"></script>
+<script src="menu/painter.js?v=69b3fb44f1"></script>
+<script src="menu/screen.js?v=69b3fb44f1"></script>
+<script src="menu/home.js?v=69b3fb44f1"></script>
+<script src="menu/daily.js?v=69b3fb44f1"></script>
+<script src="menu/ride.js?v=69b3fb44f1"></script>
+<script src="menu/photos.js?v=69b3fb44f1"></script>
+<script src="menu/move.js?v=69b3fb44f1"></script>
+<script src="menu/backup.js?v=69b3fb44f1"></script>
+<script src="menu/main-menu.js?v=69b3fb44f1"></script>
+<script src="menu/wishes.js?v=69b3fb44f1"></script>
+<script src="menu/menu.js?v=69b3fb44f1"></script>
+<script src="menu/seasons.js?v=69b3fb44f1"></script>
+<script src="menu/shop.js?v=69b3fb44f1"></script>
+<script src="menu/unlocks.js?v=69b3fb44f1"></script>
+<script src="play/game.js?v=69b3fb44f1"></script>
+<script src="play/main.js?v=69b3fb44f1"></script>
 <script>
 navigator.serviceWorker?.register('sw.js').catch(() => {});
 navigator.storage?.persist?.().catch(() => {});

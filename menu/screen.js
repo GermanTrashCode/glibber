@@ -172,7 +172,7 @@ class Screen extends Part {
         ? tr('{n} Siege in Folge: 2 Volltreffer geschenkt', { n: this.save.streak })
         : tr('Sieg! Ein Volltreffer geschenkt');
     this.$('boosts').innerHTML =
-      `<button class="boost rain ${m >= need ? 'full' : ''}" id="b-rain" style="--f:${(m / need) * 360}deg" aria-label="${tr('Regenbogen-Glibbi, {m} von {n} Volltreffern', { m, n: need })}"><b class="lil">${m >= need ? tr('Los!') : m + '/' + need}</b></button>` +
+      `<button class="boost rain ${m >= need ? 'full' : ''} ${this.rainbow.aiming ? 'on' : ''}" id="b-rain" style="--f:${(m / need) * 360}deg" aria-label="${tr('Regenbogen-Glibbi, {m} von {n} Volltreffern', { m, n: need })}"><b class="lil">${this.rainbow.aiming ? '✕' : m >= need ? tr('Los!') : m + '/' + need}</b></button>` +
       Object.keys(Boosters.LIST)
         .sort((a, b) => Boosters.LIST[a].lv - Boosters.LIST[b].lv)
         .map(k =>
@@ -184,7 +184,7 @@ class Screen extends Part {
     const fresh = Object.keys(this.save.fresh).length;
     this.$('newN').hidden = !fresh;
     this.$('newN').textContent = fresh;
-    this.$('b-rain').onclick = () => this.match.useRain();
+    this.$('b-rain').onclick = () => this.rainbow.use();
     for (const k in Boosters.LIST) this.$('b-' + k).onclick = () => this.boosters.use(k);
   }
   card(html, acts) {

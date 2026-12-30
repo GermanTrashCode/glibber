@@ -144,6 +144,7 @@ class Save {
     const figure = j =>
       Save.isObject(j) &&
       Number.isFinite(j.id) &&
+      (j.only === undefined || (color(j.only) && j.only !== '*')) &&
       (j.max ? Number.isFinite(j.ice) : color(j.c) && Number.isFinite(j.a) && Number.isFinite(j.g));
     return (
       Save.isObject(r) &&
@@ -167,7 +168,8 @@ class Save {
       (r.mate === undefined || (Save.isObject(r.mate) && Object.hasOwn(Boss.ALL, r.mate.kind))) &&
       Save.isObject(r.links) &&
       Number.isFinite(r.trayN) &&
-      Number.isFinite(r.meter)
+      Number.isFinite(r.meter) &&
+      (r.rescued === undefined || (Number.isInteger(r.rescued) && r.rescued >= 0))
     );
   }
   static read(key) {

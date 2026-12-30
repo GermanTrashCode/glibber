@@ -76,6 +76,7 @@ class Home extends Part {
     this.$('home').classList.remove('leave');
     this.screen.closeModal();
     this.boosters.mode = null;
+    this.rainbow.reset();
     this.$('cheer').hidden = !won;
     this.$('game').hidden = true;
     this.$('home').hidden = false;

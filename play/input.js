@@ -12,9 +12,9 @@ class Input extends Part {
       stage.addEventListener(type, e => this.up(e, type === 'pointerup'));
     addEventListener('keydown', e => this.key(e));
   }
-  // Wer gerade ein Ziel im Bild braucht: ein Booster oder der Begleiter
+  // Wer gerade ein Ziel im Bild braucht: ein Booster, der Regenbogen-Glibbi oder der Begleiter
   get aimer() {
-    return [this.boosters, this.companions].find(o => o.aiming);
+    return [this.boosters, this.rainbow, this.companions].find(o => o.aiming);
   }
   get onIsland() {
     return !this.$('home').hidden;

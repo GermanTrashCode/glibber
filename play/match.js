@@ -1,6 +1,7 @@
 // Ein laufendes Level: nimmt Züge entgegen, bewegt das Band und zeigt, was die Regeln in Level melden.
 class Match extends Part {
-  static CONTINUE = 200; // Preis fürs Weiterspielen
+  // Preis fürs Weiterspielen: auf jeder Insel mehr, im selben Level jedes Mal doppelt. away: außerhalb der Inseln
+  static CONTINUE = { base: 200, island: 100, away: 300 };
   static SPECIAL = {
     gift: ['Das Geschenk', 'Pack es aus! Darin steckt ein zweites Bild. Halte Plätze frei.'],
     dark: ['Nachtschicht', 'Es ist dunkel. Du siehst nur die Farben, die vorne liegen.'],
@@ -42,6 +43,7 @@ class Match extends Part {
     if (!old) this.prepare(level);
     Object.assign(this, { fast: false, speed: 1, freeze: 0 });
     this.boosters.mode = null;
+    this.rainbow.reset();
     this.coach.hide();
     this.lessons.pause = 1;
     this.gfx.open(level);
@@ -83,6 +85,8 @@ class Match extends Part {
       screen.tip(tr(text), 7);
     } else if (level.gift) screen.tip(tr('Geschenk: Heute hast du einen Ablageplatz mehr.'), 5);
     else if (level.hard) screen.tip(tr('Superschwer! Plane die Ablage gut.'), 4);
+    else if (level.index > 0 && level.rainStage > 0 && level.index === level.rainStage * Level.RAIN.every)
+      screen.tip(tr('Dein Regenbogen-Glibbi ist gewachsen! Er schafft jetzt {n} Blöcke.', { n: level.rainPower }), 5);
   }
   again() {
     const { level } = this;
@@ -145,33 +149,6 @@ class Match extends Part {
       this.launch(group);
     }
   }
-  useRain() {
-    this.sound.wake();
-    const { level } = this;
-    if (!level || level.state !== 'play') return;
-    const miss = level.rainNeed - level.meter;
-    if (miss > 0) {
-      this.sfx.no();
-      const text =
-        miss === 1
-          ? 'Noch ein Volltreffer bis zum Regenbogen-Glibbi.'
-          : 'Noch {n} Volltreffer bis zum Regenbogen-Glibbi.';
-      return this.screen.tip(tr(text, { n: miss }), 3);
-    }
-    if (level.freeBelt < 1) {
-      this.gfx.full();
-      return this.sfx.no();
-    }
-    const j = level.sendRainbow();
-    Object.assign(this.gfx.dolls.view(j), { x: -6, y: 1, z: 17, s: 1, fresh: 0 });
-    this.gfx.launch(j, j.p);
-    level.warned = 0;
-    this.save.learn.rain = 1;
-    this.wishes.note('rain');
-    this.sfx.rain();
-    this.screen.hud();
-    this.progress.store();
-  }
 
   // ---------- Zeit ----------
   tick(dt) {
@@ -213,7 +190,13 @@ class Match extends Part {
   moveBelt(dt) {
     const { level } = this,
       pace = this.fast ? 2.4 : this.isDramatic ? 0.45 : 1,
-      step = level.n * 0.95 * dt * this.speed * pace * (this.boosters.aiming || this.companions.wants ? 0.12 : 1),
+      step =
+        level.n *
+        0.95 *
+        dt *
+        this.speed *
+        pace *
+        (this.boosters.aiming || this.rainbow.aiming || this.companions.wants ? 0.12 : 1),
       passed = [];
     for (const j of level.belt) {
       const from = j.p;
@@ -405,9 +388,16 @@ class Match extends Part {
     }, 650);
   }
   // Weiterspielen für Münzen: alles wartet in der Extra-Reihe, die Plätze sind wieder frei
+  get price() {
+    const { base, island, away } = Match.CONTINUE,
+      { index, rescued = 0 } = this.level,
+      first = index < 0 ? away : base + island * Math.min(5, Math.floor(index / World.SIZE));
+    return first * 2 ** rescued;
+  }
   rescue() {
-    if (this.save.coins < Match.CONTINUE) return;
-    this.save.coins -= Match.CONTINUE;
+    const { price } = this;
+    if (this.save.coins < price) return;
+    this.save.coins -= price;
     for (const j of this.level.rescue()) this.gfx.dolls.view(j).hop = 0.42;
     this.gfx.bank();
     this.$('app').classList.remove('danger');

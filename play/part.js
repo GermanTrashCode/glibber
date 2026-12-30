@@ -21,6 +21,7 @@ for (const name of [
   'backup',
   'move',
   'boosters',
+  'rainbow',
   'companions',
   'lessons',
   'coach',

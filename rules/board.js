@@ -37,19 +37,26 @@ class Board {
   }
 
   // ---------- Treffer ----------
+  // Die Zelle, die in Schussrichtung an k-ter Stelle liegt
+  cellAt(lane, k) {
+    const { n } = this;
+    if (lane.side === 0) return (n - 1 - k) * n + lane.i;
+    if (lane.side === 1) return lane.i * n + n - 1 - k;
+    return lane.side === 2 ? k * n + lane.i : lane.i * n + k;
+  }
   // Erster Block in Schussrichtung oder -1, wenn dort nichts steht oder der Block noch geschützt ist
   target(lane, seeThrough = false) {
-    const { n, cells } = this;
-    for (let k = 0; k < n; k++) {
-      const i =
-        lane.side === 0
-          ? (n - 1 - k) * n + lane.i
-          : lane.side === 1
-            ? lane.i * n + n - 1 - k
-            : lane.side === 2
-              ? k * n + lane.i
-              : lane.i * n + k;
-      if (cells[i]) return !seeThrough && this.isGuarded(i) ? -1 : i;
+    for (let k = 0; k < this.n; k++) {
+      const i = this.cellAt(lane, k);
+      if (this.cells[i]) return !seeThrough && this.isGuarded(i) ? -1 : i;
+    }
+    return -1;
+  }
+  // Erster freier Block der Farbe c in Schussrichtung, auch hinter anderen, sonst -1
+  targetOf(lane, c) {
+    for (let k = 0; k < this.n; k++) {
+      const i = this.cellAt(lane, k);
+      if (this.cells[i] && this.cells[i][0] === c && !this.isGuarded(i)) return i;
     }
     return -1;
   }

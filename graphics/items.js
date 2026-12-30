@@ -364,180 +364,16 @@ const Items = (() => {
         })
       }
     };
+    // Die Modelle dazu stehen in PetModels, Preis und Stufe kommen aus PLAN
     static PET = {
-      hase: {
-        name: 'Hase',
-        cost: 160,
-        make: () => ({
-          hop: 1,
-          body: [
-            [ball(0, 0.3, -0.05, 0.27, 0.27, 0.34), '#ffffff'],
-            [ball(0, 0.62, 0.22, 0.22, 0.21, 0.2), '#ffffff'],
-            [ball(-0.1, 0.98, 0.17, 0.07, 0.24, 0.05, 8), '#ffd3e2'],
-            [ball(0.1, 0.98, 0.17, 0.07, 0.24, 0.05, 8), '#ffd3e2'],
-            [ball(0, 0.32, -0.4, 0.11, 0.11, 0.11, 8), '#ffffff'],
-            [ball(0, 0.58, 0.42, 0.04, 0.03, 0.03, 6), '#ff7da8'],
-            [ball(-0.14, 0.07, 0.15, 0.1, 0.07, 0.15, 8), '#f2f2f8'],
-            [ball(0.14, 0.07, 0.15, 0.1, 0.07, 0.15, 8), '#f2f2f8'],
-            ...eyes(0.1, 0.67, 0.39)
-          ]
-        })
-      },
-      ente: {
-        name: 'Ente',
-        cost: 200,
-        make: () => ({
-          body: [
-            [ball(0, 0.32, 0, 0.28, 0.24, 0.38), '#ffd92e'],
-            [ball(0, 0.68, 0.24, 0.2, 0.2, 0.2), '#ffd92e'],
-            [ball(0, 0.64, 0.46, 0.13, 0.05, 0.13, 8), '#ff8a1f'],
-            [ball(0, 0.42, -0.38, 0.1, 0.1, 0.12, 8), '#ffd92e'],
-            [ball(-0.27, 0.34, -0.02, 0.06, 0.14, 0.22, 8), '#ffbf12'],
-            [ball(0.27, 0.34, -0.02, 0.06, 0.14, 0.22, 8), '#ffbf12'],
-            [ball(-0.12, 0.05, 0.06, 0.1, 0.04, 0.14, 8), '#ff8a1f'],
-            [ball(0.12, 0.05, 0.06, 0.1, 0.04, 0.14, 8), '#ff8a1f'],
-            ...eyes(0.11, 0.74, 0.39)
-          ]
-        })
-      },
-      katze: {
-        name: 'Katze',
-        cost: 280,
-        make: () => ({
-          body: [
-            ...legs('#ff9a3c', 0.16, 0.22, 0.26),
-            [ball(0, 0.4, 0, 0.24, 0.21, 0.38), '#ff9a3c'],
-            [ball(0, 0.68, 0.36, 0.24, 0.21, 0.2), '#ff9a3c'],
-            [cone(0.09, 0.2, -0.14, 0.92, 0.34, 4), '#e8782a'],
-            [cone(0.09, 0.2, 0.14, 0.92, 0.34, 4), '#e8782a'],
-            [ball(0, 0.61, 0.53, 0.11, 0.08, 0.06, 8), '#ffffff'],
-            [ball(0, 0.64, 0.59, 0.03, 0.025, 0.02, 6), '#ff7da8'],
-            [cyl(0.045, 0.06, 0.5, 0, 0.66, -0.42, 8), '#e8782a'],
-            ...eyes(0.1, 0.73, 0.52)
-          ]
-        })
-      },
-      kroete: {
-        name: 'Schildkröte',
-        cost: 320,
-        make: () => ({
-          slow: 1,
-          body: [
-            ...legs('#7fd06a', 0.3, 0.26, 0.2, 0.1),
-            [ball(0, 0.32, 0, 0.42, 0.3, 0.48), '#3a9a55'],
-            [ball(0, 0.42, 0, 0.3, 0.26, 0.34), '#59c06e'],
-            [ball(0, 0.4, 0.6, 0.17, 0.16, 0.19), '#8fe07a'],
-            ...eyes(0.08, 0.46, 0.74)
-          ]
-        })
-      },
-      biene: {
-        name: 'Biene',
-        cost: 380,
-        make: () => ({
-          fly: 1,
-          body: [
-            [ball(0, 0.3, 0, 0.24, 0.23, 0.32), '#ffd92e'],
-            [
-              cyl(0.235, 0.235, 0.09, 0, 0, 0)
-                .rotateX(Math.PI / 2)
-                .translate(0, 0.3, -0.06),
-              '#262a33'
-            ],
-            [
-              cyl(0.18, 0.18, 0.08, 0, 0, 0)
-                .rotateX(Math.PI / 2)
-                .translate(0, 0.3, -0.21),
-              '#262a33'
-            ],
-            [ball(-0.24, 0.56, -0.02, 0.22, 0.03, 0.13, 8), '#e4f6ff'],
-            [ball(0.24, 0.56, -0.02, 0.22, 0.03, 0.13, 8), '#e4f6ff'],
-            ...eyes(0.1, 0.36, 0.27)
-          ]
-        })
-      },
-      dino: {
-        name: 'Dino',
-        cost: 950,
-        make: () => ({
-          slow: 1,
-          body: [
-            [cyl(0.15, 0.13, 0.36, -0.2, 0.18, 0), '#28a860'],
-            [cyl(0.15, 0.13, 0.36, 0.2, 0.18, 0), '#28a860'],
-            [ball(0, 0.62, -0.05, 0.36, 0.4, 0.4), '#38cc74'],
-            [ball(0, 0.55, 0.16, 0.24, 0.3, 0.24), '#d9f7b0'],
-            [ball(0, 1.2, 0.22, 0.32, 0.27, 0.34), '#38cc74'],
-            [ball(0, 1.1, 0.46, 0.24, 0.15, 0.2), '#38cc74'],
-            [cone(0.2, 0.8, 0, 0, 0, 10).rotateX(-1.9).translate(0, 0.34, -0.6), '#38cc74'],
-            ...[
-              [1.52, 0.1],
-              [1.3, -0.12],
-              [0.98, -0.34],
-              [0.66, -0.46]
-            ].map(([y, z]) => [cone(0.1, 0.24, 0, y, z, 4), '#ff8a1f']),
-            ...eyes(0.17, 1.3, 0.48, 0.06)
-          ]
-        })
-      },
-      einhorn: {
-        name: 'Einhorn',
-        make: () => ({
-          hop: 1,
-          body: [
-            ...legs('#ffffff', 0.17, 0.26, 0.34, 0.075),
-            [ball(0, 0.5, 0, 0.26, 0.24, 0.42), '#ffffff'],
-            [ball(0, 0.78, 0.3, 0.15, 0.28, 0.16), '#ffffff'],
-            [ball(0, 1, 0.44, 0.19, 0.18, 0.26), '#ffffff'],
-            [ball(0, 0.94, 0.64, 0.13, 0.1, 0.1, 10), '#ffd3e2'],
-            [cone(0.07, 0.42, 0, 0, 0, 8).rotateX(0.45).translate(0, 1.32, 0.52), '#ffc81a'],
-            ...['#ff4058', '#ff9a1f', '#ffe02e', '#4be03a', '#2fa8ff', '#a24bff'].map((c, i) => [
-              ball(0, 1.18 - i * 0.1, 0.24 - i * 0.055, 0.09, 0.1, 0.1, 8),
-              c
-            ]),
-            ...['#ff5cae', '#2fa8ff', '#a24bff'].map((c, i) => [
-              ball((i - 1) * 0.07, 0.5 - i * 0.05, -0.5, 0.06, 0.2, 0.1, 8),
-              c
-            ]),
-            ...eyes(0.15, 1.05, 0.55, 0.045)
-          ]
-        })
-      },
-      drache: {
-        name: 'Schattendrache',
-        make: () => ({
-          fly: 1,
-          big: 1,
-          body: [
-            [ball(0, 0.4, 0, 0.3, 0.28, 0.46), '#2a1430'],
-            [ball(0, 0.34, 0.12, 0.22, 0.22, 0.34), '#ff3b1f'],
-            [ball(0, 0.72, 0.46, 0.23, 0.21, 0.24), '#2a1430'],
-            [ball(0, 0.64, 0.68, 0.16, 0.11, 0.15), '#3d1c46'],
-            [cone(0.07, 0.34, 0, 0, 0, 6).rotateX(-0.6).translate(-0.14, 1, 0.34), '#ffb02e'],
-            [cone(0.07, 0.34, 0, 0, 0, 6).rotateX(-0.6).translate(0.14, 1, 0.34), '#ffb02e'],
-            [cone(0.16, 0.8, 0, 0, 0, 8).rotateX(-1.75).translate(0, 0.42, -0.75), '#2a1430'],
-            [cone(0.13, 0.22, 0, 0.52, -1.14, 4), '#ff3b1f'],
-            ...[-1, 1].flatMap(s => [
-              [
-                new T.ConeGeometry(0.48, 1.05, 3)
-                  .scale(1, 1, 0.09)
-                  .rotateZ(-s * 1.15)
-                  .translate(s * 0.72, 0.8, -0.1),
-                '#a30d24'
-              ],
-              [
-                new T.ConeGeometry(0.3, 0.7, 3)
-                  .scale(1, 1, 0.1)
-                  .rotateZ(-s * 1.7)
-                  .translate(s * 0.62, 0.55, -0.16),
-                '#ff3b1f'
-              ],
-              [ball(s * 0.12, 0.78, 0.63, 0.06, 0.06, 0.05, 8), '#ffe14a'],
-              [ball(s * 0.12, 0.78, 0.67, 0.02, 0.05, 0.02, 6), '#16111c']
-            ]),
-            ...[0, 1, 2].map(i => [cone(0.08, 0.2, 0, 0.72 - i * 0.04, 0.1 - i * 0.24, 4), '#ff3b1f'])
-          ]
-        })
-      }
+      hase: { name: 'Hase' },
+      ente: { name: 'Ente' },
+      katze: { name: 'Katze' },
+      kroete: { name: 'Schildkröte' },
+      biene: { name: 'Biene' },
+      dino: { name: 'Dino' },
+      einhorn: { name: 'Einhorn' },
+      drache: { name: 'Schattendrache' }
     };
     // Hüte sitzen auf dem Kopf eines Glibbis (Kopf endet bei y = 1)
     static HAT = {
@@ -1062,9 +898,10 @@ const Items = (() => {
     }
     static geo(k, id) {
       if (k === 'boss') return BossModels.geo(id);
+      if (k === 'pet') return PetModels.geo(id);
       const key = k + id;
       if (Items.cache[key]) return Items.cache[key];
-      const src = { deco: Items.DECO, pet: Items.PET, hat: Items.HAT }[k][id].make();
+      const src = { deco: Items.DECO, hat: Items.HAT }[k][id].make();
       if (k === 'hat') return (Items.cache[key] = { body: Shapes.merge(src) });
       return (Items.cache[key] = { ...src, body: Shapes.merge(src.body), spin: src.spin && Shapes.merge(src.spin) });
     }

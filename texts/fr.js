@@ -155,8 +155,8 @@ Language.add('fr', {
     'Touche un Glibbi à l’avant. Il fait un tour de l’image et touche le premier bloc de chaque rangée si la couleur correspond. S’il lui reste des tirs, il lui faut une place.',
   'Nimmst du Glibbis direkt neben einem Eisblock, zählt er herunter und bricht bei 0. Unter Geistern steckt ein Glibbi, den du erst vorn erkennst.':
     'Prends des Glibbis juste à côté d’un bloc de glace : il décompte et casse à 0. Un fantôme cache un Glibbi que tu ne reconnais qu’à l’avant.',
-  'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi, der jede Farbe trifft. Halte den Finger gedrückt, dann läuft das Band schneller.':
-    'Un Glibbi qui tire tout en un seul tour, c’est un carton plein. Assez de cartons pleins réveillent le Glibbi arc-en-ciel, qui touche toutes les couleurs. Garde le doigt appuyé pour accélérer le tapis.',
+  'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi. Ab Level 6 suchst du ihm eine Farbe aus, und mit jeder Insel wird er stärker. Halte den Finger gedrückt, dann läuft das Band schneller.':
+    'Un Glibbi qui tire tout en un seul tour, c’est un carton plein. Assez de cartons pleins réveillent le Glibbi arc-en-ciel. À partir du niveau 6, tu lui choisis une couleur, et il devient plus fort à chaque île. Garde le doigt appuyé pour accélérer le tapis.',
   'Muscheln brauchen zwei Treffer.': 'Les coquillages demandent deux tirs.',
   'Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.':
     'Si l’aiguillage est fermé, le prochain Glibbi ne fait qu’un demi-tour.',
@@ -530,6 +530,17 @@ Language.add('fr', {
   Erde: 'Terre',
   Teleskop: 'Télescope',
   Raumstation: 'Station spatiale',
+  'Das Band ist gerade voll.': 'Le tapis est plein pour l’instant.',
+  'Welche Farbe soll weg? Tippe sie im Bild an. Er schafft bis zu {n} Blöcke.':
+    'Quelle couleur doit partir ? Touche-la sur l’image. Il enlève jusqu’à {n} blocs.',
+  'Dein Regenbogen-Glibbi ist gewachsen! Er schafft jetzt {n} Blöcke.':
+    'Ton Glibbi arc-en-ciel a grandi ! Il enlève maintenant {n} blocs.',
+  'Dein Regenbogen-Glibbi ist bereit. Wähle eine Farbe, die auf der Ablage wartet, dann kann ein Platz frei werden.':
+    'Ton Glibbi arc-en-ciel est prêt. Choisis une couleur garée et sa place peut se libérer.',
+  'Jetzt mit Farbwahl!': 'Maintenant, choisis la couleur !',
+  'Ab jetzt suchst du dem Regenbogen-Glibbi eine Farbe aus. Er räumt bis zu {n} Blöcke davon ab, auch weiter hinten. Wartet die Farbe auf der Ablage, kann der Platz frei werden.':
+    'Désormais, tu choisis une couleur pour le Glibbi arc-en-ciel. Il en enlève jusqu’à {n} blocs, même derrière. Si cette couleur est garée, sa place peut se libérer.',
+  'Jedes weitere Mal in diesem Level kostet doppelt so viel.': 'Chaque fois de plus dans ce niveau coûte le double.',
   Hauptmenü: 'Menu principal',
   Spielen: 'Jouer',
   Endlosfahrt: 'Voyage sans fin',

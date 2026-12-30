@@ -460,8 +460,8 @@ const Residents = (() => {
         const it = Items.geo(kind, id),
           r = new T.Group();
         r.add(new T.Mesh(it.body, lam));
+        r.add(new T.Mesh(it.hull, this.world.gfx.materials.all.ink));
         if (kind === 'boss') {
-          r.add(new T.Mesh(it.hull, this.world.gfx.materials.all.ink));
           for (const o of r.children) {
             o.scale.setScalar(0.42);
             o.position.y = 0.5;

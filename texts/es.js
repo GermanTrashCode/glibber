@@ -154,8 +154,8 @@ Language.add('es', {
     'Toca un Glibbi de delante. Da una vuelta al dibujo y le da al primer bloque de cada fila si el color coincide. Si le sobran disparos, necesita un sitio.',
   'Nimmst du Glibbis direkt neben einem Eisblock, zählt er herunter und bricht bei 0. Unter Geistern steckt ein Glibbi, den du erst vorn erkennst.':
     'Si coges Glibbis justo al lado de un bloque de hielo, cuenta atrás y se rompe al llegar a 0. Los fantasmas esconden un Glibbi que solo reconoces delante.',
-  'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi, der jede Farbe trifft. Halte den Finger gedrückt, dann läuft das Band schneller.':
-    'Si un Glibbi gasta todo en una vuelta, es un pleno. Con suficientes plenos despierta el Glibbi arcoíris, que acierta a todos los colores. Mantén el dedo pulsado para acelerar la cinta.',
+  'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi. Ab Level 6 suchst du ihm eine Farbe aus, und mit jeder Insel wird er stärker. Halte den Finger gedrückt, dann läuft das Band schneller.':
+    'Si un Glibbi gasta todo en una vuelta, es un pleno. Con suficientes plenos despierta el Glibbi arcoíris. Desde el nivel 6 le eliges un color, y con cada isla se hace más fuerte. Mantén el dedo pulsado para acelerar la cinta.',
   'Muscheln brauchen zwei Treffer.': 'Las conchas necesitan dos disparos.',
   'Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.':
     'Si el desvío está cerrado, el próximo Glibbi solo da media vuelta.',
@@ -529,6 +529,17 @@ Language.add('es', {
   Erde: 'Tierra',
   Teleskop: 'Telescopio',
   Raumstation: 'Estación espacial',
+  'Das Band ist gerade voll.': 'La cinta está llena ahora mismo.',
+  'Welche Farbe soll weg? Tippe sie im Bild an. Er schafft bis zu {n} Blöcke.':
+    '¿Qué color quitamos? Tócalo en el dibujo. Quita hasta {n} bloques.',
+  'Dein Regenbogen-Glibbi ist gewachsen! Er schafft jetzt {n} Blöcke.':
+    '¡Tu Glibbi arcoíris ha crecido! Ahora quita {n} bloques.',
+  'Dein Regenbogen-Glibbi ist bereit. Wähle eine Farbe, die auf der Ablage wartet, dann kann ein Platz frei werden.':
+    'Tu Glibbi arcoíris está listo. Elige un color que esté aparcado y su sitio puede quedar libre.',
+  'Jetzt mit Farbwahl!': '¡Ahora eliges el color!',
+  'Ab jetzt suchst du dem Regenbogen-Glibbi eine Farbe aus. Er räumt bis zu {n} Blöcke davon ab, auch weiter hinten. Wartet die Farbe auf der Ablage, kann der Platz frei werden.':
+    'A partir de ahora eliges un color para el Glibbi arcoíris. Quita hasta {n} bloques, incluso los de atrás. Si ese color está aparcado, su sitio puede quedar libre.',
+  'Jedes weitere Mal in diesem Level kostet doppelt so viel.': 'Cada vez más en este nivel cuesta el doble.',
   Hauptmenü: 'Menú principal',
   Spielen: 'Jugar',
   Endlosfahrt: 'Viaje sin fin',

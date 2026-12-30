@@ -154,8 +154,8 @@ Language.add('en', {
     'Tap a Glibbi at the front. It rides once around the picture and hits the first block of each row if the colour matches. If it has shots left, it needs a parking spot.',
   'Nimmst du Glibbis direkt neben einem Eisblock, zählt er herunter und bricht bei 0. Unter Geistern steckt ein Glibbi, den du erst vorn erkennst.':
     'Take Glibbis right next to an ice block and it counts down, then breaks at 0. A ghost hides a Glibbi you only recognise at the front.',
-  'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi, der jede Farbe trifft. Halte den Finger gedrückt, dann läuft das Band schneller.':
-    'If a Glibbi uses all its shots in one lap, that’s a bullseye. Enough of them wake the Rainbow Glibbi, which hits every colour. Hold your finger down to speed up the belt.',
+  'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi. Ab Level 6 suchst du ihm eine Farbe aus, und mit jeder Insel wird er stärker. Halte den Finger gedrückt, dann läuft das Band schneller.':
+    'If a Glibbi uses all its shots in one lap, that’s a bullseye. Enough of them wake the Rainbow Glibbi. From level 6 you pick a colour for it, and it gets stronger with every island. Hold your finger down to speed up the belt.',
   'Muscheln brauchen zwei Treffer.': 'Shells need two hits.',
   'Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.':
     'If the switch is closed, the next Glibbi only rides half a lap.',
@@ -527,6 +527,17 @@ Language.add('en', {
   Erde: 'Earth',
   Teleskop: 'Telescope',
   Raumstation: 'Space station',
+  'Das Band ist gerade voll.': 'The belt is full right now.',
+  'Welche Farbe soll weg? Tippe sie im Bild an. Er schafft bis zu {n} Blöcke.':
+    'Which colour should go? Tap it in the picture. It clears up to {n} blocks.',
+  'Dein Regenbogen-Glibbi ist gewachsen! Er schafft jetzt {n} Blöcke.':
+    'Your Rainbow Glibbi has grown! It now clears {n} blocks.',
+  'Dein Regenbogen-Glibbi ist bereit. Wähle eine Farbe, die auf der Ablage wartet, dann kann ein Platz frei werden.':
+    'Your Rainbow Glibbi is ready. Pick a colour that is waiting on a parking spot and its spot can become free.',
+  'Jetzt mit Farbwahl!': 'Now you pick the colour!',
+  'Ab jetzt suchst du dem Regenbogen-Glibbi eine Farbe aus. Er räumt bis zu {n} Blöcke davon ab, auch weiter hinten. Wartet die Farbe auf der Ablage, kann der Platz frei werden.':
+    'From now on you pick a colour for the Rainbow Glibbi. It clears up to {n} blocks of it, even further back. If that colour is parked, its spot can become free.',
+  'Jedes weitere Mal in diesem Level kostet doppelt so viel.': 'Each further time in this level costs twice as much.',
   Hauptmenü: 'Main menu',
   Spielen: 'Play',
   Endlosfahrt: 'Endless ride',

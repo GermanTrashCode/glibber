@@ -65,7 +65,20 @@ class Lessons extends Part {
             n: this.level.rainNeed
           }),
           at: this.screen.boxOf('b-rain'),
-          act: () => this.match.useRain()
+          act: () => this.rainbow.use()
+        },
+      paint: () =>
+        this.level.picksColor &&
+        this.level.rainReady &&
+        this.level.freeBelt > 0 && {
+          title: tr('Jetzt mit Farbwahl!'),
+          text: tr(
+            'Ab jetzt suchst du dem Regenbogen-Glibbi eine Farbe aus. Er räumt bis zu {n} Blöcke davon ab, auch weiter hinten. Wartet die Farbe auf der Ablage, kann der Platz frei werden.',
+            { n: this.level.rainPower }
+          ),
+          at: this.screen.boxOf('b-rain'),
+          act: () => this.rainbow.use(),
+          later: tr('Später')
         },
       link: () => {
         const g = this.best(this.groups().filter(g => g.length > 1));
@@ -225,8 +238,7 @@ class Lessons extends Part {
     const { level, companions } = this;
     return (
       level.moves > 1 &&
-      !this.boosters.mode &&
-      !companions.picked &&
+      !this.busy &&
       !!level.helper?.canHelp &&
       (level.mate.kind === 'magnetron' || level.tray.length > 1) && {
         title: tr(companions.info.name),
@@ -241,7 +253,7 @@ class Lessons extends Part {
     return (
       this.level.moves > 1 &&
       !this.level.taught &&
-      !this.boosters.mode &&
+      !this.busy &&
       !this.progress.locked('boost', k) &&
       this.save.boosts[k] > 0 && {
         title: tr(Boosters.LIST[k].name),
@@ -252,8 +264,12 @@ class Lessons extends Part {
       }
     );
   }
+  // Der Spieler sucht gerade ein Ziel aus, da stört eine Erklärung
+  get busy() {
+    return !!this.boosters.mode || this.rainbow.aiming || !!this.companions.picked;
+  }
   next() {
-    if (this.level.state !== 'play' || !this.$('modal').hidden || this.boosters.mode || this.companions.picked) return;
+    if (this.level.state !== 'play' || !this.$('modal').hidden || this.busy) return;
     if (
       this.level.rainReady &&
       this.save.learn.rain &&
@@ -264,9 +280,13 @@ class Lessons extends Part {
       this.level.warned = 1;
       return this.say({
         title: tr('Es wird eng!'),
-        text: tr('Dein Regenbogen-Glibbi ist bereit und schafft Platz. Jetzt einsetzen?'),
+        text: this.level.picksColor
+          ? tr(
+              'Dein Regenbogen-Glibbi ist bereit. Wähle eine Farbe, die auf der Ablage wartet, dann kann ein Platz frei werden.'
+            )
+          : tr('Dein Regenbogen-Glibbi ist bereit und schafft Platz. Jetzt einsetzen?'),
         at: this.screen.boxOf('b-rain'),
-        act: () => this.match.useRain(),
+        act: () => this.rainbow.use(),
         later: tr('Noch nicht')
       });
     }

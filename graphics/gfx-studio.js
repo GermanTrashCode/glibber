@@ -34,7 +34,7 @@ const Studio = (() => {
           m.position.set(...it.at);
           if (!it.glow) g.add(m);
         }
-        if (kind === 'boss') g.add(new T.Mesh(it.hull, this.gfx.materials.all.ink));
+        if (it.hull) g.add(new T.Mesh(it.hull, this.gfx.materials.all.ink));
         g.rotation.y = kind === 'pet' ? 0.55 : kind === 'hat' || kind === 'boss' ? -0.25 : -0.35;
         const b = new T.Box3().setFromObject(g),
           c = b.getCenter(new T.Vector3()),

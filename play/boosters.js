@@ -60,6 +60,7 @@ class Boosters extends Part {
     if (!this.level || this.level.state !== 'play') return;
     const { screen } = this;
     this.companions.cancel();
+    this.rainbow.cancel();
     if (this.mode === kind) return this.cancel();
     if (this.mode) this.gfx.aim();
     const no = this.refusal(kind);

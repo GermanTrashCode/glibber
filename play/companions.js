@@ -161,6 +161,7 @@ class Companions extends Part {
     if (level.mate.used) return this.no('Er hat in diesem Level schon geholfen.');
     if (!level.helper.canHelp) return this.no(this.info.idle);
     this.boosters.cancel();
+    this.rainbow.cancel();
     this.picked = [];
     this.target = -1;
     this.next();
