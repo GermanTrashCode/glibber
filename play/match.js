@@ -40,7 +40,9 @@ class Match extends Part {
     const old = saved && saved.v === 6,
       level = old ? Level.restore(saved) : this.fresh(index);
     this.game.level = level;
-    if (!old) this.prepare(level);
+    this.companions.picked = null;
+    if (old) this.companions.join(level);
+    else this.prepare(level);
     Object.assign(this, { fast: false, speed: 1, freeze: 0 });
     this.boosters.mode = null;
     this.rainbow.reset();
@@ -61,7 +63,6 @@ class Match extends Part {
       { index } = level,
       normal = index >= 0 && !level.daily;
     let extraPad = false;
-    this.companions.picked = null;
     if (normal) {
       const tries = (save.tries[index] = (save.tries[index] || 0) + 1);
       extraPad = index >= save.level && tries > (level.hard ? 6 : 4);

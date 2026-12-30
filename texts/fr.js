@@ -436,7 +436,7 @@ Language.add('fr', {
   Begleiter: 'Compagnon',
   'Wartet in Level {n}.': "T'attend au niveau {n}.",
   'Danke, {name}!': 'Merci, {name} !',
-  'Er hat in diesem Level schon geholfen.': 'Il a déjà aidé dans ce niveau.',
+  'In diesem Level hat dir schon ein Begleiter geholfen.': 'Un compagnon t’a déjà aidé dans ce niveau.',
   Brummer: 'Bourdon',
   'Frisst bis zu acht Blöcke einer Farbe.': "Mange jusqu'à huit blocs d'une couleur.",
   'Zieh aufs Bild: Welche Farbe soll Brummer fressen?': "Glisse sur l'image : quelle couleur Bourdon doit-il manger ?",

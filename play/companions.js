@@ -115,6 +115,11 @@ class Companions extends Part {
   }
 
   // ---------- Im Level ----------
+  // Angefangenes Level geht weiter: Der neu gewählte kommt mit. Die eine Hilfe pro Level bleibt verbraucht
+  join(level) {
+    const { current } = this;
+    if (current && level.index >= 0 && !level.daily) level.mate = { kind: current, used: level.mate?.used || 0 };
+  }
   get info() {
     return Companions.LIST[this.level?.mate?.kind];
   }
@@ -158,7 +163,7 @@ class Companions extends Part {
     const { level } = this;
     if (!level?.mate || level.state !== 'play') return;
     if (this.picked) return this.cancel();
-    if (level.mate.used) return this.no('Er hat in diesem Level schon geholfen.');
+    if (level.mate.used) return this.no('In diesem Level hat dir schon ein Begleiter geholfen.');
     if (!level.helper.canHelp) return this.no(this.info.idle);
     this.boosters.cancel();
     this.rainbow.cancel();

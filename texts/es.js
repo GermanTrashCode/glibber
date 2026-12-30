@@ -435,7 +435,7 @@ Language.add('es', {
   Begleiter: 'Compañero',
   'Wartet in Level {n}.': 'Te espera en el nivel {n}.',
   'Danke, {name}!': '¡Gracias, {name}!',
-  'Er hat in diesem Level schon geholfen.': 'Ya te ha ayudado en este nivel.',
+  'In diesem Level hat dir schon ein Begleiter geholfen.': 'Un compañero ya te ha ayudado en este nivel.',
   Brummer: 'Zumbón',
   'Frisst bis zu acht Blöcke einer Farbe.': 'Se come hasta ocho bloques de un color.',
   'Zieh aufs Bild: Welche Farbe soll Brummer fressen?': 'Arrastra sobre la imagen: ¿qué color se come Zumbón?',

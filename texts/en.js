@@ -434,7 +434,7 @@ Language.add('en', {
   Begleiter: 'Companion',
   'Wartet in Level {n}.': 'Waiting in level {n}.',
   'Danke, {name}!': 'Thanks, {name}!',
-  'Er hat in diesem Level schon geholfen.': 'Already helped in this level.',
+  'In diesem Level hat dir schon ein Begleiter geholfen.': 'A companion has already helped you in this level.',
   Brummer: 'Buzzer',
   'Frisst bis zu acht Blöcke einer Farbe.': 'Eats up to eight blocks of one colour.',
   'Zieh aufs Bild: Welche Farbe soll Brummer fressen?': 'Drag onto the picture: which colour should Buzzer eat?',
