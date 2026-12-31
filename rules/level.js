@@ -301,6 +301,13 @@ class Level {
     this.meter = Math.min(this.rainNeed, this.meter + 1);
     return !was && this.rainReady;
   }
+  // Die Runde ist um und j hat noch Schüsse: kein Volltreffer mehr, die Serie reißt.
+  // Ist er leer und wartet nur auf seinen Partner, kann das Paar es noch in der ersten Runde schaffen
+  missed(j) {
+    if (!j.a && j.first) return;
+    j.first = false;
+    this.chain = 0;
+  }
   // Weg, auf dem j seine nächste Runde beginnt, mit Abstand zu allen, die gerade losgefahren sind
   lapStart(j) {
     let p = -this.track.again;
@@ -318,8 +325,7 @@ class Level {
     // Wartet schon ein Partner auf der Ablage, parkt er daneben, dann fahren sie zusammen weiter
     if (j.c !== '*' && this.cruising && !this.parked.some(o => o.g === j.g)) {
       j.p = this.lapStart(j);
-      j.first = false;
-      this.chain = 0;
+      this.missed(j);
       return 'again';
     }
     if (j.c !== '*' && this.freePads <= 0) {
@@ -329,9 +335,8 @@ class Level {
     }
     this.belt = this.belt.filter(o => o !== j);
     if (j.c === '*') return 'gone';
-    j.first = false;
+    this.missed(j);
     this.tray = Level.together([...this.tray, j]);
-    this.chain = 0;
     this.peak = Math.max(this.peak || 0, this.tray.length);
     return 'parked';
   }
