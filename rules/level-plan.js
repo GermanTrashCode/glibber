@@ -2,13 +2,13 @@
 class LevelPlan {
   // Besondere Level: gift = zweites Bild im Geschenk, dark = Nachtschicht, boss = Gegner foe
   // prettier-ignore
-  static SPECIAL = { 4: { kind: 'gift', seed: 46 }, 9: { kind: 'dark', seed: 29 }, 14: { kind: 'boss', foe: 'brummer', seed: 28 }, 19: { kind: 'dark', seed: 258 }, 24: { kind: 'gift', seed: 78 }, 29: { kind: 'boss', foe: 'tinto', seed: 19 }, 34: { kind: 'gift', seed: 57 }, 39: { kind: 'boss', foe: 'buhu', seed: 200 }, 49: { kind: 'boss', foe: 'frosti', seed: 205 }, 59: { kind: 'boss', foe: 'magnetron', seed: 807 } };
+  static SPECIAL = { 4: { kind: 'gift', seed: 46 }, 9: { kind: 'dark', seed: 29 }, 14: { kind: 'boss', foe: 'brummer', seed: 28 }, 19: { kind: 'dark', seed: 258 }, 24: { kind: 'gift', seed: 78 }, 29: { kind: 'boss', foe: 'tinto', seed: 19 }, 34: { kind: 'gift', seed: 57 }, 39: { kind: 'boss', foe: 'buhu', seed: 200 }, 49: { kind: 'boss', foe: 'frosti', seed: 902 }, 59: { kind: 'boss', foe: 'magnetron', seed: 1206 } };
   // Jedes fünfte Level ist superschwer. Die Startwerte stammen aus tune.js: Ein planender Testspieler (simulator.js)
   // hat jedes Level vielfach gespielt, ausgewählt wurden Startwerte mit der gewünschten Siegquote.
   // prettier-ignore
-  static SEEDS = [1, 1, 199, 322, 3, 54, 110, 172, 4, 75, 77, 64, 39, 2, 7, 33, 100, 18, 9, 6, 74, 88, 14, 4, 52, 41, 30, 26, 21, 316, 18, 93, 3, 73, 52, 18, 50, 20, 1, 35, 10, 309, 7, 4, 4, 21, 6, 411, 103, 10, 30, 5, 102, 6, 101, 45, 5, 7, 4, 16];
+  static SEEDS = [1, 1, 199, 322, 3, 54, 110, 172, 4, 75, 77, 64, 39, 2, 7, 33, 100, 18, 9, 6, 74, 88, 14, 4, 52, 41, 30, 26, 21, 316, 46, 13, 3, 113, 52, 20, 27, 105, 1, 35, 10, 309, 7, 13, 4, 111, 6, 411, 15, 10, 30, 24, 102, 6, 615, 8, 5, 15, 4, 2];
   // Neue Hindernisse ab Level 21, je Insel kommt eins dazu:
-  // shell = Flecken mit Muschelblöcken, points = Weiche (jede zweite Fahrt endet nach der halben Runde), bang = Knallbonbons
+  // shell = Flecken mit Muschelblöcken, points = Portal (jede dritte Fahrt springt von rechts nach links), bang = Knallbonbons
   // prettier-ignore
   static EXTRA = { 21: { shell: 4 }, 22: { shell: 5 }, 23: { shell: 5, chaos: 52 }, 24: { shell: 6, chaos: 50 }, 26: { shell: 6 }, 27: { shell: 5 }, 28: { shell: 7, chaos: 52 }, 29: { shell: 6 },
     31: { points: 1 }, 32: { points: 1 }, 33: { shell: 6 }, 34: { points: 1 }, 36: { points: 1 }, 37: { shell: 5, points: 1 }, 38: { points: 1, chaos: 50 }, 39: { shell: 7, chaos: 52 },
@@ -16,9 +16,9 @@ class LevelPlan {
     51: { bang: 6, shell: 6 }, 52: { points: 1 }, 53: { bang: 8, chaos: 55 }, 54: { shell: 8 }, 55: { points: 1, shell: 5 }, 56: { points: 1, bang: 6 }, 57: { shell: 6, bang: 6, chaos: 66 }, 58: { points: 1, shell: 5 }, 59: { bang: 8, chaos: 52 }, 60: { points: 1, shell: 5, bang: 5 } };
   // Tagesrätsel: jeder Wochentag hat seine Eigenart. 56 vorab durchgespielte Rätsel, danach geht es von vorn los.
   // prettier-ignore
-  static WEEK = [{ name: 'Boss-Sonntag', text: 'Heute stört ein Boss. Volltreffer vertreiben ihn.', kind: 'boss', o: { n: 18 } }, { name: 'Muschelmontag', text: 'Viele Blöcke stecken in Muscheln und brauchen zwei Treffer.', o: { shell: 8 } }, { name: 'Weichendienstag', text: 'Jede zweite Fahrt endet schon nach der halben Runde.', o: { points: 1 } }, { name: 'Mitternachtsmittwoch', text: 'Es ist dunkel. Du siehst nur die Farben, die vorne liegen.', kind: 'dark', o: { n: 18 } }, { name: 'Donnerknall', text: 'Knallbonbons reißen alle Nachbarn mit.', o: { bang: 8 } }, { name: 'Frostfreitag', text: 'Überall Eis. Zieh daneben, dann bricht es.', o: { ice: 8 } }, { name: 'Spuksamstag', text: 'Fast alle verstecken sich unter einem Tuch.', o: { hide: .6 } }];
+  static WEEK = [{ name: 'Boss-Sonntag', text: 'Heute stört ein Boss. Volltreffer vertreiben ihn.', kind: 'boss', o: { n: 18 } }, { name: 'Muschelmontag', text: 'Viele Blöcke stecken in Muscheln und brauchen zwei Treffer.', o: { shell: 8 } }, { name: 'Portaldienstag', text: 'Jede dritte Fahrt springt durchs Portal von rechts nach links.', o: { points: 1 } }, { name: 'Mitternachtsmittwoch', text: 'Es ist dunkel. Du siehst nur die Farben, die vorne liegen.', kind: 'dark', o: { n: 18 } }, { name: 'Donnerknall', text: 'Knallbonbons reißen alle Nachbarn mit.', o: { bang: 8 } }, { name: 'Frostfreitag', text: 'Überall Eis. Zieh daneben, dann bricht es.', o: { ice: 8 } }, { name: 'Spuksamstag', text: 'Fast alle verstecken sich unter einem Tuch.', o: { hide: .6 } }];
   // prettier-ignore
-  static DAILY_SEEDS = [4, 17, 62, 5, 61, 14, 67, 75, 23, 30, 5, 109, 81, 83, 28, 4, 17, 187, 21, 1, 16, 33, 14, 23, 7, 43, 29, 57, 26, 16, 22, 4, 36, 60, 10, 16, 35, 4, 42, 75, 10, 179, 7, 14, 4, 86, 39, 24, 4, 56, 8, 26, 664, 21, 67, 74];
+  static DAILY_SEEDS = [4, 17, 62, 5, 61, 51, 67, 75, 23, 30, 5, 109, 85, 83, 28, 4, 17, 187, 21, 54, 16, 33, 14, 23, 7, 43, 159, 57, 26, 16, 22, 4, 36, 121, 10, 16, 35, 4, 42, 75, 24, 179, 7, 14, 4, 86, 39, 41, 4, 56, 8, 26, 664, 21, 85, 74];
   // prettier-ignore
   static DAILY_BASE = {
     hard: false,

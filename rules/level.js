@@ -7,6 +7,8 @@ class Level {
   // away gilt für alles außerhalb der Inseln: Tagesrätsel, Endlosfahrt und eigene Bilder
   static RAIN = { normal: 6, hard: 9, gift: 2, shots: [12, 20, 25, 30, 35, 40], every: 10, away: 2, pick: 5 };
   static AREA_ROWS = 3; // so viele Reihen räumt der Bummelzug
+  static PORTAL = 3; // jede wievielte Fahrt durchs Portal geht
+  static LAST = 5; // so viele Letzte fahren von selbst weiter, bis sie leer sind
 
   #track;
   #grid;
@@ -36,6 +38,12 @@ class Level {
     if (level.line.relax().length) level.unveil();
     // und Verbundene getrennt auf der Ablage stehen
     if (level.tray) level.tray = Level.together(level.tray);
+    // Früher endete die Fahrt mit half nach der halben Runde, jetzt geht sie durchs Portal weiter
+    for (const j of level.belt || [])
+      if ('half' in j) {
+        if (j.half) j.port = true;
+        delete j.half;
+      }
     return level;
   }
 
@@ -66,7 +74,7 @@ class Level {
     }
   }
 
-  // Verbundene stehen nebeneinander, auch wenn durch die Weiche jemand zwischen ihnen angekommen ist
+  // Verbundene stehen nebeneinander, auch wenn durchs Portal jemand zwischen ihnen angekommen ist
   static together(figures) {
     const groups = new Map();
     for (const j of figures) groups.set(j.g, [...(groups.get(j.g) || []), j]);
@@ -134,18 +142,29 @@ class Level {
   get idle() {
     return this.line.isEmpty && !this.parked.length;
   }
-  // Ist die Weiche zu, endet die nächste Fahrt nach der halben Runde
-  get nextIsHalf() {
-    return !!this.jam || (!!this.points && this.turn % 2 === 1);
+  // So viele Abfahrten noch, bis das Portal offen ist. 0: Der Nächste fährt hinein, -1: Es kommt keins
+  get untilPortal() {
+    if (this.jam) return 0;
+    return this.points ? Level.PORTAL - 1 - (this.turn % Level.PORTAL) : -1;
+  }
+  get nextIsPort() {
+    return this.untilPortal === 0;
   }
   get nextLanes() {
-    return this.nextIsHalf ? this.track.halfLanes : this.track.allLanes;
+    return this.nextIsPort ? this.track.portLanes : this.track.allLanes;
+  }
+  // Endspurt: Die Schlange ist leer und nur noch ein paar sind übrig. Die fahren von selbst, bis sie leer sind
+  get cruising() {
+    const { length } = [...this.belt, ...this.parked].filter(j => j.c !== '*');
+    return this.state === 'play' && this.line.isEmpty && length > 0 && length <= Level.LAST;
+  }
+  // Geparkte Gruppe, die im Endspurt als Nächste losfährt
+  get nextCruiser() {
+    const group = this.cruising && this.parked.map(j => this.startable(j.g)).find(Boolean);
+    return group && group.length <= this.freeBelt ? group : null;
   }
   onBelt(g) {
     return this.belt.some(j => j.g === g);
-  }
-  goal(j) {
-    return j.half ? this.track.half : this.track.end;
   }
   // Gruppe g, wenn sie gerade losfahren könnte: vorne in der Schlange oder vollständig geparkt
   startable(g) {
@@ -161,18 +180,18 @@ class Level {
   }
   send(group) {
     const first = !this.parked.includes(group[0]),
-      half = this.nextIsHalf;
+      port = this.nextIsPort && !this.cruising;
     let p = this.nextStart;
     if (this.points) this.turn++;
     this.jam = 0;
     for (const j of group) {
-      Object.assign(j, { hid: 0, half, p, first });
+      Object.assign(j, { hid: 0, port, p, first });
       delete j.cold;
       p -= this.track.gap;
       this.belt.push(j);
     }
     const left = this.leave(new Set(group.map(j => j.id))),
-      attack = this.bossTurn();
+      attack = this.cruising ? null : this.bossTurn();
     this.moves++;
     return { ...left, attack };
   }
@@ -202,6 +221,19 @@ class Level {
   }
 
   // ---------- Fahrt ----------
+  // j fährt um step weiter. 'in' beim Eintauchen ins Portal, 'out' beim Auftauchen, sonst null.
+  // Er wartet unten, bis am Ausgang Platz ist, damit nie zwei aufeinander fahren.
+  move(j, step) {
+    const { door, exit, gap } = this.track,
+      dives = j.port && j.p < door;
+    j.p += step;
+    if (!j.port || j.p < door) return null;
+    j.p = door;
+    if (dives) return 'in';
+    if (this.belt.some(o => o !== j && Math.abs(o.p - exit) < gap)) return null;
+    Object.assign(j, { port: false, p: exit });
+    return 'out';
+  }
   // j kommt an einer Stelle vorbei. null, wenn nichts passiert, sonst { at, c: Farbe, shell, bang, paid }
   shoot(j, lane) {
     const at = j.only ? this.grid.targetOf(lane, j.only) : this.grid.target(lane);
@@ -254,11 +286,25 @@ class Level {
     this.meter = Math.min(this.rainNeed, this.meter + 1);
     return !was && this.rainReady;
   }
-  // Ende der Runde: 'again' mit Rückfahrkarte, 'gone' für den Regenbogen-Glibbi, 'lost' ohne freien Platz, sonst 'parked'
+  // Weg, auf dem j seine nächste Runde beginnt, mit Abstand zu allen, die gerade losgefahren sind
+  lapStart(j) {
+    let p = -this.track.again;
+    for (const o of this.belt.filter(o => o !== j).sort((a, b) => b.p - a.p))
+      if (Math.abs(o.p - p) < this.track.gap) p = o.p - this.track.gap;
+    return p;
+  }
+  // Ende der Runde: 'again' mit Rückfahrkarte oder im Endspurt, 'gone' für den Regenbogen-Glibbi, 'lost' ohne freien Platz, sonst 'parked'
   finish(j) {
     if (j.laps > 0) {
       j.laps--;
-      j.p = -this.n * 0.12;
+      j.p = -this.track.again;
+      return 'again';
+    }
+    // Wartet schon ein Partner auf der Ablage, parkt er daneben, dann fahren sie zusammen weiter
+    if (j.c !== '*' && this.cruising && !this.parked.some(o => o.g === j.g)) {
+      j.p = this.lapStart(j);
+      j.first = false;
+      this.chain = 0;
       return 'again';
     }
     if (j.c !== '*' && this.freePads <= 0) {

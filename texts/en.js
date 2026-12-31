@@ -48,9 +48,9 @@ Language.add('en', {
   Knallbonbon: 'Cracker',
   'Triffst du es, reißt es alle Nachbarn mit, egal welche Farbe. Die passenden Glibbis brauchen dann weniger Schüsse.':
     'Hit it and it takes all its neighbours along, whatever their colour. The matching Glibbis then need fewer shots.',
-  'Die Weiche': 'The switch',
-  'Jetzt ist die Schranke zu: Der nächste Glibbi fährt nur unten und rechts vorbei. Danach darf wieder einer ganz herum. Das Schild zeigt immer, was der Nächste fährt.':
-    'The barrier is down: the next Glibbi only passes the bottom and the right side. After that, one may go all the way round again. The sign always shows the next ride.',
+  'Das Portal': 'The portal',
+  'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.':
+    'The number shows how many rides until the hole opens. The next one then jumps from right to left and skips the top. That way you save shots for the left side.',
   Schneller: 'Faster',
   'Halte den Finger auf dem Feld gedrückt, dann läuft das Band schneller.':
     'Keep your finger on the field and the belt runs faster.',
@@ -157,8 +157,8 @@ Language.add('en', {
   'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi. Ab Level 6 suchst du ihm eine Farbe aus, und mit jeder Insel wird er stärker. Halte den Finger gedrückt, dann läuft das Band schneller.':
     'If a Glibbi uses all its shots in one lap, that’s a bullseye. Enough of them wake the Rainbow Glibbi. From level 6 you pick a colour for it, and it gets stronger with every island. Hold your finger down to speed up the belt.',
   'Muscheln brauchen zwei Treffer.': 'Shells need two hits.',
-  'Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.':
-    'If the switch is closed, the next Glibbi only rides half a lap.',
+  'Ist das Portal offen, springt der nächste Glibbi von rechts nach links.':
+    'If the portal is open, the next Glibbi jumps from right to left.',
   'Knallbonbons reißen alle Nachbarn mit.': 'Crackers take all their neighbours along.',
   'Einführung wiederholen': 'Repeat the tutorial',
   'Neu anfangen': 'Start over',
@@ -332,8 +332,10 @@ Language.add('en', {
   'Boss-Sonntag': 'Boss Sunday',
   Muschelmontag: 'Mussel Monday',
   'Viele Blöcke stecken in Muscheln und brauchen zwei Treffer.': 'Many blocks are inside shells and need two hits.',
-  Weichendienstag: 'Turnaround Tuesday',
-  'Jede zweite Fahrt endet schon nach der halben Runde.': 'Every second ride ends after half a lap.',
+  Portaldienstag: 'Portal Tuesday',
+  'Jede dritte Fahrt springt durchs Portal von rechts nach links.':
+    'Every third ride jumps through the portal from right to left.',
+  'Endspurt!': 'Final sprint!',
   Mitternachtsmittwoch: 'Midnight Wednesday',
   Donnerknall: 'Thunder Thursday',
   Frostfreitag: 'Frosty Friday',
@@ -457,9 +459,9 @@ Language.add('en', {
   'Welchen Geparkten soll Frosti einfrieren?': 'Which parked one should Frosty freeze?',
   'Tippe einen Glibbi auf der Ablage an.': 'Tap a Glibbi on the parking pads.',
   Magnetron: 'Magnetron',
-  'Öffnet ein Schloss oder ein Netz. Gibt es keins, stellt er die Weiche auf ganze Runden.':
-    'Opens a lock or a net. If there is none, sets the switch to full laps.',
-  'Hier gibt es kein Schloss, kein Netz und keine Weiche.': "There's no lock, net or switch here.",
+  'Öffnet ein Schloss oder ein Netz. Gibt es keins, reißt er sofort ein Portal auf.':
+    'Opens a lock or a net. If there is none, tears open a portal right away.',
+  'Kein Schloss, kein Netz, und das Portal ist schon offen.': 'No lock, no net, and the portal is already open.',
   'Boss Tinto': 'Boss Inky',
   'Er verspritzt Tinte. Merk dir die Farben! Volltreffer vertreiben ihn.':
     'Squirts ink. Remember the colours! Bullseyes chase it away.',
@@ -469,12 +471,12 @@ Language.add('en', {
   'Er friert Reihen zu. Zieh daneben, dann bricht das Eis. Volltreffer vertreiben ihn.':
     'Freezes columns. Pull beside the ice to break it. Bullseyes chase it away.',
   'Boss Magnetron': 'Boss Magnetron',
-  'Er stellt die Weiche um. Heb dir Kleine für halbe Runden auf. Volltreffer vertreiben ihn.':
-    'Flips the switch. Save small ones for half laps. Bullseyes chase it away.',
+  'Er reißt Portale auf. Wer hineinfährt, lässt die obere Seite aus. Volltreffer vertreiben ihn.':
+    'Tears open portals. Whoever drives in skips the top side. Bullseyes chase it away.',
   'Tinte! Triff den Fleck, dann siehst du die Farben wieder.': 'Ink! Hit the blot to see the colours again.',
   'Buh! Zwei Vorderste haben die Reihe getauscht.': 'Boo! Two in front have swapped columns.',
   'Zugefroren! Zieh daneben, dann bricht das Eis.': 'Frozen! Pull beside it to break the ice.',
-  'Die nächste Fahrt geht nur halb herum.': 'The next ride only goes halfway round.',
+  'Ein Portal! Der Nächste springt von rechts nach links.': 'A portal! The next one jumps from right to left.',
   'Heute stört ein Boss. Volltreffer vertreiben ihn.': 'A boss is in the way today. Bullseyes chase it away.',
   'Eigene Bilder': 'My pictures',
   'Eigenes Bild': 'My picture',

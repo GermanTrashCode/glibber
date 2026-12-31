@@ -182,13 +182,13 @@ class Lessons extends Part {
           }
         );
       },
-      points: () =>
-        this.level.nextIsHalf && {
-          title: tr('Die Weiche'),
+      portal: () =>
+        this.level.untilPortal > 0 && {
+          title: tr('Das Portal'),
           text: tr(
-            'Jetzt ist die Schranke zu: Der nächste Glibbi fährt nur unten und rechts vorbei. Danach darf wieder einer ganz herum. Das Schild zeigt immer, was der Nächste fährt.'
+            'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.'
           ),
-          at: () => this.gfx.gateBox()
+          at: () => this.gfx.portal.box
         },
       fast: () =>
         this.level.index > 1 &&

@@ -4,7 +4,7 @@ class GfxPart {
     this.gfx = gfx;
   }
 }
-// Das Bild aus Blöcken: Würfel, Muscheln, Knallbonbons, Weiche, Schlösser und Netze.
+// Das Bild aus Blöcken: Würfel, Muscheln, Knallbonbons, Schlösser und Netze.
 const Blocks = (() => {
   const T = THREE;
   const PAL = Picture.COLORS;
@@ -27,9 +27,8 @@ const Blocks = (() => {
       super(gfx);
       this.mesh = null;
       this.plate = null;
-      // Muscheln und Knallbonbons sitzen oben auf ihrem Block, die Weiche steht an der Ecke hinten rechts
+      // Muscheln und Knallbonbons sitzen oben auf ihrem Block
       this.toppings = [];
-      this.gate = null;
       // Blöcke fallen zum Start versetzt ins Feld, getroffene lassen ihre Nachbarn kurz nachfedern
       this.mark = null;
       this.intro = 9;
@@ -37,16 +36,14 @@ const Blocks = (() => {
       // Schloss und Netz liegen über einem Bildteil, der Schlüsselblock trägt ein Zeichen
       this.caps = [];
     }
-    // Nimmt Abdeckungen, Aufsätze und Weiche weg, damit sie für ein neues Bild frisch entstehen
+    // Nimmt Abdeckungen und Aufsätze weg, damit sie für ein neues Bild frisch entstehen
     clearExtras() {
       const old = [...this.caps.flatMap(c => c.parts), ...this.toppings.map(d => d.m)];
-      if (this.gate) old.push(this.gate.arm.parent, this.gate.s);
       for (const o of old) this.gfx.stage.remove(o);
       this.caps = [];
     }
     addToppings() {
       this.toppings = [];
-      this.gate = null;
       const has = k => this.gfx.level.board.map((v, i) => (v && v[1] === k ? i : -1)).filter(i => i >= 0);
       if (!this.gfx.geo.shell) {
         const L = [[Shapes.ball(0, 0, 0.3, 0.14, 0.16, 0.13, 10), '#8d8d8d']];
@@ -100,39 +97,6 @@ const Blocks = (() => {
         this.gfx.stage.add(m);
         this.toppings.push({ k, at, m });
       }
-      if (!this.gfx.level.points && this.gfx.level.foe !== 'magnetron') return;
-      const hw = this.gfx.track.m * this.gfx.cell * 0.72,
-        [x, z] = this.gfx.beltPoint(this.gfx.track.half),
-        d = Math.hypot(x, z),
-        g = new T.Group(),
-        arm = new T.Group(),
-        len = hw * 2 + 0.5,
-        n = 5,
-        bars = [];
-      g.position.set(x, Gfx.BELT_HEIGHT, z);
-      g.rotation.y = Math.atan2(-z / d, x / d);
-      for (let i = 0; i < n; i++)
-        bars.push([
-          Shapes.put(Shapes.rbox(len / n, 0.3, 0.3, 0.06, 1), (-(i + 0.5) * len) / n, 0, 0),
-          i % 2 ? '#ffffff' : '#ff2f4a'
-        ]);
-      const post = Shapes.merge([
-          [Shapes.put(Shapes.rbox(0.5, 1.3, 0.5, 0.12, 2), 0, 0.35, 0), '#3b3550'],
-          [Shapes.ball(0, 1.12, 0, 0.3, 0.3, 0.3), '#ffd021']
-        ]),
-        p = new T.Mesh(post, this.gfx.materials.all.face),
-        a = new T.Mesh(Shapes.merge(bars), this.gfx.materials.all.face);
-      p.castShadow = a.castShadow = true;
-      p.position.x = hw + 0.3;
-      arm.position.set(hw + 0.1, 0.72, 0);
-      arm.add(a);
-      g.add(p, arm);
-      this.gfx.stage.add(g);
-      const s = new T.Mesh(new T.PlaneGeometry(2.1, 1.4).rotateX(-Gfx.UP), this.gfx.materials.label('½'));
-      s.position.set(x - 0.95, 1.9, z + 1.1);
-      s.renderOrder = 7;
-      this.gfx.stage.add(s);
-      this.gate = { arm, s, a: 0, x, z, next: -1, t: 9 };
     }
     stepToppings(dt) {
       for (const d of this.toppings) {
@@ -153,25 +117,6 @@ const Blocks = (() => {
         });
         d.m.instanceMatrix.needsUpdate = true;
       }
-      if (!this.gate) return;
-      const half = this.gfx.level.nextIsHalf,
-        thru = this.gfx.level.belt.some(
-          j =>
-            !j.half &&
-            j.c &&
-            j.p > this.gfx.track.half - this.gfx.level.n * 0.28 &&
-            j.p < this.gfx.track.half + this.gfx.level.n * 0.14
-        ),
-        want = half && !thru ? 0 : -1.15;
-      if (this.gate.next !== half) {
-        this.gate.next = half;
-        this.gate.t = 0;
-        this.gate.s.material = this.gfx.materials.label(half ? '½' : '1', false);
-      }
-      this.gate.t += dt;
-      this.gate.a += (want - this.gate.a) * (1 - Math.exp(-dt * 11));
-      this.gate.arm.rotation.z = this.gate.a;
-      this.gate.s.scale.setScalar(1 + Math.max(0, 0.35 - this.gate.t) * 2);
     }
     tint(i, k, r = 0.6) {
       const { level } = this.gfx,

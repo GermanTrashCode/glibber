@@ -1,5 +1,5 @@
 // 3D-Darstellung eines Levels mit three.js: Bühne, Kamera, Laufband und Ablage. Liest das Level nur, ändert es nie.
-// Einzelne Aufgaben übernehmen Blocks, BossView, Dolls, Effects und Studio.
+// Einzelne Aufgaben übernehmen Blocks, Portal, BossView, Dolls, Effects und Studio.
 const Gfx = (() => {
   const T = THREE;
   const PAL = Picture.COLORS;
@@ -57,6 +57,7 @@ const Gfx = (() => {
       this.bankPads = [];
       this.tock = false;
       this.blocks = new Blocks(this);
+      this.portal = new Portal(this);
       this.boss = new BossView(this);
       this.dolls = new Dolls(this);
       this.effects = new Effects(this);
@@ -320,6 +321,7 @@ const Gfx = (() => {
       this.bank();
       this.blocks.addCovers();
       this.blocks.addToppings();
+      this.portal.build();
     }
     machine(x, z, hw) {
       const red =
@@ -567,6 +569,7 @@ const Gfx = (() => {
           v.z = z + (z / L) * v.kick;
           v.y = Gfx.BELT_HEIGHT + 0.22 + (calm ? 0 : Math.abs(Math.sin(this.now * 9 + j.id)) * 0.06);
           v.s = bs;
+          this.portal.pose(j, v);
         }
         pos[j.id] = v;
         const [x2, z2] = this.beltPoint(j.p + 0.3);
@@ -589,7 +592,9 @@ const Gfx = (() => {
         by = new Map(all.map(j => [j.id, j]));
       for (const j of all) {
         const b = by.get(this.level.links[j.id]);
-        if (b && pos[j.id] && pos[b.id]) this.dolls.tube(pos[j.id], pos[b.id], j.hid ? '?' : j.c, b.hid ? '?' : b.c);
+        // Ist einer schon durchs Portal, führt das Band für einen Moment ins Loch und ist nicht zu sehen
+        if (b && pos[j.id] && pos[b.id] && !j.port === !b.port)
+          this.dolls.tube(pos[j.id], pos[b.id], j.hid ? '?' : j.c, b.hid ? '?' : b.c);
       }
       for (let i = this.dolls.used; i < this.dolls.tubes.length; i++) this.dolls.tubes[i].visible = false;
       // Pfeile und Anzeige
@@ -602,7 +607,7 @@ const Gfx = (() => {
         M4.compose(
           P3.set(x, Gfx.BELT_HEIGHT + 0.012, z),
           Q.setFromEuler(E3.set(0, Math.atan2(-(z2 - z), x2 - x), 0)),
-          S3.setScalar(this.blocks.gate && this.blocks.gate.next && p > this.track.half ? 0 : 1)
+          S3.setScalar(this.portal.covers(p) ? 0 : 1)
         );
         this.arrows.setMatrixAt(i, M4);
       }
@@ -614,6 +619,7 @@ const Gfx = (() => {
       this.lamps.forEach((l, i) => (l.material = i < free ? this.lampOn : this.lampOff));
       this.blocks.step(dt);
       this.blocks.stepToppings(dt);
+      this.portal.step(dt);
       this.boss.step(dt);
       this.warn();
       this.blocks.stepCovers(dt);
@@ -910,12 +916,6 @@ const Gfx = (() => {
           from: [p[0], p[1] + 0.4, p[2]]
         });
       }
-    }
-    gateBox() {
-      if (!this.blocks.gate) return [0, 0, 0, 0];
-      const [x, y] = this.project(this.blocks.gate.x - 0.5, 0.9, this.blocks.gate.z + 0.6),
-        r = this.project(this.blocks.gate.x + 1.7, 0.9, this.blocks.gate.z)[0] - x;
-      return [x - r, y - r, r * 2, r * 2];
     }
     bye(j) {
       const v = this.dolls.view(j);

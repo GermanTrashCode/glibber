@@ -11,7 +11,7 @@ class Match extends Part {
     frosti: ['Boss Frosti', 'Er friert Reihen zu. Zieh daneben, dann bricht das Eis. Volltreffer vertreiben ihn.'],
     magnetron: [
       'Boss Magnetron',
-      'Er stellt die Weiche um. Heb dir Kleine für halbe Runden auf. Volltreffer vertreiben ihn.'
+      'Er reißt Portale auf. Wer hineinfährt, lässt die obere Seite aus. Volltreffer vertreiben ihn.'
     ]
   };
   // Beim ersten Streich eines Bosses erklärt ein Satz, was gerade passiert ist
@@ -20,7 +20,7 @@ class Match extends Part {
     tinto: 'Tinte! Triff den Fleck, dann siehst du die Farben wieder.',
     buhu: 'Buh! Zwei Vorderste haben die Reihe getauscht.',
     frosti: 'Zugefroren! Zieh daneben, dann bricht das Eis.',
-    magnetron: 'Die nächste Fahrt geht nur halb herum.'
+    magnetron: 'Ein Portal! Der Nächste springt von rechts nach links.'
   };
 
   constructor(game) {
@@ -28,6 +28,7 @@ class Match extends Part {
     this.fast = false; // Finger liegt auf dem Feld
     this.speed = 1;
     this.freeze = 0; // Sekunden, die das Band für eine Szene anhält
+    this.sprint = null; // Level, in dem der Endspurt schon angesagt ist
     this.beat = 0; // Herzschlag bei voller Ablage
     this.gfx.opened = kind => this.coverOpened(kind);
   }
@@ -151,6 +152,18 @@ class Match extends Part {
     }
   }
 
+  // Endspurt: Die Letzten fahren von selbst, bis sie leer sind
+  cruise() {
+    const { level } = this;
+    if (!level.cruising) return;
+    if (this.sprint !== level) {
+      this.sprint = level;
+      this.screen.popTop(tr('Endspurt!'), 2);
+    }
+    const group = level.nextCruiser;
+    if (group) this.launch(group);
+  }
+
   // ---------- Zeit ----------
   tick(dt) {
     if (this.coach.on) {
@@ -166,6 +179,7 @@ class Match extends Part {
     this.mood();
     this.$('app').classList.toggle('fast', this.fast);
     this.launchRemembered();
+    this.cruise();
     this.moveBelt(dt);
     this.settle();
     if (!this.finishRides()) return;
@@ -177,15 +191,16 @@ class Match extends Part {
     }
     if (level.lit && level.state === 'play') this.showLit(level.look());
     // Ist nichts mehr zu entscheiden, läuft das Band schneller
-    this.speed = level.idle ? 1.8 : 1;
+    this.speed = level.idle || level.cruising ? 1.8 : 1;
   }
   // Zeitlupe, wenn der Letzte ohne freien Platz ankommt
   get isDramatic() {
     const { level } = this;
     return (
       !this.fast &&
+      !level.cruising &&
       level.freePads <= 0 &&
-      level.belt.some(j => j.a && !j.laps && j.c !== '*' && j.p > level.goal(j) - level.n * 0.75)
+      level.belt.some(j => j.a && !j.laps && j.c !== '*' && j.p > level.track.end - level.n * 0.75)
     );
   }
   moveBelt(dt) {
@@ -201,10 +216,15 @@ class Match extends Part {
       passed = [];
     for (const j of level.belt) {
       const from = j.p;
-      j.p += step;
+      const jump = level.move(j, step);
+      if (jump) {
+        this.gfx.portal.jump(j, jump);
+        this.sfx.portal(jump);
+      }
+      if (jump === 'out') continue;
       if (j.a)
         for (const lane of level.track.lanes)
-          if (lane.at > from && lane.at <= j.p && !(j.half && lane.side > 1)) passed.push([lane.at - from, j, lane]);
+          if (lane.at > from && lane.at <= j.p) passed.push([lane.at - from, j, lane]);
     }
     passed.sort((a, b) => a[0] - b[0]);
     for (const [, j, lane] of passed) {
@@ -223,7 +243,7 @@ class Match extends Part {
   finishRides() {
     const { level, gfx } = this;
     for (const j of [...level.belt]) {
-      if (j.p < level.goal(j)) continue;
+      if (j.p < level.track.end) continue;
       const end = level.finish(j);
       if (end === 'lost') {
         this.lose();
@@ -245,7 +265,7 @@ class Match extends Part {
   // letzter Platz weg: Herzschlag, rotes Licht, und Erleichterung, wenn es noch klappt
   tension(dt) {
     const { level } = this,
-      hot = level.freePads <= 0;
+      hot = level.freePads <= 0 && !level.cruising;
     this.$('app').classList.toggle('danger', hot);
     if (hot) {
       level.tense = 1;

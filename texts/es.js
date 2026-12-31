@@ -48,9 +48,9 @@ Language.add('es', {
   Knallbonbon: 'Petardo',
   'Triffst du es, reißt es alle Nachbarn mit, egal welche Farbe. Die passenden Glibbis brauchen dann weniger Schüsse.':
     'Si le das, se lleva a todos sus vecinos, sean del color que sean. Los Glibbis de esos colores necesitan menos disparos.',
-  'Die Weiche': 'El desvío',
-  'Jetzt ist die Schranke zu: Der nächste Glibbi fährt nur unten und rechts vorbei. Danach darf wieder einer ganz herum. Das Schild zeigt immer, was der Nächste fährt.':
-    'La barrera está cerrada: el próximo Glibbi solo pasa por abajo y por la derecha. Después, otro podrá dar la vuelta entera. La señal indica siempre el próximo trayecto.',
+  'Das Portal': 'El portal',
+  'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.':
+    'El número indica cuántos viajes faltan para que se abra el agujero. El siguiente salta entonces de derecha a izquierda y se salta la parte de arriba. Así guardas disparos para el lado izquierdo.',
   Schneller: 'Más rápido',
   'Halte den Finger auf dem Feld gedrückt, dann läuft das Band schneller.':
     'Mantén el dedo sobre el campo y la cinta irá más rápido.',
@@ -157,8 +157,8 @@ Language.add('es', {
   'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi. Ab Level 6 suchst du ihm eine Farbe aus, und mit jeder Insel wird er stärker. Halte den Finger gedrückt, dann läuft das Band schneller.':
     'Si un Glibbi gasta todo en una vuelta, es un pleno. Con suficientes plenos despierta el Glibbi arcoíris. Desde el nivel 6 le eliges un color, y con cada isla se hace más fuerte. Mantén el dedo pulsado para acelerar la cinta.',
   'Muscheln brauchen zwei Treffer.': 'Las conchas necesitan dos disparos.',
-  'Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.':
-    'Si el desvío está cerrado, el próximo Glibbi solo da media vuelta.',
+  'Ist das Portal offen, springt der nächste Glibbi von rechts nach links.':
+    'Si el portal está abierto, el próximo Glibbi salta de derecha a izquierda.',
   'Knallbonbons reißen alle Nachbarn mit.': 'Los petardos se llevan a todos sus vecinos.',
   'Einführung wiederholen': 'Repetir el tutorial',
   'Neu anfangen': 'Empezar de cero',
@@ -333,8 +333,10 @@ Language.add('es', {
   Muschelmontag: 'lunes de conchas',
   'Viele Blöcke stecken in Muscheln und brauchen zwei Treffer.':
     'Muchos bloques están en conchas y necesitan dos disparos.',
-  Weichendienstag: 'martes de desvíos',
-  'Jede zweite Fahrt endet schon nach der halben Runde.': 'Uno de cada dos viajes acaba a media vuelta.',
+  Portaldienstag: 'martes de portales',
+  'Jede dritte Fahrt springt durchs Portal von rechts nach links.':
+    'Uno de cada tres viajes cruza el portal de derecha a izquierda.',
+  'Endspurt!': '¡Recta final!',
   Mitternachtsmittwoch: 'miércoles nocturno',
   Donnerknall: 'jueves de truenos',
   Frostfreitag: 'viernes helado',
@@ -458,9 +460,9 @@ Language.add('es', {
   'Welchen Geparkten soll Frosti einfrieren?': '¿A qué aparcado congela Frosti?',
   'Tippe einen Glibbi auf der Ablage an.': 'Toca un Glibbi aparcado.',
   Magnetron: 'Magnetrón',
-  'Öffnet ein Schloss oder ein Netz. Gibt es keins, stellt er die Weiche auf ganze Runden.':
-    'Abre un candado o una red. Si no hay, pone el desvío en vueltas completas.',
-  'Hier gibt es kein Schloss, kein Netz und keine Weiche.': 'Aquí no hay candado, red ni desvío.',
+  'Öffnet ein Schloss oder ein Netz. Gibt es keins, reißt er sofort ein Portal auf.':
+    'Abre un candado o una red. Si no hay, abre un portal al momento.',
+  'Kein Schloss, kein Netz, und das Portal ist schon offen.': 'No hay candado ni red, y el portal ya está abierto.',
   'Boss Tinto': 'Jefe Tinto',
   'Er verspritzt Tinte. Merk dir die Farben! Volltreffer vertreiben ihn.':
     'Escupe tinta. ¡Recuerda los colores! Los plenos lo ahuyentan.',
@@ -470,13 +472,13 @@ Language.add('es', {
   'Er friert Reihen zu. Zieh daneben, dann bricht das Eis. Volltreffer vertreiben ihn.':
     'Congela filas. Saca al de al lado y el hielo se rompe. Los plenos lo ahuyentan.',
   'Boss Magnetron': 'Jefe Magnetrón',
-  'Er stellt die Weiche um. Heb dir Kleine für halbe Runden auf. Volltreffer vertreiben ihn.':
-    'Cambia el desvío. Guarda a los pequeños para medias vueltas. Los plenos lo ahuyentan.',
+  'Er reißt Portale auf. Wer hineinfährt, lässt die obere Seite aus. Volltreffer vertreiben ihn.':
+    'Abre portales. Quien entra se salta el lado de arriba. Los plenos lo ahuyentan.',
   'Tinte! Triff den Fleck, dann siehst du die Farben wieder.':
     '¡Tinta! Dale a la mancha para volver a ver los colores.',
   'Buh! Zwei Vorderste haben die Reihe getauscht.': '¡Bu! Dos de delante han cambiado de fila.',
   'Zugefroren! Zieh daneben, dann bricht das Eis.': '¡Congelado! Saca al de al lado y el hielo se rompe.',
-  'Die nächste Fahrt geht nur halb herum.': 'El próximo viaje solo da media vuelta.',
+  'Ein Portal! Der Nächste springt von rechts nach links.': '¡Un portal! El próximo salta de derecha a izquierda.',
   'Heute stört ein Boss. Volltreffer vertreiben ihn.': 'Hoy molesta un jefe. Los plenos lo ahuyentan.',
   'Eigene Bilder': 'Mis dibujos',
   'Eigenes Bild': 'Mi dibujo',

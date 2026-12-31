@@ -257,16 +257,16 @@ class Frosti extends Boss {
   }
 }
 
-// Roboter Magnetron stellt die Weiche um: Die nächste Fahrt endet nach der halben Runde. Als Begleiter macht er den Weg frei.
+// Roboter Magnetron reißt ein Portal auf: Die nächste Fahrt springt von rechts nach links. Als Begleiter macht er den Weg frei.
 class Magnetron extends Boss {
   static HEARTS = 8;
 
   plan() {
-    return { gate: 1 };
+    return { portal: 1 };
   }
   strike() {
     this.level.jam = 1;
-    return { gate: 1 };
+    return { portal: 1 };
   }
   leave() {
     this.level.jam = 0;
@@ -277,17 +277,17 @@ class Magnetron extends Boss {
     return this.level.covers.filter(o => this.level.grid.isShut(o));
   }
   get canHelp() {
-    return this.shut.length > 0 || !!this.level.points;
+    return this.shut.length > 0 || !this.level.nextIsPort;
   }
-  // Öffnet Schloss und Netz, ohne beides stellt er die Weiche für den Rest des Levels auf die ganze Runde
+  // Öffnet Schloss und Netz, ohne beides öffnet er für die nächste Fahrt ein Portal
   help() {
     const [cover] = this.shut;
     if (cover) {
       cover.left = cover.watch.length;
       return { cover };
     }
-    Object.assign(this.level, { points: 0, jam: 0 });
-    return { gate: 1 };
+    this.level.jam = 1;
+    return { portal: 1 };
   }
 }
 Boss.ALL = { brummer: Brummer, tinto: Tinto, buhu: Buhu, frosti: Frosti, magnetron: Magnetron };

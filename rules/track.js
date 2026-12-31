@@ -14,8 +14,10 @@ class Track {
     this.r = r; // Radius der Kurven
     this.gap = n * 0.23; // Abstand zweier Figuren
     this.lead = n * 0.3; // Anlauf vor dem Band
+    this.again = n * 0.12; // Anlauf für eine weitere Runde
     this.end = L4 + m - r + n;
-    this.half = L2 + q * 0.5; // hier schickt die Weiche den Glibbi vom Band
+    this.door = L2 + q * 0.5; // Portal: hinein in der Ecke hinten rechts, hinten links wieder heraus
+    this.exit = L3 + q * 0.5;
     this.bends = { q, L1, L2, L3, L4 };
     this.lanes = []; // Stellen, an denen geschossen wird: at = Weg, side = Seite, i = Spalte oder Zeile
     for (let i = 0; i < n; i++) this.lanes.push({ at: m + i + 0.5, side: 0, i });
@@ -41,14 +43,14 @@ class Track {
     if (d <= L4) return arc(lo + r, lo + r, -Math.PI / 2, d - L3);
     return [lo, lo + r + d - L4];
   }
-  // Alles, was ein Glibbi ab Weg p noch vor sich hat. Halbe Runde heißt: nur unten und rechts.
-  lanesAfter(p, half) {
-    return this.lanes.filter(l => l.at > p && (!half || l.side < 2));
+  // Alles, was ein Glibbi ab Weg p noch vor sich hat. Durchs Portal lässt er die obere Seite aus.
+  lanesAfter(p, port) {
+    return this.lanes.filter(l => l.at > p && (!port || l.side !== 2));
   }
   get allLanes() {
     return this.lanesAfter(-Infinity, false);
   }
-  get halfLanes() {
+  get portLanes() {
     return this.lanesAfter(-Infinity, true);
   }
 }

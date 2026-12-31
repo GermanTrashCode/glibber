@@ -9,7 +9,9 @@ class CoarseTrack extends Track {
     this.gap = Math.max(1, Math.round(this.gap));
     this.lead = Math.round(this.lead);
     this.end = Math.ceil(this.end);
-    this.half = Math.ceil(this.half);
+    this.again = Math.round(this.again);
+    this.door = Math.round(this.door);
+    this.exit = Math.round(this.exit);
     this.stops = new Map(); // Schritt -> Stellen, an denen dort geschossen wird
     for (const l of this.lanes) {
       const at = Math.round(l.at);
@@ -64,14 +66,14 @@ class Simulator {
     const { level } = this,
       { track } = level;
     for (const j of level.belt) {
-      j.p++;
-      for (const lane of track.stops.get(j.p) || []) if (!(j.half && lane.side > 1)) level.shoot(j, lane);
+      level.move(j, 1);
+      for (const lane of track.stops.get(j.p) || []) level.shoot(j, lane);
     }
     for (const _ of level.settle()?.perfect || []) {
       level.countPerfect();
       level.hurtBoss();
     }
-    for (const j of level.belt) if (j.p >= level.goal(j) && level.finish(j) === 'lost') return false;
+    for (const j of level.belt) if (j.p >= track.end && level.finish(j) === 'lost') return false;
     return true;
   }
   send(group, wait) {
@@ -93,6 +95,11 @@ class Simulator {
   // false, wenn gar kein Zug mehr möglich ist
   decide() {
     const { level, random } = this;
+    if (level.cruising) {
+      const group = level.nextCruiser;
+      if (group) this.send(group, 0);
+      return true;
+    }
     if (level.rainReady && level.freeBelt > 0 && !level.picksColor) return this.sendRainbow();
     const best = this.options()[0],
       stuck = !(best?.value > 0.15) && !level.belt.length,
@@ -144,7 +151,7 @@ class Simulator {
         tinto: () => this.askTinto(),
         buhu: () => stuck && this.askBuhu(),
         frosti: () => level.tray.length && [[...level.tray].sort((a, b) => b.a - a.a)[0]],
-        magnetron: () => []
+        magnetron: () => (level.helper.shut.length || stuck) && []
       },
       { helper } = level,
       picked = helper.canHelp && ask[level.mate.kind]?.();
@@ -204,7 +211,7 @@ class Simulator {
     let coming = 0; // Figuren auf dem Band, die gleich einen Platz brauchen
     for (const j of level.belt)
       if (j.c !== '*' && j.a) {
-        const lanes = exact.lanesAfter(j.p, j.half);
+        const lanes = exact.lanesAfter(j.p, j.port);
         if (this.seen().ride(lanes, exact.gap, [j])[0] < j.a) coming++;
         ahead.ride(lanes, exact.gap, [j]);
       }
@@ -220,9 +227,9 @@ class Simulator {
     const { level, exact, random } = this,
       tray = level.tray.includes(group[0]),
       old = tray || level.bank.includes(group[0]),
-      lanes = half => (half ? exact.halfLanes : exact.allLanes),
+      lanes = port => (port ? exact.portLanes : exact.allLanes),
       after = ahead.clone(),
-      hits = after.ride(lanes(level.nextIsHalf), exact.gap, group).reduce((x, v) => x + v, 0),
+      hits = after.ride(lanes(level.nextIsPort), exact.gap, group).reduce((x, v) => x + v, 0),
       shots = group.reduce((x, j) => x + j.a, 0),
       stay = hits >= shots ? 0 : group.length,
       free = level.freePads - coming + (tray ? group.length : 0);
@@ -235,8 +242,8 @@ class Simulator {
     if (stay > free - 1) v -= 3;
     // Wer dahinter steht, zählt mit, wenn er gleich leer würde
     const next = level.queue.find(c => c[0] === group[0])?.[1],
-      half = !!level.points && !level.nextIsHalf;
-    if (next && !next.hid && !next.max && ahead.clone().ride(lanes(half), exact.gap, [next])[0] >= next.a) v += 0.2;
+      port = level.untilPortal === 1;
+    if (next && !next.hid && !next.max && ahead.clone().ride(lanes(port), exact.gap, [next])[0] >= next.a) v += 0.2;
     return v;
   }
 }

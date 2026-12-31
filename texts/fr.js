@@ -49,9 +49,9 @@ Language.add('fr', {
   Knallbonbon: 'Pétard',
   'Triffst du es, reißt es alle Nachbarn mit, egal welche Farbe. Die passenden Glibbis brauchen dann weniger Schüsse.':
     'Touché, il emporte tous ses voisins, peu importe leur couleur. Les Glibbis concernés ont alors besoin de moins de tirs.',
-  'Die Weiche': 'L’aiguillage',
-  'Jetzt ist die Schranke zu: Der nächste Glibbi fährt nur unten und rechts vorbei. Danach darf wieder einer ganz herum. Das Schild zeigt immer, was der Nächste fährt.':
-    'La barrière est fermée : le prochain Glibbi ne passe qu’en bas et à droite. Ensuite, un autre fera de nouveau le tour complet. Le panneau indique toujours le prochain trajet.',
+  'Das Portal': 'Le portail',
+  'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.':
+    'Le nombre indique dans combien de trajets le trou s’ouvre. Le suivant saute alors de droite à gauche sans passer en haut. Tu gardes ainsi des tirs pour le côté gauche.',
   Schneller: 'Plus vite',
   'Halte den Finger auf dem Feld gedrückt, dann läuft das Band schneller.':
     'Garde le doigt appuyé sur le terrain et le tapis accélère.',
@@ -158,8 +158,8 @@ Language.add('fr', {
   'Schießt sich ein Glibbi in einer Runde leer, ist das ein Volltreffer. Genug davon wecken den Regenbogen-Glibbi. Ab Level 6 suchst du ihm eine Farbe aus, und mit jeder Insel wird er stärker. Halte den Finger gedrückt, dann läuft das Band schneller.':
     'Un Glibbi qui tire tout en un seul tour, c’est un carton plein. Assez de cartons pleins réveillent le Glibbi arc-en-ciel. À partir du niveau 6, tu lui choisis une couleur, et il devient plus fort à chaque île. Garde le doigt appuyé pour accélérer le tapis.',
   'Muscheln brauchen zwei Treffer.': 'Les coquillages demandent deux tirs.',
-  'Ist die Weiche zu, fährt der nächste Glibbi nur die halbe Runde.':
-    'Si l’aiguillage est fermé, le prochain Glibbi ne fait qu’un demi-tour.',
+  'Ist das Portal offen, springt der nächste Glibbi von rechts nach links.':
+    'Si le portail est ouvert, le prochain Glibbi saute de droite à gauche.',
   'Knallbonbons reißen alle Nachbarn mit.': 'Les pétards emportent tous leurs voisins.',
   'Einführung wiederholen': 'Revoir le tutoriel',
   'Neu anfangen': 'Tout recommencer',
@@ -334,8 +334,10 @@ Language.add('fr', {
   Muschelmontag: 'lundi coquillage',
   'Viele Blöcke stecken in Muscheln und brauchen zwei Treffer.':
     'Beaucoup de blocs sont dans des coquillages et demandent deux tirs.',
-  Weichendienstag: 'mardi aiguillage',
-  'Jede zweite Fahrt endet schon nach der halben Runde.': 'Un trajet sur deux s’arrête à mi-parcours.',
+  Portaldienstag: 'mardi portail',
+  'Jede dritte Fahrt springt durchs Portal von rechts nach links.':
+    'Un trajet sur trois traverse le portail de droite à gauche.',
+  'Endspurt!': 'Dernière ligne droite !',
   Mitternachtsmittwoch: 'mercredi minuit',
   Donnerknall: 'jeudi tonnerre',
   Frostfreitag: 'vendredi givré',
@@ -459,9 +461,9 @@ Language.add('fr', {
   'Welchen Geparkten soll Frosti einfrieren?': 'Quel Glibbi garé Givrou doit-il geler ?',
   'Tippe einen Glibbi auf der Ablage an.': 'Touche un Glibbi garé.',
   Magnetron: 'Magnétron',
-  'Öffnet ein Schloss oder ein Netz. Gibt es keins, stellt er die Weiche auf ganze Runden.':
-    "Ouvre un cadenas ou un filet. Sinon, règle l'aiguillage sur des tours complets.",
-  'Hier gibt es kein Schloss, kein Netz und keine Weiche.': "Il n'y a ni cadenas, ni filet, ni aiguillage ici.",
+  'Öffnet ein Schloss oder ein Netz. Gibt es keins, reißt er sofort ein Portal auf.':
+    'Ouvre un cadenas ou un filet. Sinon, il ouvre aussitôt un portail.',
+  'Kein Schloss, kein Netz, und das Portal ist schon offen.': 'Ni cadenas ni filet, et le portail est déjà ouvert.',
   'Boss Tinto': 'Boss Tinto',
   'Er verspritzt Tinte. Merk dir die Farben! Volltreffer vertreiben ihn.':
     "Il crache de l'encre. Retiens les couleurs ! Les cartons pleins le chassent.",
@@ -472,12 +474,12 @@ Language.add('fr', {
   'Er friert Reihen zu. Zieh daneben, dann bricht das Eis. Volltreffer vertreiben ihn.':
     'Il gèle des files. Joue à côté pour briser la glace. Les cartons pleins le chassent.',
   'Boss Magnetron': 'Boss Magnétron',
-  'Er stellt die Weiche um. Heb dir Kleine für halbe Runden auf. Volltreffer vertreiben ihn.':
-    "Il change l'aiguillage. Garde les petits pour les demi-tours. Les cartons pleins le chassent.",
+  'Er reißt Portale auf. Wer hineinfährt, lässt die obere Seite aus. Volltreffer vertreiben ihn.':
+    'Il ouvre des portails. Celui qui y entre saute le côté du haut. Les cartons pleins le chassent.',
   'Tinte! Triff den Fleck, dann siehst du die Farben wieder.': "De l'encre ! Touche la tache pour revoir les couleurs.",
   'Buh! Zwei Vorderste haben die Reihe getauscht.': 'Bouh ! Deux premiers ont changé de file.',
   'Zugefroren! Zieh daneben, dann bricht das Eis.': 'Gelé ! Joue à côté pour briser la glace.',
-  'Die nächste Fahrt geht nur halb herum.': "Le prochain trajet ne fait qu'un demi-tour.",
+  'Ein Portal! Der Nächste springt von rechts nach links.': 'Un portail ! Le prochain saute de droite à gauche.',
   'Heute stört ein Boss. Volltreffer vertreiben ihn.': "Un boss te gêne aujourd'hui. Les cartons pleins le chassent.",
   'Eigene Bilder': 'Mes images',
   'Eigenes Bild': 'Mon image',

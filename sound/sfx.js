@@ -91,6 +91,11 @@ class Sfx extends Part {
     else this.brum();
   }
   // Der Begleiter hilft
+  // how: 'in' beim Eintauchen, 'out' beim Auftauchen
+  portal(how) {
+    this.sound.buzz(14);
+    this.sound.tone(...(how === 'in' ? [720, 160] : [180, 820]), 0.26, 0.12, 'triangle');
+  }
   friend() {
     this.sound.buzz([15, 20, 15]);
     [523, 784, 1047].forEach((f, i) => this.sound.tone(f, f * 1.02, 0.16, 0.09, 'triangle', i * 0.07));

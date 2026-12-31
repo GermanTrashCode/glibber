@@ -30,9 +30,9 @@ class Companions extends Part {
     },
     magnetron: {
       name: 'Magnetron',
-      text: 'Öffnet ein Schloss oder ein Netz. Gibt es keins, stellt er die Weiche auf ganze Runden.',
+      text: 'Öffnet ein Schloss oder ein Netz. Gibt es keins, reißt er sofort ein Portal auf.',
       ask: [],
-      idle: 'Hier gibt es kein Schloss, kein Netz und keine Weiche.'
+      idle: 'Kein Schloss, kein Netz, und das Portal ist schon offen.'
     }
   };
   static ZZZ =

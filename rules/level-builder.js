@@ -153,7 +153,9 @@ class LevelBuilder {
 
   // ---------- Lösung ----------
   get lanes() {
-    return this.options.points && this.rides % 2 ? this.track.halfLanes : this.track.allLanes;
+    return this.options.points && this.rides % Level.PORTAL === Level.PORTAL - 1
+      ? this.track.portLanes
+      : this.track.allLanes;
   }
   // Probefahrt auf einer Kopie des Bretts
   probe(group) {
