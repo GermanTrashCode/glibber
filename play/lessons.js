@@ -186,7 +186,7 @@ class Lessons extends Part {
         this.level.untilPortal > 0 && {
           title: tr('Das Portal'),
           text: tr(
-            'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.'
+            'Die Zahl zeigt, wie viele noch vorbeifahren, bis das Loch aufgeht. Wer einen lila Wirbel unter den Füßen hat, springt von rechts nach links. So sparst du Schüsse für die linke Seite.'
           ),
           at: () => this.gfx.portal.box
         },

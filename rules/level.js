@@ -147,6 +147,21 @@ class Level {
     if (this.jam) return 0;
     return this.points ? Level.PORTAL - 1 - (this.turn % Level.PORTAL) : -1;
   }
+  // Was über dem Loch steht: so viele fahren noch daran vorbei, bis der Nächste hineinspringt. 0: offen, -1: kein Portal.
+  // Zählt erst herunter, wenn wirklich jemand vorbei ist, nicht schon beim Abfahren
+  get portalSign() {
+    const { door } = this.track,
+      coming = this.belt.filter(j => j.p < door && j.c !== '*'),
+      jumper = Math.max(...coming.filter(j => j.port).map(j => j.p)),
+      groups = list => new Set(list.map(j => j.g)).size;
+    if (jumper > -Infinity) return groups(coming.filter(j => !j.port && j.p > jumper));
+    return this.untilPortal < 0 || this.cruising ? -1 : groups(coming) + this.untilPortal;
+  }
+  // Wer durchs Portal springt: die schon unterwegs sind und alle, die jetzt losfahren könnten
+  get jumpers() {
+    const next = this.nextIsPort && !this.cruising ? [...this.line.readyGroups.flat(), ...this.parked] : [];
+    return [...this.belt.filter(j => j.port && j.p < this.track.door), ...next];
+  }
   get nextIsPort() {
     return this.untilPortal === 0;
   }

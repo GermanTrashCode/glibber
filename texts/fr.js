@@ -50,8 +50,8 @@ Language.add('fr', {
   'Triffst du es, reißt es alle Nachbarn mit, egal welche Farbe. Die passenden Glibbis brauchen dann weniger Schüsse.':
     'Touché, il emporte tous ses voisins, peu importe leur couleur. Les Glibbis concernés ont alors besoin de moins de tirs.',
   'Das Portal': 'Le portail',
-  'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.':
-    'Le nombre indique dans combien de trajets le trou s’ouvre. Le suivant saute alors de droite à gauche sans passer en haut. Tu gardes ainsi des tirs pour le côté gauche.',
+  'Die Zahl zeigt, wie viele noch vorbeifahren, bis das Loch aufgeht. Wer einen lila Wirbel unter den Füßen hat, springt von rechts nach links. So sparst du Schüsse für die linke Seite.':
+    'Le nombre indique combien passent encore avant que le trou s’ouvre. Celui qui a un tourbillon violet sous les pieds saute de droite à gauche. Tu gardes ainsi des tirs pour le côté gauche.',
   Schneller: 'Plus vite',
   'Halte den Finger auf dem Feld gedrückt, dann läuft das Band schneller.':
     'Garde le doigt appuyé sur le terrain et le tapis accélère.',
@@ -268,8 +268,8 @@ Language.add('fr', {
   Booster: 'Boosters',
   Ausbau: 'Travaux',
   Rückfahrkarte: 'Billet retour',
-  'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich dabei leer, zählt das als Volltreffer.':
-    'Un Glibbi fait jusqu’à trois tours avant de se garer. S’il tire tout, ça compte comme un carton plein.',
+  'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich leer, zählt das als Volltreffer, außer er hat vorher schon geparkt.':
+    'Un Glibbi fait jusqu’à trois tours avant de devoir se garer. S’il se vide, c’est un carton plein, sauf s’il était déjà garé.',
   Abstellgleis: 'Voie de garage',
   'Alle Geparkten ziehen in eine Extra-Reihe um. Die Plätze sind wieder frei.':
     'Tous les Glibbis garés passent dans une rangée en plus. Les places sont de nouveau libres.',

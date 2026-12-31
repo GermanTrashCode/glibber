@@ -4,7 +4,7 @@ const Portal = (() => {
   const T = THREE;
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   class Portal extends GfxPart {
-    static FAINT = [1, 0.62, 0.34]; // wie deutlich man es sieht, wenn noch 0, 1 oder 2 Fahrten fehlen
+    static FAINT = [1, 0.62, 0.34]; // wie deutlich man es sieht, wenn noch 0, 1 oder mehr vorbeifahren
 
     constructor(gfx) {
       super(gfx);
@@ -14,6 +14,7 @@ const Portal = (() => {
       this.radius = 1;
       this.bump = 0; // die Zahl springt kurz, wenn sie sich ändert
       this.until = -1;
+      this.marks = []; // Wirbel unter allen, die hineinspringen
     }
     // Wirbel, einmal gezeichnet und danach nur gedreht
     get swirl() {
@@ -49,6 +50,7 @@ const Portal = (() => {
       geo.hole ??= new T.CircleGeometry(1, 40).rotateX(-Math.PI / 2);
       geo.holeRim ??= new T.TorusGeometry(1, 0.1, 10, 40).rotateX(Math.PI / 2);
       gfx.materials.all.swirl ??= flat(this.swirl);
+      gfx.materials.all.jumper ??= flat(gfx.materials.all.swirl.map);
       gfx.materials.all.holeRim ??= new T.MeshBasicMaterial({ color: '#c58bff', transparent: true });
       this.holes = [track.door, track.exit].map(at => {
         const [x, z] = gfx.beltPoint(at),
@@ -66,18 +68,16 @@ const Portal = (() => {
       gfx.stage.add(this.count);
       this.shine = 0;
       this.until = -1;
+      this.marks = [];
       this.step(0);
     }
     get level() {
       return this.gfx.level;
     }
-    get isOpen() {
-      return (this.level.nextIsPort && !this.level.cruising) || this.level.belt.some(j => j.port);
-    }
     step(dt) {
       const { level, gfx } = this,
-        until = level.cruising ? -1 : level.untilPortal,
-        want = this.isOpen ? 1 : (Portal.FAINT[until] ?? 0);
+        until = level.portalSign,
+        want = until < 0 ? 0 : Portal.FAINT[Math.min(2, until)];
       this.shine += (want - this.shine) * (1 - Math.exp(-dt * 7));
       if (until !== this.until) {
         this.until = until;
@@ -97,6 +97,24 @@ const Portal = (() => {
       }
       this.count.visible = until > 0;
       this.count.scale.setScalar(1 + this.bump * 1.6);
+      this.mark(dt);
+    }
+    mark(dt) {
+      const { gfx, marks } = this,
+        list = this.level.jumpers;
+      while (marks.length < list.length) {
+        const m = new T.Mesh(gfx.geo.hole, gfx.materials.all.jumper);
+        gfx.stage.add(m);
+        marks.push(m);
+      }
+      marks.forEach((m, k) => {
+        m.visible = k < list.length;
+        if (!m.visible) return;
+        const v = gfx.dolls.view(list[k]);
+        m.position.set(v.x, v.y + 0.06, v.z);
+        m.scale.setScalar(v.s * 1.5);
+        if (!calm) m.rotation.y -= dt * 2.4;
+      });
     }
     // Liegt an der Stelle p gerade ein Loch? Dort malt das Band keine Pfeile
     covers(p) {

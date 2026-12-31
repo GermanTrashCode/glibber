@@ -49,8 +49,8 @@ Language.add('en', {
   'Triffst du es, reißt es alle Nachbarn mit, egal welche Farbe. Die passenden Glibbis brauchen dann weniger Schüsse.':
     'Hit it and it takes all its neighbours along, whatever their colour. The matching Glibbis then need fewer shots.',
   'Das Portal': 'The portal',
-  'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.':
-    'The number shows how many rides until the hole opens. The next one then jumps from right to left and skips the top. That way you save shots for the left side.',
+  'Die Zahl zeigt, wie viele noch vorbeifahren, bis das Loch aufgeht. Wer einen lila Wirbel unter den Füßen hat, springt von rechts nach links. So sparst du Schüsse für die linke Seite.':
+    'The number shows how many still ride past until the hole opens. Whoever has a purple swirl underfoot jumps from right to left. That way you save shots for the left side.',
   Schneller: 'Faster',
   'Halte den Finger auf dem Feld gedrückt, dann läuft das Band schneller.':
     'Keep your finger on the field and the belt runs faster.',
@@ -267,8 +267,8 @@ Language.add('en', {
   Booster: 'Boosters',
   Ausbau: 'Upgrades',
   Rückfahrkarte: 'Return ticket',
-  'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich dabei leer, zählt das als Volltreffer.':
-    'A Glibbi rides up to three laps before it has to park. If it uses all its shots, that counts as a bullseye.',
+  'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich leer, zählt das als Volltreffer, außer er hat vorher schon geparkt.':
+    'A Glibbi rides up to three laps before it has to park. If it empties itself, that counts as a bullseye, unless it was parked before.',
   Abstellgleis: 'Siding',
   'Alle Geparkten ziehen in eine Extra-Reihe um. Die Plätze sind wieder frei.':
     'Everyone parked moves to an extra row. The spots are free again.',

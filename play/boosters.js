@@ -6,7 +6,7 @@ class Boosters extends Part {
       cost: 80,
       lv: 2,
       tier: 0,
-      text: 'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich dabei leer, zählt das als Volltreffer.'
+      text: 'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich leer, zählt das als Volltreffer, außer er hat vorher schon geparkt.'
     },
     gleis: {
       name: 'Abstellgleis',
@@ -106,8 +106,8 @@ class Boosters extends Part {
       return this.screen.tip(tr('Der kann gerade nicht losfahren.'));
     }
     if (!this.match.launch(group)) return;
-    // mit Karte zählt leer schießen immer als Volltreffer
-    for (const o of group) Object.assign(o, { laps: 2, first: true });
+    // Aus der Schlange zählt Leerschießen in allen drei Runden als Volltreffer. Wer schon geparkt hat, bekommt keinen mehr
+    for (const o of group) o.laps = 2;
     this.spend('karte');
   }
 

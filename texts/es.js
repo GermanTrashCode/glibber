@@ -49,8 +49,8 @@ Language.add('es', {
   'Triffst du es, reißt es alle Nachbarn mit, egal welche Farbe. Die passenden Glibbis brauchen dann weniger Schüsse.':
     'Si le das, se lleva a todos sus vecinos, sean del color que sean. Los Glibbis de esos colores necesitan menos disparos.',
   'Das Portal': 'El portal',
-  'Die Zahl zeigt, nach wie vielen Fahrten das Loch aufgeht. Der Nächste springt dann von rechts nach links und lässt oben aus. So sparst du Schüsse für die linke Seite.':
-    'El número indica cuántos viajes faltan para que se abra el agujero. El siguiente salta entonces de derecha a izquierda y se salta la parte de arriba. Así guardas disparos para el lado izquierdo.',
+  'Die Zahl zeigt, wie viele noch vorbeifahren, bis das Loch aufgeht. Wer einen lila Wirbel unter den Füßen hat, springt von rechts nach links. So sparst du Schüsse für die linke Seite.':
+    'El número indica cuántos pasan aún hasta que se abra el agujero. Quien lleva un remolino morado bajo los pies salta de derecha a izquierda. Así guardas disparos para el lado izquierdo.',
   Schneller: 'Más rápido',
   'Halte den Finger auf dem Feld gedrückt, dann läuft das Band schneller.':
     'Mantén el dedo sobre el campo y la cinta irá más rápido.',
@@ -267,8 +267,8 @@ Language.add('es', {
   Booster: 'Ayudas',
   Ausbau: 'Mejoras',
   Rückfahrkarte: 'Billete de vuelta',
-  'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich dabei leer, zählt das als Volltreffer.':
-    'Un Glibbi da hasta tres vueltas antes de aparcar. Si gasta todo, cuenta como pleno.',
+  'Ein Glibbi fährt bis zu drei Runden, bevor er parken muss. Schießt er sich leer, zählt das als Volltreffer, außer er hat vorher schon geparkt.':
+    'Un Glibbi da hasta tres vueltas antes de tener que aparcar. Si se vacía, cuenta como pleno, salvo que ya hubiera aparcado antes.',
   Abstellgleis: 'Vía muerta',
   'Alle Geparkten ziehen in eine Extra-Reihe um. Die Plätze sind wieder frei.':
     'Todos los aparcados pasan a una fila extra. Los sitios vuelven a estar libres.',
