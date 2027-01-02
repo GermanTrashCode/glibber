@@ -38,6 +38,7 @@ class MainMenu extends Part {
     this.el.hidden = false;
     this.gfx.studio.portrait(this.$('heroes'));
     this.refresh();
+    this.ranking.push();
     clearTimeout(this.lessonTimer);
     this.lessonTimer = setTimeout(() => this.lesson(), 900);
   }
@@ -80,6 +81,7 @@ class MainMenu extends Part {
       : save.ride.best
         ? tr('Rekord: {n}', { n: save.ride.best })
         : tr('Neu');
+    this.$('listB').hidden = !this.ranking.open;
     const fresh = Object.keys(save.fresh).length;
     this.$('mainNew').hidden = !fresh;
     this.$('mainNew').textContent = fresh;

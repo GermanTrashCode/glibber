@@ -701,6 +701,38 @@ Language.add('en', {
   'Ab jetzt suchst du dem Regenbogen-Glibbi eine Farbe aus. Er räumt bis zu {n} Blöcke davon ab, auch weiter hinten. Wartet die Farbe auf der Ablage, kann der Platz frei werden.':
     'From now on you pick a colour for the Rainbow Glibbi. It clears up to {n} blocks of it, even further back. If that colour is parked, its spot can become free.',
   'Jedes weitere Mal in diesem Level kostet doppelt so viel.': 'Each further time in this level costs twice as much.',
+  Bestenliste: 'Leaderboard',
+  'Diese Woche': 'This week',
+  Mitmachen: 'Join in',
+  'Mein Eintrag': 'My entry',
+  Aussteigen: 'Leave',
+  Spitzname: 'Nickname',
+  'Spitzname ändern': 'Change nickname',
+  Speichern: 'Save',
+  'Lädt …': 'Loading …',
+  'Hier ist noch niemand.': 'Nobody here yet.',
+  'Diese Woche ist noch niemand gefahren.': 'Nobody has taken a ride this week yet.',
+  'Die Bestenliste ist gerade nicht erreichbar.': "The leaderboard can't be reached right now.",
+  'Der Name braucht 2 bis 14 Zeichen.': 'The name needs 2 to 14 characters.',
+  'Nimm nur Buchstaben, Ziffern und Leerzeichen.': 'Use only letters, digits and spaces.',
+  'Dieser Name geht leider nicht.': "Sorry, that name isn't allowed.",
+  'Den Namen gibt es schon.': 'That name is taken.',
+  'Dein Eintrag ist gesperrt.': 'Your entry is blocked.',
+  'Gerade kann niemand neu mitmachen.': 'Nobody new can join right now.',
+  'Das waren zu viele Anfragen. Versuch es später noch einmal.': 'Too many requests. Try again later.',
+  'Such dir einen Spitznamen aus. Ihn und deine Ergebnisse können alle sehen, nimm also nicht deinen echten Namen.':
+    "Pick a nickname. Everyone can see it and your results, so don't use your real name.",
+  'Was wird gespeichert?': 'What is stored?',
+  'Nur wenn du mitmachst: dein Spitzname, dein Level, deine Rekorde der Endlosfahrt, eine zufällige Kennung und wann du zuletzt da warst. Spitzname und Ergebnisse sind für alle sichtbar. Dein Spielstand bleibt auf deinem Gerät.':
+    'Only if you join in: your nickname, your level, your endless ride records, a random ID and when you were last here. Nickname and results are visible to everyone. Your saved game stays on your device.',
+  'Gegen Missbrauch zählt der Server die Anfragen. Dafür merkt er sich einen verschlüsselten Kurzwert deiner Internetadresse, der nach einem Tag gelöscht wird.':
+    'To prevent abuse, the server counts requests. For this it keeps an encrypted short code of your internet address, which is deleted after one day.',
+  'Die Bestenliste läuft bei Cloudflare. Dorthin geht erst dann eine Anfrage, wenn du sie öffnest oder mitmachst.':
+    'The leaderboard runs on Cloudflare. Requests go there only when you open it or join in.',
+  '„Aussteigen“ löscht deinen Eintrag sofort. Nach einem Jahr ohne Besuch passiert das von selbst.':
+    '“Leave” deletes your entry at once. After a year without a visit this happens by itself.',
+  'Verantwortlich: {who}': 'Responsible: {who}',
+  Level: 'Level',
   Hauptmenü: 'Main menu',
   Spielen: 'Play',
   Endlosfahrt: 'Endless ride',

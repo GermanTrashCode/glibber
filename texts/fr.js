@@ -706,6 +706,38 @@ Language.add('fr', {
   'Ab jetzt suchst du dem Regenbogen-Glibbi eine Farbe aus. Er räumt bis zu {n} Blöcke davon ab, auch weiter hinten. Wartet die Farbe auf der Ablage, kann der Platz frei werden.':
     'Désormais, tu choisis une couleur pour le Glibbi arc-en-ciel. Il en enlève jusqu’à {n} blocs, même derrière. Si cette couleur est garée, sa place peut se libérer.',
   'Jedes weitere Mal in diesem Level kostet doppelt so viel.': 'Chaque fois de plus dans ce niveau coûte le double.',
+  Bestenliste: 'Classement',
+  'Diese Woche': 'Cette semaine',
+  Mitmachen: 'Participer',
+  'Mein Eintrag': 'Mon profil',
+  Aussteigen: 'Quitter',
+  Spitzname: 'Pseudo',
+  'Spitzname ändern': 'Changer de pseudo',
+  Speichern: 'Enregistrer',
+  'Lädt …': 'Chargement…',
+  'Hier ist noch niemand.': "Personne ici pour l'instant.",
+  'Diese Woche ist noch niemand gefahren.': "Personne n'a encore roulé cette semaine.",
+  'Die Bestenliste ist gerade nicht erreichbar.': 'Le classement est injoignable pour le moment.',
+  'Der Name braucht 2 bis 14 Zeichen.': 'Le nom doit avoir de 2 à 14 caractères.',
+  'Nimm nur Buchstaben, Ziffern und Leerzeichen.': 'Utilise seulement des lettres, des chiffres et des espaces.',
+  'Dieser Name geht leider nicht.': "Désolé, ce nom n'est pas autorisé.",
+  'Den Namen gibt es schon.': 'Ce nom est déjà pris.',
+  'Dein Eintrag ist gesperrt.': 'Ton profil est bloqué.',
+  'Gerade kann niemand neu mitmachen.': "Impossible de s'inscrire pour le moment.",
+  'Das waren zu viele Anfragen. Versuch es später noch einmal.': 'Trop de demandes. Réessaie plus tard.',
+  'Such dir einen Spitznamen aus. Ihn und deine Ergebnisse können alle sehen, nimm also nicht deinen echten Namen.':
+    "Choisis un pseudo. Tout le monde le verra avec tes résultats, alors n'utilise pas ton vrai nom.",
+  'Was wird gespeichert?': "Qu'est-ce qui est enregistré ?",
+  'Nur wenn du mitmachst: dein Spitzname, dein Level, deine Rekorde der Endlosfahrt, eine zufällige Kennung und wann du zuletzt da warst. Spitzname und Ergebnisse sind für alle sichtbar. Dein Spielstand bleibt auf deinem Gerät.':
+    'Seulement si tu participes : ton pseudo, ton niveau, tes records du voyage sans fin, un identifiant aléatoire et la date de ta dernière visite. Le pseudo et les résultats sont visibles par tous. Ta partie reste sur ton appareil.',
+  'Gegen Missbrauch zählt der Server die Anfragen. Dafür merkt er sich einen verschlüsselten Kurzwert deiner Internetadresse, der nach einem Tag gelöscht wird.':
+    "Contre les abus, le serveur compte les demandes. Pour cela, il garde un code chiffré de ton adresse internet, effacé au bout d'un jour.",
+  'Die Bestenliste läuft bei Cloudflare. Dorthin geht erst dann eine Anfrage, wenn du sie öffnest oder mitmachst.':
+    "Le classement est hébergé chez Cloudflare. Une demande n'y est envoyée que si tu l'ouvres ou si tu participes.",
+  '„Aussteigen“ löscht deinen Eintrag sofort. Nach einem Jahr ohne Besuch passiert das von selbst.':
+    '« Quitter » efface ton profil tout de suite. Après un an sans visite, cela se fait tout seul.',
+  'Verantwortlich: {who}': 'Responsable : {who}',
+  Level: 'Niveau',
   Hauptmenü: 'Menu principal',
   Spielen: 'Jouer',
   Endlosfahrt: 'Voyage sans fin',

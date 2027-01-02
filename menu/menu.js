@@ -141,6 +141,7 @@ class Menu extends Part {
       {
         mKeep: () => this.settingsCard(),
         mWipe: () => {
+          this.ranking.leave();
           this.progress.reset();
           this.screen.shownCoins = null;
           this.shop.wear();

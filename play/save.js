@@ -38,7 +38,8 @@ class Save {
       xp: 0,
       rank: 1,
       fresh: {},
-      cat: 3
+      cat: 3,
+      board: { name: '', key: '', week: 0, top: 0 } // Bestenliste: eigener Eintrag und Wochenrekord
     };
   }
   static settings() {
@@ -110,6 +111,12 @@ class Save {
         k => Picture.DAYS.includes(k),
         v => Save.flag(v)
       );
+    }
+    if (Save.isObject(s.board)) {
+      const { name, key } = s.board;
+      if (typeof name === 'string' && /^[0-9a-f]{32}$/.test(key))
+        Object.assign(out.board, { name: name.slice(0, 14), key });
+      for (const k of ['week', 'top']) out.board[k] = Save.count(s.board[k]);
     }
     if (Save.isObject(s.ride)) for (const k in base.ride) out.ride[k] = Save.count(s.ride[k]);
     if (Array.isArray(s.wish)) out.wish = s.wish.slice(0, 3).filter(w => Save.wishOk(w));

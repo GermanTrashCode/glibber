@@ -21,6 +21,7 @@ class Game {
     this.daily = new Daily(this);
     this.ride = new Ride(this);
     this.photos = new Photos(this);
+    this.ranking = new Ranking(this);
     this.move = new Move(this);
     this.backup = new Backup(this);
     this.seasons = new Seasons(this);

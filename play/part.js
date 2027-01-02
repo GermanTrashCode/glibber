@@ -29,6 +29,7 @@ for (const name of [
   'daily',
   'ride',
   'photos',
+  'ranking',
   'season',
   'seasons',
   'main',

@@ -704,6 +704,38 @@ Language.add('es', {
   'Ab jetzt suchst du dem Regenbogen-Glibbi eine Farbe aus. Er räumt bis zu {n} Blöcke davon ab, auch weiter hinten. Wartet die Farbe auf der Ablage, kann der Platz frei werden.':
     'A partir de ahora eliges un color para el Glibbi arcoíris. Quita hasta {n} bloques, incluso los de atrás. Si ese color está aparcado, su sitio puede quedar libre.',
   'Jedes weitere Mal in diesem Level kostet doppelt so viel.': 'Cada vez más en este nivel cuesta el doble.',
+  Bestenliste: 'Clasificación',
+  'Diese Woche': 'Esta semana',
+  Mitmachen: 'Participar',
+  'Mein Eintrag': 'Mi entrada',
+  Aussteigen: 'Salir',
+  Spitzname: 'Apodo',
+  'Spitzname ändern': 'Cambiar apodo',
+  Speichern: 'Guardar',
+  'Lädt …': 'Cargando…',
+  'Hier ist noch niemand.': 'Aquí no hay nadie todavía.',
+  'Diese Woche ist noch niemand gefahren.': 'Nadie ha viajado aún esta semana.',
+  'Die Bestenliste ist gerade nicht erreichbar.': 'Ahora no se puede abrir la clasificación.',
+  'Der Name braucht 2 bis 14 Zeichen.': 'El nombre necesita de 2 a 14 caracteres.',
+  'Nimm nur Buchstaben, Ziffern und Leerzeichen.': 'Usa solo letras, cifras y espacios.',
+  'Dieser Name geht leider nicht.': 'Ese nombre no está permitido.',
+  'Den Namen gibt es schon.': 'Ese nombre ya existe.',
+  'Dein Eintrag ist gesperrt.': 'Tu entrada está bloqueada.',
+  'Gerade kann niemand neu mitmachen.': 'Ahora no se admiten nuevos participantes.',
+  'Das waren zu viele Anfragen. Versuch es später noch einmal.': 'Demasiadas solicitudes. Inténtalo más tarde.',
+  'Such dir einen Spitznamen aus. Ihn und deine Ergebnisse können alle sehen, nimm also nicht deinen echten Namen.':
+    'Elige un apodo. Todos lo verán junto a tus resultados, así que no uses tu nombre real.',
+  'Was wird gespeichert?': '¿Qué se guarda?',
+  'Nur wenn du mitmachst: dein Spitzname, dein Level, deine Rekorde der Endlosfahrt, eine zufällige Kennung und wann du zuletzt da warst. Spitzname und Ergebnisse sind für alle sichtbar. Dein Spielstand bleibt auf deinem Gerät.':
+    'Solo si participas: tu apodo, tu nivel, tus récords del viaje sin fin, un identificador aleatorio y cuándo estuviste por última vez. El apodo y los resultados son visibles para todos. Tu partida se queda en tu dispositivo.',
+  'Gegen Missbrauch zählt der Server die Anfragen. Dafür merkt er sich einen verschlüsselten Kurzwert deiner Internetadresse, der nach einem Tag gelöscht wird.':
+    'Contra los abusos, el servidor cuenta las solicitudes. Para ello guarda un código cifrado de tu dirección de internet, que se borra al cabo de un día.',
+  'Die Bestenliste läuft bei Cloudflare. Dorthin geht erst dann eine Anfrage, wenn du sie öffnest oder mitmachst.':
+    'La clasificación funciona en Cloudflare. Solo se envían solicitudes cuando la abres o participas.',
+  '„Aussteigen“ löscht deinen Eintrag sofort. Nach einem Jahr ohne Besuch passiert das von selbst.':
+    '«Salir» borra tu entrada al momento. Tras un año sin visitas ocurre solo.',
+  'Verantwortlich: {who}': 'Responsable: {who}',
+  Level: 'Nivel',
   Hauptmenü: 'Menú principal',
   Spielen: 'Jugar',
   Endlosfahrt: 'Viaje sin fin',

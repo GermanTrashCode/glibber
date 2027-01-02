@@ -45,6 +45,7 @@ class Ride extends Part {
   record(level) {
     const { ride } = this.save,
       better = level.cleared > ride.best;
+    this.ranking.note(level.cleared);
     ride.best = Math.max(ride.best, level.cleared);
     ride.pictures = Math.max(ride.pictures, level.endless.stage);
     return better;
@@ -61,5 +62,6 @@ class Ride extends Part {
     this.gfx.studio.portrait(this.$('lostWho'), level.by?.c || 'r');
     this.screen.layout();
     this.progress.store();
+    this.ranking.push();
   }
 }
