@@ -57,33 +57,32 @@ const Chest = (() => {
       sun.position.set(-4, 7, 9);
       this.scene.add(sun);
       this.camera = new T.PerspectiveCamera(30, 1, 0.1, 80);
-      const tex = (w, draw) => {
-          const c = document.createElement('canvas');
-          c.width = c.height = w;
-          draw(c.getContext('2d'), w);
-          const x = new T.CanvasTexture(c);
-          x.colorSpace = T.SRGBColorSpace;
-          return x;
+      // Weiß mit berechneter Deckkraft statt gemalter Canvas: Manche Browser verrauschen gemalte Flächen beim Auslesen
+      const tex = (w, alpha) => {
+          const data = new Uint8Array(w * w * 4).fill(255);
+          for (let i = 0; i < w * w; i++) {
+            const x = ((i % w) + 0.5) / w - 0.5,
+              y = (Math.floor(i / w) + 0.5) / w - 0.5;
+            data[i * 4 + 3] = Math.round(255 * alpha(2 * Math.hypot(x, y), Math.atan2(y, x), w));
+          }
+          const map = new T.DataTexture(data, w, w);
+          map.colorSpace = T.SRGBColorSpace;
+          map.magFilter = map.minFilter = T.LinearFilter;
+          map.needsUpdate = true;
+          return map;
         },
+        // Verlauf von a über b (an der Stelle at) bis durchsichtig am Rand
+        fade = (r, a, b, at) => (r < at ? a + ((b - a) * r) / at : Math.max(0, (b * (1 - r)) / (1 - at))),
         soft = (map, o) => new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false, ...o });
       this.rays = new T.Mesh(
         new T.PlaneGeometry(26, 26),
         soft(
-          tex(512, (x, w) => {
-            x.translate(w / 2, w / 2);
-            const g = x.createRadialGradient(0, 0, 0, 0, 0, w / 2);
-            g.addColorStop(0, '#ffffffee');
-            g.addColorStop(0.55, '#ffffff66');
-            g.addColorStop(1, '#ffffff00');
-            x.fillStyle = g;
-            for (let i = 0; i < 14; i++) {
-              x.rotate(Math.PI / 7);
-              x.beginPath();
-              x.moveTo(0, 0);
-              x.lineTo(-w * 0.055, -w * 0.5);
-              x.lineTo(w * 0.055, -w * 0.5);
-              x.fill();
-            }
+          tex(512, (r, turn, w) => {
+            // 14 Strahlen mit weicher Kante von einem Bildpunkt
+            const step = Math.PI / 7,
+              off = Math.abs(turn - Math.round(turn / step) * step),
+              edge = (0.11 - off) * r * (w / 2) + 0.5;
+            return fade(r, 0.93, 0.4, 0.55) * Math.min(1, Math.max(0, edge));
           })
         )
       );
@@ -92,14 +91,7 @@ const Chest = (() => {
       this.halo = new T.Mesh(
         new T.PlaneGeometry(7, 7),
         soft(
-          tex(128, (x, w) => {
-            const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
-            g.addColorStop(0, '#ffffff');
-            g.addColorStop(0.4, '#ffffff99');
-            g.addColorStop(1, '#ffffff00');
-            x.fillStyle = g;
-            x.fillRect(0, 0, w, w);
-          }),
+          tex(128, r => fade(r, 1, 0.6, 0.4)),
           { blending: T.AdditiveBlending }
         )
       );

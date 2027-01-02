@@ -73,7 +73,7 @@ const MorePets = (() => {
             [tilted(ball(0, 0, 0, 0.07, 0.24, 0.13), s * 0.37, 0.44, 0, 0, 0, s * 0.45), dark, 1]
           ]),
           ...paws(0.15, 0.14, 0.12, '#ff9a1f'),
-          ...head.face({ x: 0.14, dy: 0.02, r: 0.07 }),
+          ...head.face({ x: 0.125, dy: 0, r: 0.075, out: 0.026 }),
           [limb([0, 0.72, 0.33], [0, 0.7, 0.52], 0.07, 0.012), '#ff9a1f', 1],
           // Schal
           [new T.TorusGeometry(0.27, 0.075, 8, 22).rotateX(Math.PI / 2).translate(0, 0.53, 0.03), '#ff4058', 1],

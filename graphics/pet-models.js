@@ -31,12 +31,12 @@ const PetModels = (() => {
     dot(x, dy, r, h, color, out = 0) {
       return [ball(x, this.y + dy, this.depth(x, dy) + out, r, h, 0.035, 12), color];
     }
-    // Große, glänzende Augen und rote Backen
-    face({ x = 0.19, dy = 0.02, r = 0.085, blush = '#ff9db8' } = {}) {
+    // Große, glänzende Augen und rote Backen. out schiebt die Augen vor einen hellen Fleck im Gesicht
+    face({ x = 0.19, dy = 0.02, r = 0.085, blush = '#ff9db8', out = 0 } = {}) {
       return both(s => [
-        this.dot(s * x, dy, r, r * 1.25, INK),
-        this.dot(s * x - 0.025, dy + r * 0.5, r * 0.38, r * 0.42, '#ffffff', 0.03),
-        this.dot(s * x + 0.03, dy - r * 0.55, r * 0.18, r * 0.2, '#ffffff', 0.03),
+        this.dot(s * x, dy, r, r * 1.25, INK, out),
+        this.dot(s * x - 0.025, dy + r * 0.5, r * 0.38, r * 0.42, '#ffffff', out + 0.03),
+        this.dot(s * x + 0.03, dy - r * 0.55, r * 0.18, r * 0.2, '#ffffff', out + 0.03),
         this.dot(s * (x + 0.12), dy - 0.13, 0.065, 0.042, blush)
       ]);
     }

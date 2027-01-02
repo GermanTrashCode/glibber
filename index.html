@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1a7df0">
-<link rel="stylesheet" href="fonts.css?v=64230488d4">
+<link rel="stylesheet" href="fonts.css?v=fdcf24cbcc">
 <style>
 :root{color-scheme:light;--teal:#9b9097;--deep:#1c2f9e;--ink:#1b1c3a;--cream:#fff3dd;--coral:#2f62ff;
  --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
@@ -126,7 +126,7 @@ a.big{display:grid;place-items:center;text-decoration:none}.big.alt{background:l
 .item u{position:absolute;right:-5px;top:-6px;text-decoration:none;background:#f2243a;color:#fff;border-radius:11px;font-size:12px;padding:2px 8px;box-shadow:0 0 0 2px #7a0716;z-index:1}.stabs button{position:relative}.stabs i{position:absolute;right:-2px;top:-3px;width:14px;height:14px;border-radius:50%;background:#f2243a;box-shadow:0 0 0 2px #7a0716}
 .road{display:grid;grid-template-columns:40px 1fr;gap:8px 10px;align-items:center;margin:0 0 18px;text-align:left}.road>b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffc21a;color:#5a2a00;font-size:18px}.road div{display:flex;flex-wrap:wrap;gap:6px}.chip{background:linear-gradient(var(--a),var(--z));color:var(--ink2);border-radius:12px;padding:5px 8px 6px 11px;font-size:14px;font-weight:900;display:inline-flex;align-items:center;gap:7px}
 .big.bad{background:linear-gradient(#ff7a86,#e0203a);box-shadow:inset 0 2px 0 #ffc0c6,0 5px 0 #8f0a1e,0 0 0 2px #5a0412}
-.rv #home,.rv #main{opacity:0;pointer-events:none}.rv #home *,.rv #main *{pointer-events:none}
+.rv #fps{display:none}.rv #home,.rv #main{opacity:0;pointer-events:none}.rv #home *,.rv #main *{pointer-events:none}
 #reveal{z-index:4;pointer-events:auto;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--t) + 54px) 20px calc(var(--b) + 26px)}#reveal>*{opacity:0}#reveal.shown>*{opacity:1}
 #rvTop{font-size:27px;-webkit-text-stroke:7px #00000080;paint-order:stroke fill}#reveal.shown #rvTop{animation:drop .4s cubic-bezier(.2,1.3,.4,1) both}#reveal.shown .rvb{animation:rise .45s .12s cubic-bezier(.2,1.3,.4,1) both}
 #rvTag{display:inline-block;font-size:25px;padding:6px 24px 8px;border-radius:18px;background:linear-gradient(var(--a),var(--z));color:var(--ink2);box-shadow:0 0 0 3px var(--t1),0 5px 0 3px var(--t1)}#rvName{position:relative;display:block;font-size:clamp(34px,11vmin,48px);margin:16px 0 8px;-webkit-text-stroke:9px #00000099;paint-order:stroke fill}#rvText{margin:0 auto 14px;min-height:46px;max-width:330px;font-size:17px;text-shadow:0 2px 3px #000a}#rvText .c{font-size:20px;font-weight:900}.rvb small{display:block;font-size:16px;opacity:.85;animation:blink 1s ease-in-out infinite alternate}
@@ -167,78 +167,78 @@ a.big{display:grid;place-items:center;text-decoration:none}.big.alt{background:l
   <label id="tick" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
   <div id="modal" class="modal" hidden></div>
 </div>
-<script src="three.min.js?v=64230488d4"></script>
-<script src="texts/language.js?v=64230488d4"></script>
-<script src="texts/en.js?v=64230488d4"></script>
-<script src="texts/fr.js?v=64230488d4"></script>
-<script src="texts/es.js?v=64230488d4"></script>
-<script src="rules/rng.js?v=64230488d4"></script>
-<script src="rules/gallery.js?v=64230488d4"></script>
-<script src="rules/picture.js?v=64230488d4"></script>
-<script src="rules/photo.js?v=64230488d4"></script>
-<script src="rules/track.js?v=64230488d4"></script>
-<script src="rules/board.js?v=64230488d4"></script>
-<script src="rules/queue.js?v=64230488d4"></script>
-<script src="rules/bosses.js?v=64230488d4"></script>
-<script src="rules/level-plan.js?v=64230488d4"></script>
-<script src="rules/level-builder.js?v=64230488d4"></script>
-<script src="rules/level.js?v=64230488d4"></script>
-<script src="rules/endless.js?v=64230488d4"></script>
-<script src="rules/simulator.js?v=64230488d4"></script>
-<script src="rules/photo-tuner.js?v=64230488d4"></script>
-<script src="play/season.js?v=64230488d4"></script>
-<script src="graphics/shapes.js?v=64230488d4"></script>
-<script src="graphics/materials.js?v=64230488d4"></script>
-<script src="graphics/gfx-blocks.js?v=64230488d4"></script>
-<script src="graphics/boss-models.js?v=64230488d4"></script>
-<script src="graphics/pet-models.js?v=64230488d4"></script>
-<script src="graphics/more-pets.js?v=64230488d4"></script>
-<script src="graphics/gfx-portal.js?v=64230488d4"></script>
-<script src="graphics/gfx-boss.js?v=64230488d4"></script>
-<script src="graphics/gfx-dolls.js?v=64230488d4"></script>
-<script src="graphics/gfx-effects.js?v=64230488d4"></script>
-<script src="graphics/gfx-studio.js?v=64230488d4"></script>
-<script src="graphics/gfx.js?v=64230488d4"></script>
-<script src="graphics/more-items.js?v=64230488d4"></script>
-<script src="graphics/items.js?v=64230488d4"></script>
-<script src="island/more-lands.js?v=64230488d4"></script>
-<script src="island/more-activities.js?v=64230488d4"></script>
-<script src="island/statues.js?v=64230488d4"></script>
-<script src="island/residents.js?v=64230488d4"></script>
-<script src="island/scenery.js?v=64230488d4"></script>
-<script src="island/world.js?v=64230488d4"></script>
-<script src="play/part.js?v=64230488d4"></script>
-<script src="sound/music.js?v=64230488d4"></script>
-<script src="sound/sound.js?v=64230488d4"></script>
-<script src="sound/sfx.js?v=64230488d4"></script>
-<script src="graphics/chest.js?v=64230488d4"></script>
-<script src="play/save.js?v=64230488d4"></script>
-<script src="play/vault.js?v=64230488d4"></script>
-<script src="play/boosters.js?v=64230488d4"></script>
-<script src="play/rainbow.js?v=64230488d4"></script>
-<script src="play/companions.js?v=64230488d4"></script>
-<script src="play/progress.js?v=64230488d4"></script>
-<script src="play/match.js?v=64230488d4"></script>
-<script src="play/lessons.js?v=64230488d4"></script>
-<script src="play/coach.js?v=64230488d4"></script>
-<script src="play/input.js?v=64230488d4"></script>
-<script src="play/quality.js?v=64230488d4"></script>
-<script src="menu/painter.js?v=64230488d4"></script>
-<script src="menu/screen.js?v=64230488d4"></script>
-<script src="menu/home.js?v=64230488d4"></script>
-<script src="menu/daily.js?v=64230488d4"></script>
-<script src="menu/ride.js?v=64230488d4"></script>
-<script src="menu/photos.js?v=64230488d4"></script>
-<script src="menu/move.js?v=64230488d4"></script>
-<script src="menu/backup.js?v=64230488d4"></script>
-<script src="menu/main-menu.js?v=64230488d4"></script>
-<script src="menu/wishes.js?v=64230488d4"></script>
-<script src="menu/menu.js?v=64230488d4"></script>
-<script src="menu/seasons.js?v=64230488d4"></script>
-<script src="menu/shop.js?v=64230488d4"></script>
-<script src="menu/unlocks.js?v=64230488d4"></script>
-<script src="play/game.js?v=64230488d4"></script>
-<script src="play/main.js?v=64230488d4"></script>
+<script src="three.min.js?v=fdcf24cbcc"></script>
+<script src="texts/language.js?v=fdcf24cbcc"></script>
+<script src="texts/en.js?v=fdcf24cbcc"></script>
+<script src="texts/fr.js?v=fdcf24cbcc"></script>
+<script src="texts/es.js?v=fdcf24cbcc"></script>
+<script src="rules/rng.js?v=fdcf24cbcc"></script>
+<script src="rules/gallery.js?v=fdcf24cbcc"></script>
+<script src="rules/picture.js?v=fdcf24cbcc"></script>
+<script src="rules/photo.js?v=fdcf24cbcc"></script>
+<script src="rules/track.js?v=fdcf24cbcc"></script>
+<script src="rules/board.js?v=fdcf24cbcc"></script>
+<script src="rules/queue.js?v=fdcf24cbcc"></script>
+<script src="rules/bosses.js?v=fdcf24cbcc"></script>
+<script src="rules/level-plan.js?v=fdcf24cbcc"></script>
+<script src="rules/level-builder.js?v=fdcf24cbcc"></script>
+<script src="rules/level.js?v=fdcf24cbcc"></script>
+<script src="rules/endless.js?v=fdcf24cbcc"></script>
+<script src="rules/simulator.js?v=fdcf24cbcc"></script>
+<script src="rules/photo-tuner.js?v=fdcf24cbcc"></script>
+<script src="play/season.js?v=fdcf24cbcc"></script>
+<script src="graphics/shapes.js?v=fdcf24cbcc"></script>
+<script src="graphics/materials.js?v=fdcf24cbcc"></script>
+<script src="graphics/gfx-blocks.js?v=fdcf24cbcc"></script>
+<script src="graphics/boss-models.js?v=fdcf24cbcc"></script>
+<script src="graphics/pet-models.js?v=fdcf24cbcc"></script>
+<script src="graphics/more-pets.js?v=fdcf24cbcc"></script>
+<script src="graphics/gfx-portal.js?v=fdcf24cbcc"></script>
+<script src="graphics/gfx-boss.js?v=fdcf24cbcc"></script>
+<script src="graphics/gfx-dolls.js?v=fdcf24cbcc"></script>
+<script src="graphics/gfx-effects.js?v=fdcf24cbcc"></script>
+<script src="graphics/gfx-studio.js?v=fdcf24cbcc"></script>
+<script src="graphics/gfx.js?v=fdcf24cbcc"></script>
+<script src="graphics/more-items.js?v=fdcf24cbcc"></script>
+<script src="graphics/items.js?v=fdcf24cbcc"></script>
+<script src="island/more-lands.js?v=fdcf24cbcc"></script>
+<script src="island/more-activities.js?v=fdcf24cbcc"></script>
+<script src="island/statues.js?v=fdcf24cbcc"></script>
+<script src="island/residents.js?v=fdcf24cbcc"></script>
+<script src="island/scenery.js?v=fdcf24cbcc"></script>
+<script src="island/world.js?v=fdcf24cbcc"></script>
+<script src="play/part.js?v=fdcf24cbcc"></script>
+<script src="sound/music.js?v=fdcf24cbcc"></script>
+<script src="sound/sound.js?v=fdcf24cbcc"></script>
+<script src="sound/sfx.js?v=fdcf24cbcc"></script>
+<script src="graphics/chest.js?v=fdcf24cbcc"></script>
+<script src="play/save.js?v=fdcf24cbcc"></script>
+<script src="play/vault.js?v=fdcf24cbcc"></script>
+<script src="play/boosters.js?v=fdcf24cbcc"></script>
+<script src="play/rainbow.js?v=fdcf24cbcc"></script>
+<script src="play/companions.js?v=fdcf24cbcc"></script>
+<script src="play/progress.js?v=fdcf24cbcc"></script>
+<script src="play/match.js?v=fdcf24cbcc"></script>
+<script src="play/lessons.js?v=fdcf24cbcc"></script>
+<script src="play/coach.js?v=fdcf24cbcc"></script>
+<script src="play/input.js?v=fdcf24cbcc"></script>
+<script src="play/quality.js?v=fdcf24cbcc"></script>
+<script src="menu/painter.js?v=fdcf24cbcc"></script>
+<script src="menu/screen.js?v=fdcf24cbcc"></script>
+<script src="menu/home.js?v=fdcf24cbcc"></script>
+<script src="menu/daily.js?v=fdcf24cbcc"></script>
+<script src="menu/ride.js?v=fdcf24cbcc"></script>
+<script src="menu/photos.js?v=fdcf24cbcc"></script>
+<script src="menu/move.js?v=fdcf24cbcc"></script>
+<script src="menu/backup.js?v=fdcf24cbcc"></script>
+<script src="menu/main-menu.js?v=fdcf24cbcc"></script>
+<script src="menu/wishes.js?v=fdcf24cbcc"></script>
+<script src="menu/menu.js?v=fdcf24cbcc"></script>
+<script src="menu/seasons.js?v=fdcf24cbcc"></script>
+<script src="menu/shop.js?v=fdcf24cbcc"></script>
+<script src="menu/unlocks.js?v=fdcf24cbcc"></script>
+<script src="play/game.js?v=fdcf24cbcc"></script>
+<script src="play/main.js?v=fdcf24cbcc"></script>
 <script>
 navigator.serviceWorker?.register('sw.js').catch(() => {});
 navigator.storage?.persist?.().catch(() => {});
