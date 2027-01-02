@@ -171,7 +171,7 @@ class Ranking extends Part {
   nameCard() {
     const { name } = this.save.board;
     this.screen.card(
-      `<h2>${tr(this.joined ? 'Spitzname ändern' : 'Mitmachen')}</h2><p>${tr('Such dir einen Spitznamen aus. Ihn und deine Ergebnisse können alle sehen, nimm also nicht deinen echten Namen.')}</p><input id="rName" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="${tr('Spitzname')}"><p class="note" id="rNote" role="alert"></p><button class="big" id="mGo">${tr(this.joined ? 'Speichern' : 'Mitmachen')}</button><button class="big alt" id="mData">${tr('Was wird gespeichert?')}</button><button class="big alt" id="mOk">${tr('Zurück')}</button>`,
+      `<h2>${tr(this.joined ? 'Spitzname ändern' : 'Mitmachen')}</h2><p>${tr('Such dir einen Spitznamen aus. Ihn und deine Ergebnisse können alle sehen, nimm also nicht deinen echten Namen.')}</p><input id="rName" name="search-tag" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="${tr('Spitzname')}"><p class="note" id="rNote" role="alert"></p><button class="big" id="mGo">${tr(this.joined ? 'Speichern' : 'Mitmachen')}</button><button class="big alt" id="mData">${tr('Was wird gespeichert?')}</button><button class="big alt" id="mOk">${tr('Zurück')}</button>`,
       {
         mGo: () => this.join(),
         mData: () => this.dataCard(() => this.nameCard()),
@@ -180,7 +180,14 @@ class Ranking extends Part {
     );
     const input = this.$('rName');
     input.value = name || `Glibbi ${1000 + Math.floor(Math.random() * 9000)}`;
-    input.onkeydown = e => e.key === 'Enter' && this.join();
+    // Geschweifte Klammern sind Pflicht: Gibt onkeydown false zurück, verschluckt der Browser die Taste
+    input.onkeydown = e => {
+      if (e.key === 'Enter') this.join();
+    };
+    input.onfocus = () => setTimeout(() => input.select()); // gleich lostippen ersetzt den Vorschlag
+    input.oninput = () => {
+      if (input.value.length > input.maxLength) input.value = input.value.slice(0, input.maxLength); // AutoFill hält sich nicht daran
+    };
   }
   async join() {
     const button = this.$('mGo'),
