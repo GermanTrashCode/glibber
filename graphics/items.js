@@ -362,7 +362,8 @@ const Items = (() => {
             [ball(0, 1.1, 0.03, 0.07, 0.07, 0.07, 8), '#c91f3c']
           ]
         })
-      }
+      },
+      ...MoreItems.DECO
     };
     // Die Modelle dazu stehen in PetModels, Preis und Stufe kommen aus PLAN
     static PET = {
@@ -373,7 +374,17 @@ const Items = (() => {
       biene: { name: 'Biene' },
       dino: { name: 'Dino' },
       einhorn: { name: 'Einhorn' },
-      drache: { name: 'Schattendrache' }
+      drache: { name: 'Schattendrache' },
+      igel: { name: 'Igel' },
+      fuchs: { name: 'Fuchs' },
+      panda: { name: 'Panda' },
+      pinguin: { name: 'Pinguin' },
+      axolotl: { name: 'Axolotl' },
+      flamingo: { name: 'Flamingo' },
+      eule: { name: 'Eule' },
+      robo: { name: 'Robohund' },
+      phoenix: { name: 'Feuervogel' },
+      wal: { name: 'Sternenwal' }
     };
     // Hüte sitzen auf dem Kopf eines Glibbis (Kopf endet bei y = 1)
     static HAT = {
@@ -819,7 +830,8 @@ const Items = (() => {
             '#2a0a12'
           ])
         ]
-      }
+      },
+      ...MoreItems.HAT
     };
     // Seltenheiten und Freischalt-Plan: Spielerlevel, Seltenheit, Preis, Jahreszeit
     static TIERS = ['Normal', 'Rare', 'Epic', 'Legendary', 'Forbidden'];
@@ -863,6 +875,7 @@ const Items = (() => {
       schatten: [29, 4, 2600],
       drache: [28, 4, 2500],
       loch: [30, 4, 3000],
+      ...MoreItems.PLAN,
       // Ware der Jahreszeiten, das vierte Feld sagt wann
       fluegel: [2, 1, 300, 'spring'],
       vogelhaus: [2, 1, 340, 'spring'],

@@ -50,6 +50,7 @@ const PetModels = (() => {
   const paws = (x, z, r, color) => both(s => [[ball(s * x, r * 0.62, z, r, r * 0.66, r * 1.25, 14), color, 1]]);
 
   class PetModels {
+    static TOOLS = { Head, limb, tilted, both, paws, INK };
     static cache = {};
     // Teile [Form, Farbe, Umriss?]. hop, slow, fly, big: wie das Tier sich bewegt und wie groß es wirkt
     // prettier-ignore

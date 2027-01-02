@@ -33,6 +33,31 @@ class Companions extends Part {
       text: 'Öffnet ein Schloss oder ein Netz. Gibt es keins, reißt er sofort ein Portal auf.',
       ask: [],
       idle: 'Kein Schloss, kein Netz, und das Portal ist schon offen.'
+    },
+    fauchi: {
+      name: 'Fauchi',
+      text: 'Schmilzt alles Eis in der Schlange und knackt alle Muscheln im Bild.',
+      ask: [],
+      idle: 'Hier gibt es gerade weder Eis noch Muscheln.'
+    },
+    glimma: {
+      name: 'Glimma',
+      text: 'Lädt den Regenbogen-Glibbi sofort auf.',
+      ask: [],
+      idle: 'Der Regenbogen-Glibbi ist schon bereit.'
+    },
+    kranko: {
+      name: 'Kranko',
+      text: 'Hebt einen Glibbi aus der Schlange ganz nach vorne.',
+      ask: ['Wen soll Kranko nach vorne heben?'],
+      no: 'Tippe einen Glibbi weiter hinten an. Verbundene und Eis sind ihm zu schwer.',
+      idle: 'Hier gibt es niemanden zum Heben.'
+    },
+    prismo: {
+      name: 'Prismo',
+      text: 'Zerschlägt eine ganze Reihe im Bild, egal welche Farbe.',
+      ask: ['Zieh aufs Bild: Welche Reihe soll Prismo zerschlagen?'],
+      no: 'In dieser Reihe steht nichts.'
     }
   };
   static ZZZ =
@@ -112,6 +137,7 @@ class Companions extends Part {
         for (const o of this.$('modal').querySelectorAll('[data-m]')) o.setAttribute('aria-pressed', o === b);
       };
     this.screen.layout();
+    this.$('modal').querySelector('.mates [aria-pressed=true]')?.scrollIntoView({ block: 'center' });
   }
 
   // ---------- Im Level ----------
@@ -210,6 +236,8 @@ class Companions extends Part {
     this.gfx.helped(kind, out);
     if (out.paid) this.match.showPaid(out.paid);
     for (const j of out.shown || []) this.gfx.unveil(j);
+    if (out.full) this.sfx.rain();
+    this.screen.hud();
     this.screen.popTop(tr('Danke, {name}!', { name: tr(Companions.LIST[kind].name) }), 2);
     this.$('app').classList.toggle('danger', level.freePads <= 0);
     this.show();

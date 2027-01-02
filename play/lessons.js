@@ -240,7 +240,7 @@ class Lessons extends Part {
       level.moves > 1 &&
       !this.busy &&
       !!level.helper?.canHelp &&
-      (level.mate.kind === 'magnetron' || level.tray.length > 1) && {
+      (['magnetron', 'fauchi', 'glimma'].includes(level.mate.kind) || level.tray.length > 1) && {
         title: tr(companions.info.name),
         text: tr(companions.info.text) + ' ' + tr('Tippe ihn an, um ihn auszuprobieren.'),
         at: this.screen.boxOf('helpB'),

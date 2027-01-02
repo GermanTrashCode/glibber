@@ -336,6 +336,7 @@ const Residents = (() => {
         }
       };
       this.activities.planschbecken = this.activities.brunnen;
+      Object.assign(this.activities, MoreActivities.of(this));
     }
     bubble(s) {
       return (
@@ -577,6 +578,7 @@ const Residents = (() => {
       if (o.p) {
         o.p.boost = 1;
         o.p.r.rotation.z = 0;
+        MoreActivities.tidy(o.p);
         if (!o.p.pop) o.p.r.scale.setScalar(0.92);
       }
       if (o.tool) {
@@ -596,6 +598,7 @@ const Residents = (() => {
         y: 0.33 + h * 0.34,
         z,
         ry: Math.sin(this.world.now * 0.7 + i) * 0.8,
+        rx: 0,
         rz: 0,
         s: 1,
         q,
@@ -685,7 +688,7 @@ const Residents = (() => {
         Math.atan2(Math.sin(v.ry - (o.ry ?? v.ry)), Math.cos(v.ry - (o.ry ?? v.ry))) * Math.min(1, dt * 9);
       o.r.position.set(v.x, v.y, v.z);
       o.r.children[2].geometry = v.shut ? this.world.gfx.geo.fshut : this.world.gfx.geo.fok;
-      o.r.rotation.set(0, o.ry, v.rz);
+      o.r.rotation.set(v.rx, o.ry, v.rz);
       const k = 0.36 * v.s;
       o.r.scale.set(k * (1 - v.q * 0.7), k * (1 + v.q), k * (1 - v.q * 0.4));
     }

@@ -728,10 +728,14 @@ const Gfx = (() => {
       });
       this.lit(cells);
     }
-    trick({ kind, cells, figures = [], block }) {
+    trick({ kind, cells, figures = [], block, hard }) {
       const p = this.boss.bug?.g.position,
         from = p ? [p.x, p.y, p.z + 0.8] : [0, 3, 0];
       if (kind === 'tinto') this.splash(cells, from, 'n');
+      if (hard) {
+        this.splash(cells, from, 'o');
+        this.blocks.renewToppings();
+      }
       this.swapped(figures);
       if (block) {
         Object.assign(this.dolls.view(block), { x: from[0], y: from[1], z: from[2], s: 1, fresh: 0, vx: 0, vz: 0 });
@@ -745,15 +749,20 @@ const Gfx = (() => {
         this.effects.list.push({ type: 'puff', x: v.x, y: v.y, z: v.z, t: 0, len: 0.5 });
       }
     }
-    helped(kind, { cells, list, figures, cover, c }) {
+    helped(kind, { cells, list, figures, cover, c, shells, melted = [] }) {
       const from = this.mateSpot;
       this.effects.list.push({ type: 'ring', x: from[0], y: from[1], z: from[2], big: 1.8, t: 0, len: 0.5 });
-      if (kind === 'brummer')
+      if (shells) {
+        this.splash(shells, from, 'o');
+        this.blocks.renewToppings();
+      }
+      melted.forEach(e => this.iceBreak(e));
+      if (kind === 'brummer' || kind === 'prismo')
         list.forEach((o, k) =>
           this.effects.list.push({ type: 'gone', i: o.i, t: 0, len: 0.1 + k * 0.06, c: o.c, from })
         );
       if (kind === 'tinto') this.splash(cells, from, c);
-      if (kind === 'buhu') this.swapped(figures);
+      if (kind === 'buhu' || kind === 'kranko') this.swapped(figures);
       if (kind === 'frosti') {
         this.bank();
         for (const j of figures) {

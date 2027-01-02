@@ -151,7 +151,11 @@ class Simulator {
         tinto: () => this.askTinto(),
         buhu: () => stuck && this.askBuhu(),
         frosti: () => level.tray.length && [[...level.tray].sort((a, b) => b.a - a.a)[0]],
-        magnetron: () => (level.helper.shut.length || stuck) && []
+        magnetron: () => (level.helper.shut.length || stuck) && [],
+        fauchi: () => [],
+        glimma: () => [],
+        kranko: () => this.askKranko(),
+        prismo: () => this.askPrismo()
       },
       { helper } = level,
       picked = helper.canHelp && ask[level.mate.kind]?.();
@@ -196,6 +200,27 @@ class Simulator {
           return [other, j];
       }
     return null;
+  }
+  // Holt einen nach vorne, der gleich leer würde
+  askKranko() {
+    const { level, exact } = this,
+      { helper } = level;
+    for (const row of [1, 2, 3, 4])
+      for (const col of level.queue) {
+        const j = col[row];
+        if (j && !j.hid && helper.accepts(0, j) && this.seen().ride(level.nextLanes, exact.gap, [j])[0] >= j.a)
+          return [j];
+      }
+    return null;
+  }
+  // Die Reihe, in der am meisten von den Farben der Geparkten steht
+  askPrismo() {
+    const { level } = this,
+      { n, board, tray, helper } = level,
+      worth = row =>
+        helper.area(row * n).reduce((sum, i) => sum + (tray.some(j => j.a && j.c === board[i][0]) ? 2 : 0.5), 0),
+      best = [...Array(n).keys()].map(row => [worth(row), row]).sort((a, b) => b[0] - a[0])[0];
+    return best[0] ? [best[1] * n] : null;
   }
   sacrifice() {
     const { level, random } = this;

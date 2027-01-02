@@ -38,7 +38,7 @@ class Save {
       xp: 0,
       rank: 1,
       fresh: {},
-      cat: 2
+      cat: 3
     };
   }
   static settings() {

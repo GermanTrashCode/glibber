@@ -88,7 +88,8 @@ const Scenery = (() => {
           [0.6, 0.85, 0.15],
           [0, 0.5, 0.35]
         ]
-      ]
+      ],
+      ...MoreLands.TREES
     };
     // Zwischen diesen Bäumen (Nummern aus World.build) hängen die Ketten
     static ROPES = [
@@ -125,7 +126,7 @@ const Scenery = (() => {
       return '#' + new T.Color(a).lerp(new T.Color(b), k).getHexString();
     }
     static kind(L) {
-      return ['palm', 'spook', 'snow', 'night'].find(k => L[k]) || 'round';
+      return L.flora || ['palm', 'spook', 'snow', 'night'].find(k => L[k]) || 'round';
     }
     // Farben einer Insel in dieser Jahreszeit
     theme(L) {

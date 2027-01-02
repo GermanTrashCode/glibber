@@ -68,7 +68,8 @@ const Statues = (() => {
       Mondauto: 'drive',
       Erde: 'spin',
       Teleskop: 'nod',
-      Raumstation: 'squash'
+      Raumstation: 'squash',
+      ...MoreLands.MOVES
     };
 
     constructor(world) {
@@ -120,7 +121,7 @@ const Statues = (() => {
       });
       const m = new T.InstancedMesh(this.box, dark ? this.shadow : this.stone, cells.length),
         u = 2.75 / Statues.SIZE;
-      const gold = round >= 6;
+      const gold = round >= World.LANDS.length;
       cells.forEach(([x, y, c, d, crest], i) => {
         M.compose(
           P.set((x - (x0 + x1) / 2) * u, (lo - y + 0.5) * u, 0),

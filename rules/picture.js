@@ -104,12 +104,14 @@ const Picture = (() => {
   // prettier-ignore
   PICS.Geschenk = [['bg', 'c'], ['d', 'w', 'c', 5], ['r', .12, .42, .76, .5, 'p'], ['r', .06, .3, .88, .17, 'k'], ['e', .33, .19, .19, .13, 'y'], ['e', .67, .19, .19, .13, 'y'], ['e', .33, .19, .08, .05, 'o'], ['e', .67, .19, .08, .05, 'o'], ['r', .42, .2, .16, .72, 'y'], ['r', .47, .3, .06, .62, 'o'], ['ol', 'n']];
   // prettier-ignore
+  Object.assign(PICS, Gallery.PICS);
+  // prettier-ignore
   const ORDER = ['Herz', 'Melone', 'Fisch', 'Pilz', 'Erdbeere', 'Donut', 'Blume', 'Kaktus', 'Eis', 'Eule', 'Rakete', 'Stern', 'Pinguin', 'Apfel', 'Käfer', 'Krone', 'Torte', 'Ballon', 'Auto', 'Frosch',
     'Seestern', 'Wal', 'Palme', 'Qualle', 'Truhe', 'Krabbe', 'Muschel', 'Anker', 'Krake', 'Schiff', 'Gespenst', 'Mond', 'Hexenhut', 'Kürbis', 'Spinne', 'Trank', 'Fledermaus', 'Burg', 'Vulkan', 'Drache',
-    'Schneeflocke', 'Handschuh', 'Tannenbaum', 'Eisbär', 'Iglu', 'Schlitten', 'Mütze', 'Rentier', 'Schlittschuh', 'Robbe', 'Planet', 'Astronaut', 'Alien', 'Satellit', 'Komet', 'Sonne', 'Mondauto', 'Erde', 'Teleskop', 'Raumstation'];
+    'Schneeflocke', 'Handschuh', 'Tannenbaum', 'Eisbär', 'Iglu', 'Schlitten', 'Mütze', 'Rentier', 'Schlittschuh', 'Robbe', 'Planet', 'Astronaut', 'Alien', 'Satellit', 'Komet', 'Sonne', 'Mondauto', 'Erde', 'Teleskop', 'Raumstation', ...Gallery.ORDER];
   // Bildteile, die zur Kulisse gehören und auf der Insel wegfallen
   // prettier-ignore
-  const OFF = { Fisch: [7, 8, 9], Pilz: [2], Kaktus: [2, 3], Pinguin: [2], Eule: [2], Ballon: [1, 2], Auto: [1, 2, 3, 4, 5], Palme: [2], Schiff: [2], Fledermaus: [2], Burg: [2], Vulkan: [2], Schneemann: [2], Leuchtturm: [2, 3, 4, 5], 'Schildkröte': [2, 13], Tannenbaum: [2], Schlitten: [2], Iglu: [2, 3], Robbe: [2], Planet: [8, 9], Mondauto: [2, 3, 4, 5], Erde: [11], Teleskop: [2, 11], Raumstation: [2] };
+  const OFF = { ...Gallery.OFF, Fisch: [7, 8, 9], Pilz: [2], Kaktus: [2, 3], Pinguin: [2], Eule: [2], Ballon: [1, 2], Auto: [1, 2, 3, 4, 5], Palme: [2], Schiff: [2], Fledermaus: [2], Burg: [2], Vulkan: [2], Schneemann: [2], Leuchtturm: [2, 3, 4, 5], 'Schildkröte': [2, 13], Tannenbaum: [2], Schlitten: [2], Iglu: [2, 3], Robbe: [2], Planet: [8, 9], Mondauto: [2, 3, 4, 5], Erde: [11], Teleskop: [2, 11], Raumstation: [2] };
   function inPoly(p, x, y) {
     let hit = false;
     for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2)

@@ -198,14 +198,15 @@ class Home extends Part {
     this.world.build(c, solved, this.season);
     this.shop.dress();
     const have = Math.max(0, Math.min(World.SIZE, this.save.level - c * World.SIZE));
-    this.$('land').textContent = tr(World.theme(c).name) + (c > 5 ? ' ' + (Math.floor(c / 6) + 1) : '');
+    this.$('land').textContent =
+      tr(World.theme(c).name) + (c < World.LANDS.length ? '' : ' ' + (Math.floor(c / World.LANDS.length) + 1));
     const far = c * World.SIZE > this.save.level;
     this.$('count').textContent = far
       ? tr('Ab Level {n}', { n: c * World.SIZE + 1 })
       : tr('{n} von {all} Bildern', { n: have, all: World.SIZE });
     this.$('count').classList.toggle('shut', far);
     this.$('prevL').disabled = c < 1;
-    this.$('nextL').disabled = c >= Math.max(5, Math.floor(this.save.level / World.SIZE) + 1); // alle sechs Inseln darf man sich vorher ansehen
+    this.$('nextL').disabled = c >= Math.max(World.LANDS.length - 1, Math.floor(this.save.level / World.SIZE) + 1); // alle Inseln darf man sich vorher ansehen
   }
   visit(f) {
     if (f === 1 || f === -1) return this.world.placing || this.turn(f);

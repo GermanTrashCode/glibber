@@ -44,12 +44,14 @@ class Board {
     if (lane.side === 1) return lane.i * n + n - 1 - k;
     return lane.side === 2 ? k * n + lane.i : lane.i * n + k;
   }
-  // Erster Block in Schussrichtung oder -1, wenn dort nichts steht oder der Block noch geschützt ist
+  // Erster Block in Schussrichtung oder -1, wenn dort nichts steht oder der Block noch geschützt ist.
+  // Der Testspieler ruft das millionenfach auf, deshalb läuft es ohne cellAt in gleichen Schritten übers Brett
   target(lane, seeThrough = false) {
-    for (let k = 0; k < this.n; k++) {
-      const i = this.cellAt(lane, k);
-      if (this.cells[i]) return !seeThrough && this.isGuarded(i) ? -1 : i;
-    }
+    const { n, cells } = this,
+      i = this.cellAt(lane, 0),
+      step = lane.side === 0 ? -n : lane.side === 1 ? -1 : lane.side === 2 ? n : 1;
+    for (let k = 0, at = i; k < n; k++, at += step)
+      if (cells[at]) return !seeThrough && this.covers.length && this.isGuarded(at) ? -1 : at;
     return -1;
   }
   // Erster freier Block der Farbe c in Schussrichtung, auch hinter anderen, sonst -1
@@ -87,17 +89,26 @@ class Board {
   }
   // Eine Fahrt für eine Gruppe [{c,a}] über die Stellen lanes: gibt Treffer je Mitglied zurück und räumt das Brett ab
   ride(lanes, gap, group) {
-    const events = [],
-      hits = group.map(() => 0);
-    group.forEach((g, k) => lanes.forEach(l => events.push([l.at + k * gap, k, l])));
-    if (group.length > 1) events.sort((x, y) => x[0] - y[0]);
-    for (const [, k, l] of events) {
-      if (hits[k] >= group[k].a) continue;
-      const t = this.target(l);
-      if (t >= 0 && (this.cells[t][0] === group[k].c || group[k].c === '*')) {
-        this.strike(t);
-        hits[k]++;
+    const hits = group.map(() => 0),
+      shoot = (k, lane) => {
+        if (hits[k] >= group[k].a) return;
+        const t = this.target(lane);
+        if (t >= 0 && (this.cells[t][0] === group[k].c || group[k].c === '*')) {
+          this.strike(t);
+          hits[k]++;
+        }
+      };
+    // Die Hinteren einer Gruppe kommen um gap später an jeder Stelle vorbei. lanes steht in Fahrtrichtung.
+    const next = group.map(() => 0);
+    for (let left = lanes.length * group.length; left > 0; left--) {
+      let k = -1,
+        soon = Infinity;
+      for (let m = 0; m < next.length; m++) {
+        if (next[m] >= lanes.length) continue;
+        const at = lanes[next[m]].at + m * gap;
+        if (at < soon) [soon, k] = [at, m];
       }
+      shoot(k, lanes[next[k]++]);
     }
     return hits;
   }

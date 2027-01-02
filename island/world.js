@@ -79,7 +79,8 @@ const World = (() => {
         extra: '#ffe14a',
         light: 0.85,
         night: 1
-      }
+      },
+      ...MoreLands.LIST
     ];
     // Platz auf der Insel: hinten zwei, dann drei, drei, vorne zwei
     static SPOTS = [
@@ -299,48 +300,50 @@ const World = (() => {
       this.group.userData.foam = foam;
       const cylT = (a, b, h, rz, x, y) => new T.CylinderGeometry(a, b, h, 7).rotateZ(rz).translate(x, y, 0);
       const tree = Shapes.merge([
-          ...(L.palm
-            ? [
-                [cylT(0.1, 0.16, 1.5, -0.12, 0.08, 0.75), '#b07a45'],
-                ...[0, 1, 2, 3, 4, 5].map(i => [
-                  Shapes.ball(0.5, 0, 0, 0.58, 0.08, 0.2, 10)
-                    .rotateZ(-0.35)
-                    .rotateY(i * 1.047)
-                    .translate(0.17, 1.55, 0),
-                  L.tree[i % 2]
-                ]),
-                [Shapes.ball(0.05, 1.42, 0.14, 0.12, 0.12, 0.12, 8), '#6b4226'],
-                [Shapes.ball(0.3, 1.42, 0.08, 0.12, 0.12, 0.12, 8), '#6b4226']
-              ]
-            : L.spook
+          ...(L.flora
+            ? MoreLands.PLANTS[L.flora](...L.tree)
+            : L.palm
               ? [
-                  [cylT(0.1, 0.22, 1.3, 0, 0, 0.65), L.tree[0]],
-                  [cylT(0.05, 0.09, 0.8, -0.8, 0.3, 1.35), L.tree[0]],
-                  [cylT(0.05, 0.09, 0.9, 0.7, -0.3, 1.45), L.tree[0]],
-                  [cylT(0.03, 0.06, 0.5, 0.3, 0.38, 1.75), L.tree[0]],
-                  [Shapes.ball(0.62, 0.22, 0.3, 0.3, 0.24, 0.28, 12), L.tree[1]],
-                  [cylT(0.03, 0.05, 0.14, 0, 0.62, 0.5).translate(0, 0, 0.3), '#3f8a3a'],
-                  [Shapes.ball(0.53, 0.27, 0.56, 0.05, 0.06, 0.03, 6), '#2b1040'],
-                  [Shapes.ball(0.71, 0.27, 0.56, 0.05, 0.06, 0.03, 6), '#2b1040']
+                  [cylT(0.1, 0.16, 1.5, -0.12, 0.08, 0.75), '#b07a45'],
+                  ...[0, 1, 2, 3, 4, 5].map(i => [
+                    Shapes.ball(0.5, 0, 0, 0.58, 0.08, 0.2, 10)
+                      .rotateZ(-0.35)
+                      .rotateY(i * 1.047)
+                      .translate(0.17, 1.55, 0),
+                    L.tree[i % 2]
+                  ]),
+                  [Shapes.ball(0.05, 1.42, 0.14, 0.12, 0.12, 0.12, 8), '#6b4226'],
+                  [Shapes.ball(0.3, 1.42, 0.08, 0.12, 0.12, 0.12, 8), '#6b4226']
                 ]
-              : L.snow
+              : L.spook
                 ? [
-                    [new T.CylinderGeometry(0.13, 0.17, 0.7, 8).translate(0, 0.35, 0), '#8a5a35'],
-                    [new T.ConeGeometry(0.75, 1, 10).translate(0, 1, 0), L.tree[0]],
-                    [new T.ConeGeometry(0.55, 0.85, 10).translate(0, 1.6, 0), L.tree[0]],
-                    [new T.ConeGeometry(0.3, 0.5, 10).translate(0, 2.05, 0), L.tree[1]]
+                    [cylT(0.1, 0.22, 1.3, 0, 0, 0.65), L.tree[0]],
+                    [cylT(0.05, 0.09, 0.8, -0.8, 0.3, 1.35), L.tree[0]],
+                    [cylT(0.05, 0.09, 0.9, 0.7, -0.3, 1.45), L.tree[0]],
+                    [cylT(0.03, 0.06, 0.5, 0.3, 0.38, 1.75), L.tree[0]],
+                    [Shapes.ball(0.62, 0.22, 0.3, 0.3, 0.24, 0.28, 12), L.tree[1]],
+                    [cylT(0.03, 0.05, 0.14, 0, 0.62, 0.5).translate(0, 0, 0.3), '#3f8a3a'],
+                    [Shapes.ball(0.53, 0.27, 0.56, 0.05, 0.06, 0.03, 6), '#2b1040'],
+                    [Shapes.ball(0.71, 0.27, 0.56, 0.05, 0.06, 0.03, 6), '#2b1040']
                   ]
-                : L.night
+                : L.snow
                   ? [
-                      [Shapes.ball(0, 0.25, 0, 0.5, 0.35, 0.5), L.tree[0]],
-                      [new T.ConeGeometry(0.24, 1.6, 6).translate(0, 0.8, 0), L.tree[1]],
-                      [new T.ConeGeometry(0.17, 1, 6).rotateZ(-0.5).translate(0.42, 0.5, 0), L.tree[0]]
+                      [new T.CylinderGeometry(0.13, 0.17, 0.7, 8).translate(0, 0.35, 0), '#8a5a35'],
+                      [new T.ConeGeometry(0.75, 1, 10).translate(0, 1, 0), L.tree[0]],
+                      [new T.ConeGeometry(0.55, 0.85, 10).translate(0, 1.6, 0), L.tree[0]],
+                      [new T.ConeGeometry(0.3, 0.5, 10).translate(0, 2.05, 0), L.tree[1]]
                     ]
-                  : [
-                      [new T.CylinderGeometry(0.15, 0.2, 0.8, 8).translate(0, 0.4, 0), '#8a5a35'],
-                      [Shapes.ball(0, 1.3, 0, 0.75, 0.7, 0.75), L.tree[0]],
-                      [Shapes.ball(0.35, 1.65, 0.1, 0.45, 0.42, 0.45), L.tree[1]]
-                    ]),
+                  : L.night
+                    ? [
+                        [Shapes.ball(0, 0.25, 0, 0.5, 0.35, 0.5), L.tree[0]],
+                        [new T.ConeGeometry(0.24, 1.6, 6).translate(0, 0.8, 0), L.tree[1]],
+                        [new T.ConeGeometry(0.17, 1, 6).rotateZ(-0.5).translate(0.42, 0.5, 0), L.tree[0]]
+                      ]
+                    : [
+                        [new T.CylinderGeometry(0.15, 0.2, 0.8, 8).translate(0, 0.4, 0), '#8a5a35'],
+                        [Shapes.ball(0, 1.3, 0, 0.75, 0.7, 0.75), L.tree[0]],
+                        [Shapes.ball(0.35, 1.65, 0.1, 0.45, 0.42, 0.45), L.tree[1]]
+                      ]),
           ...this.scenery.treeParts(L)
         ]),
         tm = new T.MeshLambertMaterial({ vertexColors: true, color: new T.Color(1.2, 1.2, 1.2) }),

@@ -20,8 +20,11 @@ class Unlocks extends Part {
     let gold = 0;
     for (let l = from + 1; l <= to; l++) gold += 30 + 5 * l;
     const friends = this.companions.meet();
-    const list = Progress.UNLOCKS.filter(o => o.lv > from && o.lv <= to).sort((a, b) => a.tier - b.tier || a.lv - b.lv);
+    const list = [...this.progress.late, ...Progress.UNLOCKS.filter(o => o.lv > from && o.lv <= to)].sort(
+      (a, b) => a.tier - b.tier || a.lv - b.lv
+    );
     this.save.rank = to;
+    this.save.cat = 3;
     this.save.coins += gold;
     list.forEach(o => {
       this.save.fresh[o.id] = 1;

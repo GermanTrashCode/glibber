@@ -98,6 +98,11 @@ const Blocks = (() => {
         this.toppings.push({ k, at, m });
       }
     }
+    // Muscheln kommen mitten im Level dazu oder verschwinden
+    renewToppings() {
+      for (const { m } of this.toppings) this.gfx.stage.remove(m);
+      this.addToppings();
+    }
     stepToppings(dt) {
       for (const d of this.toppings) {
         d.at.forEach((i, q) => {

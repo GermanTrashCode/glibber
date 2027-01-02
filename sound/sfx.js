@@ -88,6 +88,14 @@ class Sfx extends Part {
       for (let i = 0; i < 4; i++) this.sound.tone(2600 - i * 300, 1500 - i * 200, 0.12, 0.06, 'triangle', i * 0.05);
     else if (kind === 'magnetron')
       for (let i = 0; i < 3; i++) this.sound.tone(180, 240, 0.09, 0.12, 'square', i * 0.11);
+    else if (kind === 'fauchi') {
+      this.sound.click(0.45, 0.24, 900);
+      this.sound.tone(220, 70, 0.4, 0.14, 'sawtooth');
+    } else if (kind === 'glimma') {
+      this.sound.tone(520, 130, 0.5, 0.13, 'triangle');
+      this.sound.tone(390, 98, 0.5, 0.08, 'sine', 0.12);
+    } else if (kind === 'kranko')
+      for (let i = 0; i < 5; i++) this.sound.tone(260 + i * 45, 250 + i * 45, 0.07, 0.1, 'square', i * 0.08);
     else this.brum();
   }
   // Der Begleiter hilft

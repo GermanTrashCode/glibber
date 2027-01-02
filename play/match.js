@@ -12,7 +12,11 @@ class Match extends Part {
     magnetron: [
       'Boss Magnetron',
       'Er reißt Portale auf. Wer hineinfährt, lässt die obere Seite aus. Volltreffer vertreiben ihn.'
-    ]
+    ],
+    fauchi: ['Boss Fauchi', 'Er backt Blöcke hart, dann brauchen sie zwei Treffer. Volltreffer vertreiben ihn.'],
+    glimma: ['Boss Glimma', 'Sie versteckt Glibbis in der Schlange. Merk dir die Farben! Volltreffer vertreiben sie.'],
+    kranko: ['Boss Kranko', 'Er hebt Vorderste zwei Reihen nach hinten. Volltreffer vertreiben ihn.'],
+    prismo: ['Boss Prismo', 'Der Kristallkönig kann die Tricks der anderen Bosse. Zehn Volltreffer vertreiben ihn.']
   };
   // Beim ersten Streich eines Bosses erklärt ein Satz, was gerade passiert ist
   static TRICKS = {
@@ -20,7 +24,10 @@ class Match extends Part {
     tinto: 'Tinte! Triff den Fleck, dann siehst du die Farben wieder.',
     buhu: 'Buh! Zwei Vorderste haben die Reihe getauscht.',
     frosti: 'Zugefroren! Zieh daneben, dann bricht das Eis.',
-    magnetron: 'Ein Portal! Der Nächste springt von rechts nach links.'
+    magnetron: 'Ein Portal! Der Nächste springt von rechts nach links.',
+    fauchi: 'Hart gebacken! Diese Blöcke brauchen zwei Treffer. Ein Glibbi hat dafür mehr Schuss bekommen.',
+    glimma: 'Licht aus! Ein paar Glibbis haben sich versteckt.',
+    kranko: 'Hoch damit! Ein Vorderster steht jetzt zwei Reihen weiter hinten.'
   };
 
   constructor(game) {
@@ -355,6 +362,7 @@ class Match extends Part {
       this.gfx.grow(out.cells, out.c);
       this.gfx.dolls.view(out.j).sq = -0.25;
     } else this.gfx.trick(out);
+    for (const j of out.shown || []) this.gfx.unveil(j);
     this.gfx.bossAct('spit');
     this.sfx.trick(kind);
     if (this.save.seen[kind]) return;
@@ -463,7 +471,9 @@ class Match extends Part {
       { index, hard } = level;
     if (index < save.level) return { i: index, got: 10, ep: 10, fresh: false };
     const first = save.tries[index] < 2,
-      gain = (hard ? 60 : 0) + 40 + Math.min(60, index * 5);
+      // ab der siebten Insel gibt es auf jeder Insel etwas mehr
+      far = Math.max(0, Math.min(15, Math.floor(index / World.SIZE) + 1) - 6),
+      gain = (hard ? 60 : 0) + 40 + Math.min(60, index * 5) + 10 * far;
     let got = Math.round(gain * (1 + (save.up.schatz || 0) * 0.1));
     wishes.note('wins');
     if (first) wishes.note('first');

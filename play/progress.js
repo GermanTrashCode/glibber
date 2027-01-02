@@ -35,9 +35,15 @@ class Progress extends Part {
   // später ergänzte Kostüme auch in alten Spielständen als neu zeigen
   showNewHats() {
     const save = this.current;
-    if (save.cat >= 2) return;
-    if (save.rank > 1) for (const id of Items.NEW2) if (Items.HAT[id].lv <= save.rank) save.fresh[id] = 1;
-    save.cat = 2;
+    if (save.cat < 2 && save.rank > 1)
+      for (const id of Items.NEW2) if (Items.HAT[id].lv <= save.rank) save.fresh[id] = 1;
+    save.cat = Math.max(save.cat, save.rank < Progress.LATE ? 3 : 2);
+  }
+  // Ab diesem Spielerlevel gibt es die Ware aus MoreItems. Wer beim Update schon weiter war, packt sie nachträglich aus
+  static LATE = Math.min(...Object.values(MoreItems.PLAN).map(([lv]) => lv));
+  get late() {
+    const { save } = this;
+    return save.cat < 3 ? Progress.UNLOCKS.filter(o => MoreItems.PLAN[o.id] && o.lv <= save.rank) : [];
   }
   store() {
     const { level, save } = this;
@@ -81,6 +87,8 @@ class Progress extends Part {
   }
   // Ein Levelaufstieg oder ein neuer Begleiter wartet noch auf seine Feier
   get pending() {
-    return Progress.rankOf(this.save.xp).l > this.save.rank || this.companions.waiting.length > 0;
+    return (
+      Progress.rankOf(this.save.xp).l > this.save.rank || this.companions.waiting.length > 0 || this.late.length > 0
+    );
   }
 }
